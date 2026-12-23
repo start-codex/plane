@@ -124,8 +124,12 @@ jobs:
           RELEASE_VERSION: ${{ needs.setup.outputs.release_version }}
         run: |
           image="${REGISTRY}/${IMAGE_OWNER}/${{ matrix.image }}:${RELEASE_VERSION}"
-          output=$(docker manifest inspect "$image" 2>&1)
-          status=$?
+          # A bare "output=$(cmd)" assignment still trips bash's errexit (-e,
+          # on by default in a run: step) when cmd exits non-zero — which it
+          # always does for a tag that doesn't exist yet, the expected case.
+          # The "&& status=0 || status=$?" form is a command list, exempt
+          # from errexit, so the script actually reaches the checks below.
+          output=$(docker manifest inspect "$image" 2>&1) && status=0 || status=$?
           if [ "$status" -eq 0 ]; then
             echo "::error::$image already exists in GHCR — refusing to overwrite a published release tag. Use a new release_version."
             exit 1
