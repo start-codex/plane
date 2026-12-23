@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Conectați o instanță Gitea sau Forgejo pentru a asocia pull request-urile cu elementele de lucru.",
+        "base_url": "URL Gitea / Forgejo",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "URL webhook",
+        "webhook_secret": "Secret webhook",
+        "generate_secret": "Generează secret",
+        "regenerate_secret": "Regenerează secretul",
+        "show_secret": "Afișează secretul",
+        "hide_secret": "Ascunde secretul",
+        "copy": "Copiază",
+        "save": "Salvează modificările",
+        "status": { "open": "Deschis", "merged": "Îmbinat", "closed": "Închis" },
+        "toasts": {
+          "saved": "Configurația Gitea a fost salvată",
+          "copied": "Copiat în clipboard",
+          "error": "Configurația Gitea nu a putut fi salvată"
+        }
+      },
       "api_tokens": {
         "heading": "Chei secrete API",
         "description": "Generează chei secrete API sigure pentru a integra datele tale cu sisteme și aplicații externe.",

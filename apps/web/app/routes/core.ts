@@ -296,6 +296,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             ":workspaceSlug/settings/webhooks/:webhookId",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/webhooks/[webhookId]/page.tsx"
           ),
+          route(
+            ":workspaceSlug/settings/gitea",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/gitea/page.tsx"
+          ),
         ]),
 
         // --------------------------------------------------------------------

@@ -2,6 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
+# Django imports
+from django.conf import settings
+from django.core.validators import URLValidator
+from django.core.exceptions import ValidationError
+from django.db.models import Exists, Q
+
 # Third party imports
 from rest_framework import serializers
 
@@ -27,7 +33,9 @@ from plane.db.models import (
     WorkspaceHomePreference,
     Sticky,
     WorkspaceUserPreference,
+    WorkspaceGiteaConfig,
 )
+from plane.db.models.workspace import generate_gitea_webhook_secret
 from plane.utils.constants import RESTRICTED_WORKSPACE_SLUGS
 from plane.utils.url import contains_url
 from plane.utils.content_validator import (
@@ -36,10 +44,6 @@ from plane.utils.content_validator import (
     has_alphanumeric,
 )
 
-# Django imports
-from django.db.models import Exists, Q
-from django.core.validators import URLValidator
-from django.core.exceptions import ValidationError
 import re
 
 
@@ -95,6 +99,52 @@ class WorkSpaceSerializer(DynamicBaseSerializer):
             "logo_url",
             "deleted_at",
         ]
+
+
+class WorkspaceGiteaConfigSerializer(BaseSerializer):
+    regenerate_secret = serializers.BooleanField(write_only=True, required=False, default=False)
+    webhook_url = serializers.SerializerMethodField()
+
+    def get_webhook_url(self, instance):
+        workspace_slug = self.context.get("workspace_slug") or instance.workspace.slug
+        return f"{settings.WEB_URL.rstrip('/')}/api/workspaces/{workspace_slug}/gitea-webhook/"
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        # webhook_secret is the HMAC signing secret used to verify incoming
+        # Gitea/Forgejo webhooks. It is only revealed on creation and secret
+        # regeneration (opt-in via the show_secret_key context flag), never on
+        # a plain GET/update, mirroring WebhookSerializer.
+        if not self.context.get("show_secret_key"):
+            data.pop("webhook_secret", None)
+        return data
+
+    def create(self, validated_data):
+        validated_data.pop("regenerate_secret", None)
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        if validated_data.pop("regenerate_secret", False):
+            instance.webhook_secret = generate_gitea_webhook_secret()
+        return super().update(instance, validated_data)
+
+    class Meta:
+        model = WorkspaceGiteaConfig
+        fields = [
+            "id",
+            "base_url",
+            "webhook_secret",
+            "is_enabled",
+            "webhook_url",
+            "regenerate_secret",
+            "created_at",
+            "updated_at",
+        ]
+        # webhook_secret is read-only: it must always come from
+        # generate_gitea_webhook_secret() (on create, or via regenerate_secret),
+        # never from client input, since a weak/guessable secret would defeat
+        # the HMAC verification it's used for.
+        read_only_fields = ["id", "webhook_secret", "webhook_url", "created_at", "updated_at"]
 
 
 class WorkspaceLiteSerializer(BaseSerializer):

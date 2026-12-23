@@ -3,6 +3,7 @@
 # See the LICENSE file for details.
 
 # Python imports
+import secrets
 import pytz
 from typing import Optional, Any
 
@@ -116,6 +117,10 @@ def slug_validator(value):
         raise ValidationError("Slug is not valid")
 
 
+def generate_gitea_webhook_secret():
+    return secrets.token_hex(32)
+
+
 class Workspace(BaseModel):
     TIMEZONE_CHOICES = tuple(zip(pytz.common_timezones, pytz.common_timezones))
 
@@ -179,6 +184,23 @@ class Workspace(BaseModel):
         verbose_name = "Workspace"
         verbose_name_plural = "Workspaces"
         db_table = "workspaces"
+        ordering = ("-created_at",)
+
+
+class WorkspaceGiteaConfig(BaseModel):
+    workspace = models.OneToOneField(
+        "db.Workspace",
+        on_delete=models.CASCADE,
+        related_name="gitea_config",
+    )
+    base_url = models.URLField(max_length=255)
+    webhook_secret = models.TextField(default=generate_gitea_webhook_secret)
+    is_enabled = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name = "Workspace Gitea Config"
+        verbose_name_plural = "Workspace Gitea Configs"
+        db_table = "workspace_gitea_configs"
         ordering = ("-created_at",)
 
 

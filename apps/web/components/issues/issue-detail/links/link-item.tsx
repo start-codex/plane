@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 
 import { useTranslation } from "@plane/i18n";
 import { CopyOutline, DeleteOutline, EditOutline, LinkOutline, MoreHorizontalOutline } from "@makeplane/propel/icons";
+import { Badge } from "@makeplane/propel/components/badge";
 import { setToast } from "@plane/blocks/toast";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import type { TIssueServiceType } from "@plane/types";
@@ -59,6 +60,9 @@ export const IssueLinkItem = observer(function IssueLinkItem(props: TIssueLinkIt
   // const Icon = getIconForLink(linkDetail.url);
   const faviconUrl: string | undefined = linkDetail.metadata?.favicon;
   const linkTitle: string | undefined = linkDetail.metadata?.title;
+  const giteaMetadata = linkDetail.metadata?.source === "gitea" ? linkDetail.metadata : undefined;
+  const giteaState = giteaMetadata?.state as "open" | "merged" | "closed" | undefined;
+  const giteaBadgeVariant = giteaState === "merged" ? "purple" : giteaState === "closed" ? "neutral" : "brand";
 
   const toggleIssueLinkModal = (modalToggle: boolean) => {
     toggleIssueLinkModalStore(modalToggle);
@@ -79,16 +83,28 @@ export const IssueLinkItem = observer(function IssueLinkItem(props: TIssueLinkIt
               rel="noopener noreferrer"
               className="flex w-0 flex-1 cursor-pointer items-center text-body-xs-regular"
             >
-              <span className="w-0 flex-1 truncate">
-                {linkDetail.title && linkDetail.title !== "" ? linkDetail.title : linkDetail.url}
-                {linkTitle && linkTitle !== "" && (
-                  <span className="text-caption-sm-regular text-placeholder"> {linkTitle}</span>
+              <span className={giteaMetadata ? "flex w-0 flex-1 flex-col truncate" : "w-0 flex-1 truncate"}>
+                <span className="truncate">
+                  {linkDetail.title && linkDetail.title !== "" ? linkDetail.title : linkDetail.url}
+                  {!giteaMetadata && linkTitle && linkTitle !== "" && (
+                    <span className="text-caption-sm-regular text-placeholder"> {linkTitle}</span>
+                  )}
+                </span>
+                {giteaMetadata?.branch && (
+                  <span className="truncate text-caption-sm-regular text-placeholder">{giteaMetadata.branch}</span>
                 )}
               </span>
             </a>
           </Tooltip>
         </div>
         <div className="flex flex-shrink-0 items-center gap-1">
+          {giteaState && (
+            <Badge
+              variant={giteaBadgeVariant}
+              size="xs"
+              label={t(`workspace_settings.settings.gitea.status.${giteaState}`)}
+            />
+          )}
           <p className="group-hover-text-secondary p-1 align-bottom text-caption-sm-regular leading-5 text-placeholder">
             {calculateTimeAgo(linkDetail.created_at)}
           </p>
