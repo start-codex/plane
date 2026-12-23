@@ -140,6 +140,19 @@ class TestGiteaWebhook:
         assert response.status_code == status.HTTP_200_OK
         assert not IssueLink.objects.filter(issue=issue).exists()
 
+    def test_pr_url_with_backslash_userinfo_trick_is_ignored(self, workspace, issue, config):
+        # urlparse treats "\" as an ordinary character in the authority, so
+        # this parses as hostname git.example.com (matching base_url) even
+        # though a browser normalizes the backslash to a slash and would
+        # navigate to attacker.com instead.
+        payload = _payload()
+        payload["pull_request"]["html_url"] = "https://attacker.com\\@git.example.com/acme/project/pulls/42"
+
+        response = _webhook(APIClient(), workspace, payload)
+
+        assert response.status_code == status.HTTP_200_OK
+        assert not IssueLink.objects.filter(issue=issue).exists()
+
     def test_missing_repository_identity_is_ignored(self, workspace, issue, config):
         payload = _payload()
         del payload["pull_request"]["head"]["repo"]

@@ -22,15 +22,28 @@ ISSUE_IDENTIFIER_PATTERN = re.compile(r"([A-Z][A-Z0-9]*)-(\d+)", re.IGNORECASE)
 
 
 def _url_origin_matches(url, base_url):
-    """True if url's scheme+host+port match base_url's (an http(s) link)."""
+    """True if url's scheme+host+port match base_url's (an http(s) link).
+
+    Rejects anything with a backslash, whitespace/control characters, or
+    userinfo (user:pass@host) before parsing: Python's urlparse treats a
+    backslash as an ordinary character inside the authority, but browsers
+    (WHATWG URL) normalize it to a slash, so e.g.
+    "https://attacker.com\\@git.example.com/x" parses here as hostname
+    git.example.com (same-origin) while a browser that later opens the
+    stored link actually navigates to attacker.com.
+    """
+    if any(c in url for c in "\\") or any(c.isspace() or ord(c) < 0x20 for c in url):
+        return False
     try:
         parsed = urlparse(url)
         base = urlparse(base_url)
+        if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
+            return False
+        if parsed.scheme not in ("http", "https"):
+            return False
+        return (parsed.scheme, parsed.hostname, parsed.port) == (base.scheme, base.hostname, base.port)
     except ValueError:
         return False
-    if parsed.scheme not in ("http", "https"):
-        return False
-    return (parsed.scheme, parsed.hostname, parsed.port) == (base.scheme, base.hostname, base.port)
 
 
 class WorkspaceGiteaConfigEndpoint(BaseAPIView):
