@@ -320,6 +320,13 @@
           "text": "Quản lý tính năng"
         }
       },
+      "epic": {
+        "title": "Epic chưa được bật cho dự án này.",
+        "description": "Bật Epic trong phần cài đặt dự án để sắp xếp các mục tiêu lớn thành các mục công việc có thể theo dõi.",
+        "primary_button": {
+          "text": "Quản lý tính năng"
+        }
+      },
       "page": {
         "title": "Dự án chưa bật tính năng trang.",
         "description": "Trang là khối xây dựng cơ bản của dự án. Bật trang từ cài đặt dự án để bắt đầu sử dụng chúng.",

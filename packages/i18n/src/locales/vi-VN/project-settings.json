@@ -343,6 +343,13 @@
         "toggle_title": "Bật mô-đun",
         "toggle_description": "Thành viên dự án sẽ có thể tạo và chỉnh sửa mô-đun."
       },
+      "epics": {
+        "title": "Epic",
+        "short_title": "Epic",
+        "description": "Sắp xếp các mục tiêu lớn thành các mục công việc có thể theo dõi.",
+        "toggle_title": "Bật Epic",
+        "toggle_description": "Thành viên dự án có thể tạo và chỉnh sửa Epic."
+      },
       "views": {
         "title": "Chế độ xem",
         "short_title": "Chế độ xem",

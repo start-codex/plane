@@ -343,6 +343,13 @@
         "toggle_title": "Activați modulele",
         "toggle_description": "Membrii proiectului vor putea crea și edita module."
       },
+      "epics": {
+        "title": "Epice",
+        "short_title": "Epice",
+        "description": "Organizați obiectivele mari în elemente de lucru ușor de urmărit.",
+        "toggle_title": "Activați epicele",
+        "toggle_description": "Membrii proiectului vor putea crea și edita epice."
+      },
       "views": {
         "title": "Vizualizări",
         "short_title": "Vizualizări",

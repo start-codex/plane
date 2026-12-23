@@ -343,6 +343,13 @@
         "toggle_title": "モジュールを有効にする",
         "toggle_description": "プロジェクトメンバーはモジュールを作成および編集できるようになります。"
       },
+      "epics": {
+        "title": "エピック",
+        "short_title": "エピック",
+        "description": "大きな目標を追跡可能な作業項目として整理します。",
+        "toggle_title": "エピックを有効にする",
+        "toggle_description": "プロジェクトメンバーはエピックを作成および編集できるようになります。"
+      },
       "views": {
         "title": "ビュー",
         "short_title": "ビュー",

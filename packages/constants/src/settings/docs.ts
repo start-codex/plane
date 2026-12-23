@@ -14,6 +14,7 @@ export const SETTINGS_DOCS_URLS = {
   labels: "https://docs.plane.so/core-concepts/issues/labels",
   estimates: "https://docs.plane.so/core-concepts/issues/estimates",
   cycles: "https://docs.plane.so/core-concepts/cycles",
+  epics: "https://docs.plane.so/core-concepts/epics",
   modules: "https://docs.plane.so/core-concepts/modules",
   views: "https://docs.plane.so/core-concepts/views",
   pages: "https://docs.plane.so/core-concepts/pages/overview",

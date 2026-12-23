@@ -343,6 +343,13 @@
         "toggle_title": "Aktifkan modul",
         "toggle_description": "Anggota proyek akan dapat membuat dan mengedit modul."
       },
+      "epics": {
+        "title": "Epik",
+        "short_title": "Epik",
+        "description": "Atur tujuan besar menjadi item pekerjaan yang dapat dilacak.",
+        "toggle_title": "Aktifkan epik",
+        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit epik."
+      },
       "views": {
         "title": "Tampilan",
         "short_title": "Tampilan",

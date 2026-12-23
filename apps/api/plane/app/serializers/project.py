@@ -23,6 +23,8 @@ from plane.db.models import (
     ProjectPublicMember,
     IssueSequence,
     WorkspaceMember,
+    IssueType,
+    ProjectIssueType,
 )
 from plane.utils.content_validator import (
     validate_html_content,
@@ -123,6 +125,13 @@ class ProjectSerializer(BaseSerializer):
         project = Project.objects.create(**validated_data, workspace_id=workspace_id)
 
         ProjectIdentifier.objects.create(name=project.identifier, project=project, workspace_id=workspace_id)
+
+        epic_type, _ = IssueType.objects.get_or_create(
+            workspace_id=workspace_id,
+            name="Epic",
+            defaults={"is_epic": True},
+        )
+        ProjectIssueType.objects.get_or_create(project=project, issue_type=epic_type, workspace_id=workspace_id)
 
         return project
 

@@ -343,6 +343,13 @@
         "toggle_title": "모듈 활성화",
         "toggle_description": "프로젝트 멤버가 모듈을 생성하고 편집할 수 있습니다."
       },
+      "epics": {
+        "title": "에픽",
+        "short_title": "에픽",
+        "description": "큰 목표를 추적 가능한 작업 항목으로 구성합니다.",
+        "toggle_title": "에픽 활성화",
+        "toggle_description": "프로젝트 멤버가 에픽을 만들고 편집할 수 있습니다."
+      },
       "views": {
         "title": "보기",
         "short_title": "보기",

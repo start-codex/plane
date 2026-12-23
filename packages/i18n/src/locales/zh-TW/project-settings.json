@@ -343,6 +343,13 @@
         "toggle_title": "啟用模組",
         "toggle_description": "專案成員將能夠建立和編輯模組。"
       },
+      "epics": {
+        "title": "史詩",
+        "short_title": "史詩",
+        "description": "將大型目標組織成可追蹤的工作項目。",
+        "toggle_title": "啟用史詩",
+        "toggle_description": "專案成員將能夠建立和編輯史詩。"
+      },
       "views": {
         "title": "檢視",
         "short_title": "檢視",

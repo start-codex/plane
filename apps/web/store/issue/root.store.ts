@@ -8,7 +8,7 @@ import { isEmpty } from "lodash-es";
 import { autorun, makeObservable, observable } from "mobx";
 // types
 import type { ICycle, IIssueLabel, IModule, IProject, IState, IUserLite, TIssueServiceType } from "@plane/types";
-import { EIssueServiceType } from "@plane/types";
+import { EIssueServiceType, EIssuesStoreType } from "@plane/types";
 // plane web store
 import type { IIssueDetail } from "@/store/issue/issue-details/root.store";
 import { IssueDetail } from "@/store/issue/issue-details/root.store";
@@ -263,7 +263,7 @@ export class IssueRootStore implements IIssueRootStore {
     this.issueKanBanView = new IssueKanBanViewStore(this);
     this.issueCalendarView = new CalendarStore(this);
 
-    this.projectEpicsFilter = new ProjectIssuesFilter(this);
-    this.projectEpics = new ProjectIssues(this, this.projectEpicsFilter);
+    this.projectEpicsFilter = new ProjectIssuesFilter(this, EIssuesStoreType.EPIC);
+    this.projectEpics = new ProjectIssues(this, this.projectEpicsFilter, EIssueServiceType.EPICS);
   }
 }

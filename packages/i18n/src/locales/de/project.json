@@ -320,6 +320,13 @@
           "text": "Funktionen verwalten"
         }
       },
+      "epic": {
+        "title": "Epics sind für dieses Projekt nicht aktiviert.",
+        "description": "Aktivieren Sie Epics in den Projekteinstellungen, um große Ziele in nachverfolgbare Arbeitselemente zu organisieren.",
+        "primary_button": {
+          "text": "Funktionen verwalten"
+        }
+      },
       "page": {
         "title": "Seiten sind nicht aktiviert",
         "description": "Aktivieren Sie Seiten in den Projekteinstellungen.",

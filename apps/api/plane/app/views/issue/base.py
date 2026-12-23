@@ -60,6 +60,7 @@ from plane.db.models import (
     ProjectMember,
     WorkspaceMember,
     UserRecentVisit,
+    IssueType,
 )
 from plane.utils.filters import ComplexFilterBackend, IssueFilterSet
 from plane.utils.global_paginator import paginate
@@ -71,7 +72,7 @@ from plane.utils.grouper import (
 from plane.utils.host import base_host
 from plane.utils.issue_delete import detach_sub_issues_not_created_by
 from plane.utils.serializers import writable_data
-from plane.utils.issue_filters import issue_filters
+from plane.utils.issue_filters import is_epic_request, issue_filters
 from plane.utils.order_queryset import order_issue_queryset
 from plane.utils.paginator import GroupedOffsetPaginator, SubGroupedOffsetPaginator
 from plane.utils.timezone_converter import user_timezone_converter
@@ -94,6 +95,11 @@ class IssueListEndpoint(BaseAPIView):
 
         # Base queryset with basic filters
         queryset = Issue.issue_objects.filter(workspace__slug=slug, project_id=project_id, pk__in=issue_ids)
+
+        if is_epic_request(request):
+            queryset = queryset.filter(type__is_epic=True)
+        else:
+            queryset = queryset.filter(Q(type__isnull=True) | Q(type__is_epic=False))
 
         # Restrict guests without full feature access to issues they created,
         # mirroring IssueViewSet.list.
@@ -149,6 +155,7 @@ class IssueListEndpoint(BaseAPIView):
                 .annotate(count=Func(F("id"), function="Count"))
                 .values("count")
             )
+            .annotate(is_epic=F("type__is_epic"))
             .distinct()
         )
 
@@ -186,6 +193,8 @@ class IssueListEndpoint(BaseAPIView):
                 "target_date",
                 "sequence_id",
                 "project_id",
+                "type_id",
+                "is_epic",
                 "parent_id",
                 "cycle_id",
                 "module_ids",
@@ -223,6 +232,11 @@ class IssueViewSet(BaseViewSet):
             workspace__slug=self.kwargs.get("slug"),
         ).distinct()
 
+        if is_epic_request(self.request):
+            issues = issues.filter(type__is_epic=True)
+        else:
+            issues = issues.filter(Q(type__isnull=True) | Q(type__is_epic=False))
+
         return issues
 
     def apply_annotations(self, issues):
@@ -259,6 +273,7 @@ class IssueViewSet(BaseViewSet):
                     .values("count")
                 )
             )
+            .annotate(is_epic=F("type__is_epic"))
         )
 
         return issues
@@ -406,13 +421,25 @@ class IssueViewSet(BaseViewSet):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def create(self, request, slug, project_id):
         project = Project.objects.get(pk=project_id)
+        request_data = request.data.copy()
+        is_epic_create = is_epic_request(request)
+
+        if is_epic_create and not request_data.get("type_id"):
+            epic_type = IssueType.objects.filter(
+                project_issue_types__project_id=project_id,
+                is_epic=True,
+                is_active=True,
+            ).first()
+            if epic_type:
+                request_data["type_id"] = str(epic_type.id)
 
         serializer = IssueCreateSerializer(
-            data=request.data,
+            data=request_data,
             context={
                 "project_id": project_id,
                 "workspace_id": project.workspace_id,
                 "default_assignee_id": project.default_assignee_id,
+                "require_epic_type": is_epic_create,
             },
         )
 
@@ -451,6 +478,8 @@ class IssueViewSet(BaseViewSet):
                     "target_date",
                     "sequence_id",
                     "project_id",
+                    "type_id",
+                    "is_epic",
                     "parent_id",
                     "cycle_id",
                     "module_ids",
@@ -825,6 +854,10 @@ class IssuePaginatedViewSet(BaseViewSet):
         project_id = self.kwargs.get("project_id")
 
         issue_queryset = Issue.issue_objects.filter(workspace__slug=workspace_slug, project_id=project_id)
+        if is_epic_request(self.request):
+            issue_queryset = issue_queryset.filter(type__is_epic=True)
+        else:
+            issue_queryset = issue_queryset.filter(Q(type__isnull=True) | Q(type__is_epic=False))
 
         return (
             issue_queryset.select_related("state")
@@ -887,6 +920,8 @@ class IssuePaginatedViewSet(BaseViewSet):
             "target_date",
             "sequence_id",
             "project_id",
+            "type_id",
+            "is_epic",
             "parent_id",
             "cycle_id",
             "created_at",
@@ -908,6 +943,10 @@ class IssuePaginatedViewSet(BaseViewSet):
 
         # querying issues
         base_queryset = Issue.issue_objects.filter(workspace__slug=slug, project_id=project_id)
+        if is_epic_request(request):
+            base_queryset = base_queryset.filter(type__is_epic=True)
+        else:
+            base_queryset = base_queryset.filter(Q(type__isnull=True) | Q(type__is_epic=False))
 
         base_queryset = base_queryset.order_by("updated_at")
         queryset = self.get_queryset().order_by("updated_at")
@@ -931,6 +970,7 @@ class IssuePaginatedViewSet(BaseViewSet):
             queryset = queryset.filter(updated_at__gt=updated_at)
 
         queryset = queryset.annotate(
+            is_epic=F("type__is_epic"),
             label_ids=Coalesce(
                 Subquery(
                     IssueLabel.objects.filter(issue_id=OuterRef("pk"))
@@ -1010,6 +1050,7 @@ class IssueDetailEndpoint(BaseAPIView):
                 .annotate(count=Func(F("id"), function="Count"))
                 .values("count")
             )
+            .annotate(is_epic=F("type__is_epic"))
             .prefetch_related(
                 Prefetch(
                     "issue_assignee",
@@ -1064,6 +1105,11 @@ class IssueDetailEndpoint(BaseAPIView):
         issue = Issue.issue_objects.filter(workspace__slug=slug, project_id=project_id).filter(
             Exists(permission_subquery)
         )
+
+        if is_epic_request(request):
+            issue = issue.filter(type__is_epic=True)
+        else:
+            issue = issue.filter(Q(type__isnull=True) | Q(type__is_epic=False))
 
         # Add additional prefetch based on expand parameter
         issue = issue.prefetch_related(*visible_relation_prefetches(request.user, self.expand))

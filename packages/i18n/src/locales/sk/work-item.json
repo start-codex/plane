@@ -444,6 +444,15 @@
     "title": {
       "label": "Názov epiky",
       "required": "Názov epiky je povinný."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epik neexistuje",
+        "description": "Epik, ktorý hľadáte, neexistuje alebo bol odstránený.",
+        "primary_button": {
+          "text": "Zobraziť projekty"
+        }
+      }
     }
   }
 }

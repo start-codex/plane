@@ -320,6 +320,13 @@
           "text": "Gestionează funcțiile"
         }
       },
+      "epic": {
+        "title": "Epicele nu sunt activate pentru acest proiect.",
+        "description": "Activați epicele din setările proiectului pentru a organiza obiectivele mari în elemente de lucru ușor de urmărit.",
+        "primary_button": {
+          "text": "Gestionează funcțiile"
+        }
+      },
       "page": {
         "title": "Funcția Documentație nu este activată pentru proiect.",
         "description": "Paginile sunt componentele de bază ale proiectului tău. Activează paginile din setările proiectului pentru a începe să le folosești.",

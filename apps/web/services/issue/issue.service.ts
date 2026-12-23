@@ -29,6 +29,10 @@ export class IssueService extends APIService {
     this.serviceType = serviceType;
   }
 
+  private withServiceFilters(queries?: any) {
+    return this.serviceType === EIssueServiceType.EPICS ? { ...queries, is_epic: true } : queries;
+  }
+
   async createIssue(workspaceSlug: string, projectId: string, data: Partial<TIssue>): Promise<TIssue> {
     return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}/`, data)
       .then((response) => response?.data)
@@ -44,13 +48,13 @@ export class IssueService extends APIService {
     config = {}
   ): Promise<TIssuesResponse> {
     const path =
-      (queries.expand as string)?.includes("issue_relation") && !queries.group_by
+      (queries?.expand as string)?.includes("issue_relation") && !queries?.group_by
         ? `/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}-detail/`
         : `/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}/`;
     return this.get(
       path,
       {
-        params: queries,
+        params: this.withServiceFilters(queries),
       },
       config
     )
@@ -68,7 +72,7 @@ export class IssueService extends APIService {
   ): Promise<TIssuesResponse> {
     return this.get(
       `/api/workspaces/${workspaceSlug}/projects/${projectId}/v2/${this.serviceType}/`,
-      { params: queries },
+      { params: this.withServiceFilters(queries) },
       config
     )
       .then((response) => response?.data)
@@ -102,7 +106,7 @@ export class IssueService extends APIService {
     queries?: any
   ): Promise<TIssue[] | { [key: string]: TIssue[] }> {
     return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}/`, {
-      params: queries,
+      params: this.withServiceFilters(queries),
     })
       .then((response) => response?.data)
       .catch((error) => {
@@ -112,7 +116,7 @@ export class IssueService extends APIService {
 
   async retrieve(workspaceSlug: string, projectId: string, issueId: string, queries?: any): Promise<TIssue> {
     return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}/${issueId}/`, {
-      params: queries,
+      params: this.withServiceFilters(queries),
     })
       .then(async (response) => {
         // add is_epic flag when the service type is epic

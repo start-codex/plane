@@ -63,8 +63,9 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
   rootIssueStore: IIssueRootStore;
   // services
   projectService;
+  storeType: EIssuesStoreType;
 
-  constructor(_rootStore: IIssueRootStore) {
+  constructor(_rootStore: IIssueRootStore, storeType: EIssuesStoreType = EIssuesStoreType.PROJECT) {
     super();
     makeObservable(this, {
       // observables
@@ -79,6 +80,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
     });
     // root store
     this.rootIssueStore = _rootStore;
+    this.storeType = storeType;
     // services
     this.projectService = new ProjectService();
   }
@@ -130,6 +132,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
     ) => {
       const filterParams = this.getAppliedFilters(projectId);
       const paginationParams = this.getPaginationParams(filterParams, options, cursor, groupId, subGroupId);
+      paginationParams.is_epic = this.storeType === EIssuesStoreType.EPIC;
       return paginationParams;
     }
   );
@@ -181,7 +184,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
         set(this.filters, [projectId, "richFilters"], filters);
       });
 
-      this.rootIssueStore.projectIssues.fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
+      this.getIssueStore().fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
       await this.projectService.updateProjectUserProperties(workspaceSlug, projectId, {
         rich_filters: filters,
       });
@@ -237,11 +240,11 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
           });
 
           if (this.getShouldClearIssues(updatedDisplayFilters)) {
-            this.rootIssueStore.projectIssues.clear(true); // clear issues for local store when some filters like layout changes
+            this.getIssueStore().clear(true); // clear issues for local store when some filters like layout changes
           }
 
           if (this.getShouldReFetchIssues(updatedDisplayFilters)) {
-            this.rootIssueStore.projectIssues.fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
+            this.getIssueStore().fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation");
           }
 
           await this.projectService.updateProjectUserProperties(workspaceSlug, projectId, {
@@ -276,7 +279,7 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
 
           const currentUserId = this.rootIssueStore.currentUserId;
           if (currentUserId)
-            this.handleIssuesLocalFilters.set(EIssuesStoreType.PROJECT, type, workspaceSlug, projectId, currentUserId, {
+            this.handleIssuesLocalFilters.set(this.storeType, type, workspaceSlug, projectId, currentUserId, {
               kanban_filters: _filters.kanbanFilters,
             });
 
@@ -300,4 +303,10 @@ export class ProjectIssuesFilter extends IssueFilterHelperStore implements IProj
       throw error;
     }
   };
+
+  private getIssueStore() {
+    return this.storeType === EIssuesStoreType.EPIC
+      ? this.rootIssueStore.projectEpics
+      : this.rootIssueStore.projectIssues;
+  }
 }

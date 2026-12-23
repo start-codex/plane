@@ -343,6 +343,13 @@
         "toggle_title": "Włącz moduły",
         "toggle_description": "Członkowie projektu będą mogli tworzyć i edytować moduły."
       },
+      "epics": {
+        "title": "Epiki",
+        "short_title": "Epiki",
+        "description": "Organizuj duże cele w śledzalne elementy pracy.",
+        "toggle_title": "Włącz epiki",
+        "toggle_description": "Członkowie projektu będą mogli tworzyć i edytować epiki."
+      },
       "views": {
         "title": "Widoki",
         "short_title": "Widoki",

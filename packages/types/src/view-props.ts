@@ -79,6 +79,8 @@ export type TIssueParams =
   | "sub_group_by"
   | "order_by"
   | "type"
+  | "type_id"
+  | "is_epic"
   | "sub_issue"
   | "show_empty_groups"
   | "cursor"

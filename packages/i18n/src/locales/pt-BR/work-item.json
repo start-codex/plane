@@ -444,6 +444,15 @@
     "title": {
       "label": "Título do Épico",
       "required": "O título do épico é obrigatório."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "O Epic não existe",
+        "description": "O Epic que você está procurando não existe ou foi excluído.",
+        "primary_button": {
+          "text": "Ver projetos"
+        }
+      }
     }
   }
 }

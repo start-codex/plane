@@ -343,6 +343,13 @@
         "toggle_title": "Habilitar módulos",
         "toggle_description": "Los miembros del proyecto podrán crear y editar módulos."
       },
+      "epics": {
+        "title": "Epics",
+        "short_title": "Epics",
+        "description": "Organice grandes objetivos en elementos de trabajo rastreables.",
+        "toggle_title": "Habilitar Epics",
+        "toggle_description": "Los miembros del proyecto podrán crear y editar Epics."
+      },
       "views": {
         "title": "Vistas",
         "short_title": "Vistas",

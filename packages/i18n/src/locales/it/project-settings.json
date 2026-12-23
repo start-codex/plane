@@ -343,6 +343,13 @@
         "toggle_title": "Abilita moduli",
         "toggle_description": "I membri del progetto potranno creare e modificare moduli."
       },
+      "epics": {
+        "title": "Epic",
+        "short_title": "Epic",
+        "description": "Organizza gli obiettivi più ampi in elementi di lavoro tracciabili.",
+        "toggle_title": "Abilita gli Epic",
+        "toggle_description": "I membri del progetto potranno creare e modificare gli Epic."
+      },
       "views": {
         "title": "Viste",
         "short_title": "Viste",

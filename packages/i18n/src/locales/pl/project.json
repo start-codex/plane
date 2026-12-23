@@ -320,6 +320,13 @@
           "text": "Zarządzaj funkcjami"
         }
       },
+      "epic": {
+        "title": "Epiki nie są włączone dla tego projektu.",
+        "description": "Włącz epiki w ustawieniach projektu, aby organizować duże cele w śledzalne elementy pracy.",
+        "primary_button": {
+          "text": "Zarządzaj funkcjami"
+        }
+      },
       "page": {
         "title": "Strony nie są włączone",
         "description": "Włącz strony w ustawieniach projektu.",

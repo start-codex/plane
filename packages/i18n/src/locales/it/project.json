@@ -320,6 +320,13 @@
           "text": "Gestisci funzionalità"
         }
       },
+      "epic": {
+        "title": "Gli Epic non sono abilitati per questo progetto.",
+        "description": "Abilita gli Epic dalle impostazioni del progetto per organizzare gli obiettivi più ampi in elementi di lavoro tracciabili.",
+        "primary_button": {
+          "text": "Gestisci funzionalità"
+        }
+      },
       "page": {
         "title": "Le pagine non sono abilitate per il progetto.",
         "description": "Le pagine sono i blocchi costitutivi del tuo progetto. Abilita le pagine dalle impostazioni del progetto per iniziare a usarle.",
