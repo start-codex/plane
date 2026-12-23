@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "이니셔티브",
+    "description": "관련 프로젝트를 하나의 공동 목표로 묶습니다.",
+    "create": "이니셔티브 만들기",
+    "edit": "이니셔티브 편집",
+    "name_placeholder": "이니셔티브 이름",
+    "description_placeholder": "목표 설명",
+    "empty_title": "아직 이니셔티브가 없습니다",
+    "empty_description": "공동 목표를 위한 이니셔티브를 만들어 보세요.",
+    "projects": "프로젝트",
+    "add_project": "프로젝트 추가",
+    "remove_project": "프로젝트 제거",
+    "no_projects": "연결된 프로젝트가 없습니다.",
+    "status": "상태",
+    "status_planned": "예정",
+    "status_in_progress": "진행 중",
+    "status_completed": "완료",
+    "status_cancelled": "취소됨",
+    "start_date": "시작일",
+    "end_date": "종료일",
+    "save": "이니셔티브 저장",
+    "delete": "이니셔티브 삭제",
+    "delete_confirmation": "이 이니셔티브를 삭제하시겠습니까?",
+    "select_project": "프로젝트 선택",
+    "project_summary": "전체 {total}개 중 {completed}개의 작업 항목 완료"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "아직 작업 공간이 없습니다",

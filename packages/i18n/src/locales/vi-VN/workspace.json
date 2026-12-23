@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Sáng kiến",
+    "description": "Nhóm các dự án liên quan quanh một mục tiêu chung.",
+    "create": "Tạo sáng kiến",
+    "edit": "Chỉnh sửa sáng kiến",
+    "name_placeholder": "Đặt tên cho sáng kiến",
+    "description_placeholder": "Mô tả mục tiêu",
+    "empty_title": "Chưa có sáng kiến",
+    "empty_description": "Tạo sáng kiến cho một mục tiêu chung.",
+    "projects": "Dự án",
+    "add_project": "Thêm dự án",
+    "remove_project": "Xóa dự án",
+    "no_projects": "Chưa có dự án được liên kết.",
+    "status": "Trạng thái",
+    "status_planned": "Đã lên kế hoạch",
+    "status_in_progress": "Đang thực hiện",
+    "status_completed": "Đã hoàn thành",
+    "status_cancelled": "Đã hủy",
+    "start_date": "Ngày bắt đầu",
+    "end_date": "Ngày kết thúc",
+    "save": "Lưu sáng kiến",
+    "delete": "Xóa sáng kiến",
+    "delete_confirmation": "Bạn có chắc muốn xóa sáng kiến này không?",
+    "select_project": "Chọn một dự án",
+    "project_summary": "Đã hoàn thành {completed}/{total} mục công việc"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Chưa có không gian làm việc nào",

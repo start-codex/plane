@@ -19,6 +19,7 @@ from .estimate import Estimate, EstimatePoint
 from .exporter import ExporterHistory
 from .importer import Importer
 from .intake import Intake, IntakeIssue
+from .initiative import Initiative, InitiativeProject, InitiativeStatus
 from .integration import (
     GithubCommentSync,
     GithubIssueSync,

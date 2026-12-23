@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Initiatives",
+    "description": "Group related projects around a shared objective.",
+    "create": "Create initiative",
+    "edit": "Edit initiative",
+    "name_placeholder": "Name your initiative",
+    "description_placeholder": "Describe the objective",
+    "empty_title": "No initiatives yet",
+    "empty_description": "Create an initiative to group projects around a shared objective.",
+    "projects": "Projects",
+    "add_project": "Add project",
+    "remove_project": "Remove project",
+    "no_projects": "No projects linked yet.",
+    "status": "Status",
+    "status_planned": "Planned",
+    "status_in_progress": "In progress",
+    "status_completed": "Completed",
+    "status_cancelled": "Cancelled",
+    "start_date": "Start date",
+    "end_date": "End date",
+    "save": "Save initiative",
+    "delete": "Delete initiative",
+    "delete_confirmation": "Are you sure you want to delete this initiative?",
+    "select_project": "Select a project",
+    "project_summary": "{completed} of {total} work items completed"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "No workspaces yet",

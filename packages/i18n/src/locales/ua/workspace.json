@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Ініціативи",
+    "description": "Групуйте пов’язані проєкти навколо спільної мети.",
+    "create": "Створити ініціативу",
+    "edit": "Редагувати ініціативу",
+    "name_placeholder": "Назвіть ініціативу",
+    "description_placeholder": "Опишіть мету",
+    "empty_title": "Ініціатив ще немає",
+    "empty_description": "Створіть ініціативу для спільної мети.",
+    "projects": "Проєкти",
+    "add_project": "Додати проєкт",
+    "remove_project": "Видалити проєкт",
+    "no_projects": "Пов’язаних проєктів ще немає.",
+    "status": "Статус",
+    "status_planned": "Заплановано",
+    "status_in_progress": "У процесі",
+    "status_completed": "Завершено",
+    "status_cancelled": "Скасовано",
+    "start_date": "Дата початку",
+    "end_date": "Дата завершення",
+    "save": "Зберегти ініціативу",
+    "delete": "Видалити ініціативу",
+    "delete_confirmation": "Ви впевнені, що хочете видалити цю ініціативу?",
+    "select_project": "Виберіть проєкт",
+    "project_summary": "Завершено {completed} із {total} робочих елементів"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Робочих просторів ще немає",

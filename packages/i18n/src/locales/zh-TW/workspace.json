@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "計畫",
+    "description": "將相關專案圍繞共同目標分組。",
+    "create": "建立計畫",
+    "edit": "編輯計畫",
+    "name_placeholder": "為計畫命名",
+    "description_placeholder": "描述目標",
+    "empty_title": "尚無計畫",
+    "empty_description": "建立計畫以實現共同目標。",
+    "projects": "專案",
+    "add_project": "新增專案",
+    "remove_project": "移除專案",
+    "no_projects": "尚未連結專案。",
+    "status": "狀態",
+    "status_planned": "已規劃",
+    "status_in_progress": "進行中",
+    "status_completed": "已完成",
+    "status_cancelled": "已取消",
+    "start_date": "開始日期",
+    "end_date": "結束日期",
+    "save": "儲存計畫",
+    "delete": "刪除計畫",
+    "delete_confirmation": "確定要刪除此計畫嗎？",
+    "select_project": "選取專案",
+    "project_summary": "已完成 {completed}/{total} 個工作項目"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "尚無工作區",

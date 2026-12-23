@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Инициативи",
+    "description": "Групирайте свързани проекти около обща цел.",
+    "create": "Създаване на инициатива",
+    "edit": "Редактиране на инициатива",
+    "name_placeholder": "Наименувайте инициативата",
+    "description_placeholder": "Опишете целта",
+    "empty_title": "Все още няма инициативи",
+    "empty_description": "Създайте инициатива за обща цел.",
+    "projects": "Проекти",
+    "add_project": "Добавяне на проект",
+    "remove_project": "Премахване на проект",
+    "no_projects": "Няма свързани проекти.",
+    "status": "Статус",
+    "status_planned": "Планирана",
+    "status_in_progress": "В ход",
+    "status_completed": "Завършена",
+    "status_cancelled": "Отменена",
+    "start_date": "Начална дата",
+    "end_date": "Крайна дата",
+    "save": "Запазване на инициативата",
+    "delete": "Изтриване на инициатива",
+    "delete_confirmation": "Сигурни ли сте, че искате да изтриете тази инициатива?",
+    "select_project": "Изберете проект",
+    "project_summary": "{completed} от {total} работни елемента са завършени"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Все още няма работни пространства",

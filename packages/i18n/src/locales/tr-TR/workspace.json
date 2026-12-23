@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Girişimler",
+    "description": "İlgili projeleri ortak bir hedef etrafında gruplayın.",
+    "create": "Girişim oluştur",
+    "edit": "Girişimi düzenle",
+    "name_placeholder": "Girişiminize ad verin",
+    "description_placeholder": "Hedefi açıklayın",
+    "empty_title": "Henüz girişim yok",
+    "empty_description": "Ortak bir hedef için girişim oluşturun.",
+    "projects": "Projeler",
+    "add_project": "Proje ekle",
+    "remove_project": "Projeyi kaldır",
+    "no_projects": "Henüz bağlı proje yok.",
+    "status": "Durum",
+    "status_planned": "Planlandı",
+    "status_in_progress": "Devam ediyor",
+    "status_completed": "Tamamlandı",
+    "status_cancelled": "İptal edildi",
+    "start_date": "Başlangıç tarihi",
+    "end_date": "Bitiş tarihi",
+    "save": "Girişimi kaydet",
+    "delete": "Girişimi sil",
+    "delete_confirmation": "Bu girişimi silmek istediğinizden emin misiniz?",
+    "select_project": "Proje seçin",
+    "project_summary": "{total} iş öğesinden {completed} tanesi tamamlandı"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Henüz çalışma alanı yok",

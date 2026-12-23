@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Inițiative",
+    "description": "Grupați proiectele asociate în jurul unui obiectiv comun.",
+    "create": "Creează inițiativă",
+    "edit": "Editează inițiativa",
+    "name_placeholder": "Denumește inițiativa",
+    "description_placeholder": "Descrie obiectivul",
+    "empty_title": "Nu există inițiative",
+    "empty_description": "Creează o inițiativă pentru un obiectiv comun.",
+    "projects": "Proiecte",
+    "add_project": "Adaugă proiect",
+    "remove_project": "Elimină proiectul",
+    "no_projects": "Nu există proiecte asociate.",
+    "status": "Stare",
+    "status_planned": "Planificată",
+    "status_in_progress": "În desfășurare",
+    "status_completed": "Finalizată",
+    "status_cancelled": "Anulată",
+    "start_date": "Data începerii",
+    "end_date": "Data încheierii",
+    "save": "Salvează inițiativa",
+    "delete": "Șterge inițiativa",
+    "delete_confirmation": "Sigur doriți să ștergeți această inițiativă?",
+    "select_project": "Selectează un proiect",
+    "project_summary": "{completed} din {total} elemente finalizate"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Încă nu există spații de lucru",
