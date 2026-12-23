@@ -36,20 +36,31 @@ type Props = {
 };
 
 type ActionType = TProjectAutomationAction["type"];
-type DraftAction = { type: ActionType; id: string };
+// key is a local-only identity for React list rendering, separate from id
+// (the label/member id, which starts empty and can repeat across draft
+// rows): never sent in toPayload().
+type DraftAction = { key: string; type: ActionType; id: string };
 type Draft = { name: string; toStateGroup: TStateGroups; actions: DraftAction[] };
+
+let draftActionKeySeq = 0;
+const newDraftActionKey = () => `draft-action-${(draftActionKeySeq += 1)}`;
 type Option<T extends string> = { value: T; label: string };
 
 const STATE_GROUPS: TStateGroups[] = ["backlog", "unstarted", "started", "completed", "cancelled"];
 const ACTION_TYPES: ActionType[] = ["assign_label", "assign_to"];
 
-const emptyDraft = (): Draft => ({ name: "", toStateGroup: "started", actions: [{ type: "assign_label", id: "" }] });
+const emptyDraft = (): Draft => ({
+  name: "",
+  toStateGroup: "started",
+  actions: [{ key: newDraftActionKey(), type: "assign_label", id: "" }],
+});
 
 function toDraft(automation: IProjectAutomation): Draft {
   return {
     name: automation.name,
     toStateGroup: automation.trigger_config.to_state_group,
     actions: automation.actions.map((action) => ({
+      key: newDraftActionKey(),
       type: action.type,
       id: action.type === "assign_label" ? action.label_id : action.assignee_id,
     })),
@@ -76,7 +87,7 @@ export const ProjectTriggerActions = observer(function ProjectTriggerActions({
   canEdit,
 }: Props) {
   const { t } = useTranslation();
-  const { getProjectLabels, fetchProjectLabels, getLabelById } = useLabel();
+  const { fetchProjectLabels, getLabelById } = useLabel();
   const {
     getUserDetails,
     project: { getProjectMemberIds, fetchProjectMembers },
@@ -317,7 +328,7 @@ export const ProjectTriggerActions = observer(function ProjectTriggerActions({
                       onClick={() =>
                         setDraft((current) => ({
                           ...current,
-                          actions: [...current.actions, { type: "assign_label", id: "" }],
+                          actions: [...current.actions, { key: newDraftActionKey(), type: "assign_label", id: "" }],
                         }))
                       }
                     />
@@ -327,7 +338,7 @@ export const ProjectTriggerActions = observer(function ProjectTriggerActions({
                       actionOptions.find((option) => option.value === action.type) ?? actionOptions[0];
                     return (
                       <div
-                        key={`${action.type}-${index}`}
+                        key={action.key}
                         className="flex flex-col gap-2 rounded-md border border-subtle p-3"
                       >
                         <div className="flex items-center gap-2">
