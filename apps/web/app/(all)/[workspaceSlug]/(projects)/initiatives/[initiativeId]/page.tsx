@@ -38,9 +38,12 @@ function InitiativeDetailPage() {
   useEffect(() => {
     if (!slug || !id) return;
     let cancelled = false;
-    void Promise.all([fetchInitiative(slug, id), fetchProjects(slug)]).then(
-      ([result]) => !cancelled && setInitiative(result)
-    );
+    void Promise.all([fetchInitiative(slug, id), fetchProjects(slug)])
+      // oxlint-disable-next-line promise/always-return
+      .then(([result]) => {
+        if (cancelled) return;
+        setInitiative(result);
+      });
     return () => {
       cancelled = true;
     };
