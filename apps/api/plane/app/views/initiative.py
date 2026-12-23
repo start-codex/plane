@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-from django.db.models import Count, Prefetch, Q
+from django.db.models import F, Func, OuterRef, Prefetch, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.response import Response
@@ -14,7 +14,7 @@ from plane.app.serializers import (
     InitiativeSerializer,
 )
 from plane.app.views.base import BaseViewSet
-from plane.db.models import Initiative, InitiativeProject, Project, WorkspaceMember
+from plane.db.models import Initiative, InitiativeProject, Issue, Project, ProjectMember, WorkspaceMember
 
 
 def visible_projects(user, slug):
@@ -39,25 +39,28 @@ def visible_projects(user, slug):
 
 
 def initiative_projects_queryset(user, slug):
+    # In a project where the caller is a guest without guest_view_all_features,
+    # count only their own work items — mirrors ProjectStatsEndpoint
+    # (analytic/base.py), which these counts are otherwise a duplicate of.
+    restricted_project_ids = ProjectMember.objects.filter(
+        member=user, is_active=True, role=ROLE.GUEST.value, project__guest_view_all_features=False
+    ).values("project_id")
+    hidden_from_guest = Q(project_id__in=restricted_project_ids) & ~Q(created_by=user)
+
     return visible_projects(user, slug).annotate(
-        total_issues=Count(
-            "project_issue",
-            filter=Q(
-                project_issue__deleted_at__isnull=True,
-                project_issue__archived_at__isnull=True,
-                project_issue__is_draft=False,
-            ),
-            distinct=True,
+        total_issues=(
+            Issue.issue_objects.filter(project_id=OuterRef("pk"))
+            .exclude(hidden_from_guest)
+            .order_by()
+            .annotate(count=Func(F("id"), function="Count"))
+            .values("count")
         ),
-        completed_issues=Count(
-            "project_issue",
-            filter=Q(
-                project_issue__deleted_at__isnull=True,
-                project_issue__archived_at__isnull=True,
-                project_issue__is_draft=False,
-                project_issue__state__group="completed",
-            ),
-            distinct=True,
+        completed_issues=(
+            Issue.issue_objects.filter(project_id=OuterRef("pk"), state__group="completed")
+            .exclude(hidden_from_guest)
+            .order_by()
+            .annotate(count=Func(F("id"), function="Count"))
+            .values("count")
         ),
     )
 
@@ -167,7 +170,11 @@ class InitiativeProjectViewSet(BaseViewSet):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
     def destroy(self, request, slug, pk=None, project_id=None):
         initiative = get_object_or_404(Initiative, pk=pk, workspace__slug=slug)
-        bridge = get_object_or_404(InitiativeProject, initiative=initiative, project_id=project_id)
+        # Same visibility gate as create(): a member can't unlink a project they
+        # can't see (e.g. a private project they're not on), which would
+        # otherwise also let them probe project_id existence via 404 vs 204.
+        project = get_object_or_404(visible_projects(request.user, slug), pk=project_id)
+        bridge = get_object_or_404(InitiativeProject, initiative=initiative, project=project)
         # Hard delete, not soft: Django's M2M manager (`initiative.projects`) joins straight
         # through the `InitiativeProject` table and ignores its SoftDeletionManager, so a
         # soft-deleted bridge row would still show up as a linked project everywhere `.projects`

@@ -109,9 +109,7 @@ class TestInitiativesAPI:
         initiative = Initiative.objects.create(name="Scope goal", workspace=workspace, created_by=create_user)
         other_workspace = Workspace.objects.create(name="Other Workspace", owner=create_user, slug="other-workspace")
         WorkspaceMember.objects.create(workspace=other_workspace, member=create_user, role=20)
-        foreign_project = Project.objects.create(
-            name="Foreign project", identifier="FRN", workspace=other_workspace
-        )
+        foreign_project = Project.objects.create(name="Foreign project", identifier="FRN", workspace=other_workspace)
 
         response = session_client.post(
             self.url(workspace, f"{initiative.id}/projects/"), {"project_id": str(foreign_project.id)}, format="json"
@@ -120,9 +118,7 @@ class TestInitiativesAPI:
         assert not InitiativeProject.objects.filter(initiative=initiative, project=foreign_project).exists()
 
     def test_member_without_project_access_cannot_see_secret_project(self, session_client, workspace, create_user):
-        secret_project = Project.objects.create(
-            name="Secret project", identifier="SEC", workspace=workspace, network=0
-        )
+        secret_project = Project.objects.create(name="Secret project", identifier="SEC", workspace=workspace, network=0)
         initiative = Initiative.objects.create(name="Confidential goal", workspace=workspace, created_by=create_user)
         InitiativeProject.objects.create(initiative=initiative, project=secret_project, workspace=workspace)
         member_client = _member_client(workspace)
@@ -135,3 +131,39 @@ class TestInitiativesAPI:
             self.url(workspace, f"{initiative.id}/projects/"), {"project_id": str(secret_project.id)}, format="json"
         )
         assert response.status_code == status.HTTP_404_NOT_FOUND, response.data
+
+    def test_member_cannot_detach_secret_project_they_cannot_see(self, session_client, workspace, create_user):
+        secret_project = Project.objects.create(name="Secret project", identifier="SE2", workspace=workspace, network=0)
+        initiative = Initiative.objects.create(name="Confidential goal 2", workspace=workspace, created_by=create_user)
+        InitiativeProject.objects.create(initiative=initiative, project=secret_project, workspace=workspace)
+        member_client = _member_client(workspace)
+
+        response = member_client.delete(self.url(workspace, f"{initiative.id}/projects/{secret_project.id}/"))
+
+        assert response.status_code == status.HTTP_404_NOT_FOUND, response.data
+        assert InitiativeProject.objects.filter(initiative=initiative, project=secret_project).exists()
+
+    def test_restricted_guest_only_sees_their_own_issues_in_project_summary(
+        self, session_client, workspace, create_user
+    ):
+        project = Project.objects.create(
+            name="Restricted guest project",
+            identifier="RGP",
+            workspace=workspace,
+            guest_view_all_features=False,
+        )
+        todo = State.objects.create(name="Todo", project=project, workspace=workspace, group="backlog")
+        Issue.objects.create(name="Someone else's issue", project=project, workspace=workspace, state=todo)
+        initiative = Initiative.objects.create(name="Restricted goal", workspace=workspace, created_by=create_user)
+        InitiativeProject.objects.create(initiative=initiative, project=project, workspace=workspace)
+        guest_client = _guest_client(workspace, project)
+        guest = ProjectMember.objects.get(project=project, role=5).member
+        # BaseModel.save() nulls created_by unless set this way (no request
+        # context in a test to derive it from).
+        own_issue = Issue(name="Guest's own issue", project=project, workspace=workspace)
+        own_issue.save(created_by_id=guest.id)
+
+        response = guest_client.get(self.url(workspace, f"{initiative.id}/"))
+
+        assert response.status_code == status.HTTP_200_OK, response.data
+        assert response.data["projects"][0]["total_issues"] == 1
