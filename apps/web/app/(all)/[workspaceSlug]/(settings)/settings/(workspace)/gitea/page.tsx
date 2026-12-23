@@ -29,6 +29,60 @@ import { GiteaWorkspaceSettingsHeader } from "./header";
 
 const giteaService = new GiteaService();
 
+type GiteaWebhookSecretFieldProps = {
+  config: TWorkspaceGiteaConfig | undefined;
+  revealedSecret: string | undefined;
+  isSecretVisible: boolean;
+  onToggleVisible: () => void;
+  onCopy: (value: string, message: string) => void;
+};
+
+function GiteaWebhookSecretField({
+  config,
+  revealedSecret,
+  isSecretVisible,
+  onToggleVisible,
+  onCopy,
+}: GiteaWebhookSecretFieldProps) {
+  const { t } = useTranslation();
+  return (
+    <InputGroup size="lg">
+      <Input
+        id="gitea-webhook-secret"
+        size="lg"
+        readOnly
+        type={isSecretVisible ? "text" : "password"}
+        value={revealedSecret ?? ""}
+        placeholder={!revealedSecret && config ? "•".repeat(30) : undefined}
+      />
+      {revealedSecret && (
+        <>
+          <IconButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            aria-label={t(
+              isSecretVisible
+                ? "workspace_settings.settings.gitea.hide_secret"
+                : "workspace_settings.settings.gitea.show_secret"
+            )}
+            icon={isSecretVisible ? <HideOutline className="size-4" /> : <ShowOutline className="size-4" />}
+            onClick={onToggleVisible}
+          />
+          <IconButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            aria-label={t("workspace_settings.settings.gitea.copy")}
+            icon={<CopyOutline className="size-4" />}
+            onClick={() => onCopy(revealedSecret, t("workspace_settings.settings.gitea.toasts.copied"))}
+          />
+        </>
+      )}
+    </InputGroup>
+  );
+}
+
 function GiteaSettingsPage({ params }: Route.ComponentProps) {
   const { workspaceSlug } = params;
   const { t } = useTranslation();
@@ -135,42 +189,13 @@ function GiteaSettingsPage({ params }: Route.ComponentProps) {
             <FieldLabel size="lg" inset={false} htmlFor="gitea-webhook-secret">
               {t("workspace_settings.settings.gitea.webhook_secret")}
             </FieldLabel>
-            <InputGroup size="lg">
-              <Input
-                id="gitea-webhook-secret"
-                size="lg"
-                readOnly
-                type={isSecretVisible ? "text" : "password"}
-                value={revealedSecret ?? ""}
-                placeholder={!revealedSecret && config ? "•".repeat(30) : undefined}
-              />
-              {revealedSecret && (
-                <>
-                  <IconButton
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    aria-label={t(
-                      isSecretVisible
-                        ? "workspace_settings.settings.gitea.hide_secret"
-                        : "workspace_settings.settings.gitea.show_secret"
-                    )}
-                    icon={isSecretVisible ? <HideOutline className="size-4" /> : <ShowOutline className="size-4" />}
-                    onClick={() => setIsSecretVisible((visible) => !visible)}
-                  />
-                  <IconButton
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    aria-label={t("workspace_settings.settings.gitea.copy")}
-                    icon={<CopyOutline className="size-4" />}
-                    onClick={() =>
-                      void copyValue(revealedSecret, t("workspace_settings.settings.gitea.toasts.copied"))
-                    }
-                  />
-                </>
-              )}
-            </InputGroup>
+            <GiteaWebhookSecretField
+              config={config}
+              revealedSecret={revealedSecret}
+              isSecretVisible={isSecretVisible}
+              onToggleVisible={() => setIsSecretVisible((visible) => !visible)}
+              onCopy={(value, message) => void copyValue(value, message)}
+            />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
