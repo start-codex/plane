@@ -320,6 +320,13 @@
           "text": "Gérer les fonctionnalités"
         }
       },
+      "epic": {
+        "title": "Les Epics ne sont pas activés pour ce projet.",
+        "description": "Activez les Epics depuis les paramètres du projet pour organiser les grands objectifs en éléments de travail traçables.",
+        "primary_button": {
+          "text": "Gérer les fonctionnalités"
+        }
+      },
       "page": {
         "title": "Les Pages ne sont pas activées pour le projet.",
         "description": "Les Pages sont les éléments constitutifs de votre projet. Activez les pages depuis les paramètres du projet pour commencer à les utiliser.",

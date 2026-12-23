@@ -444,6 +444,15 @@
     "title": {
       "label": "Judul Epik",
       "required": "Judul epik wajib diisi."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epik tidak ada",
+        "description": "Epik yang Anda cari tidak ada atau telah dihapus.",
+        "primary_button": {
+          "text": "Lihat proyek"
+        }
+      }
     }
   }
 }

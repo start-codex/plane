@@ -320,6 +320,13 @@
           "text": "Özellikleri yönet"
         }
       },
+      "epic": {
+        "title": "Epikler bu proje için etkin değil.",
+        "description": "Büyük hedefleri takip edilebilir iş öğeleri halinde düzenlemek için proje ayarlarından epikleri etkinleştirin.",
+        "primary_button": {
+          "text": "Özellikleri yönet"
+        }
+      },
       "page": {
         "title": "Sayfalar bu proje için etkin değil.",
         "description": "Sayfalar projenizin yapı taşlarıdır. Kullanmaya başlamak için proje ayarlarından sayfaları etkinleştirin.",

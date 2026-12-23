@@ -54,10 +54,6 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
   const issueStoreType = useIssueStoreType();
 
   let storeType = issueStoreFromProps ?? issueStoreType;
-  // Fallback to project store if epic store is used in issue modal.
-  if (storeType === EIssuesStoreType.EPIC) {
-    storeType = EIssuesStoreType.PROJECT;
-  }
   // ref
   const issueTitleRef = useRef<HTMLInputElement>(null);
   // states
@@ -406,6 +402,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
     isDuplicateModalOpen: isDuplicateModalOpen,
     handleDuplicateIssueModal: handleDuplicateIssueModal,
     isProjectSelectionDisabled: isProjectSelectionDisabled,
+    isEpic: storeType === EIssuesStoreType.EPIC,
   };
 
   return (

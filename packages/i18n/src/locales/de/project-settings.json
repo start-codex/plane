@@ -343,6 +343,13 @@
         "toggle_title": "Module aktivieren",
         "toggle_description": "Projektmitglieder können Module erstellen und bearbeiten."
       },
+      "epics": {
+        "title": "Epics",
+        "short_title": "Epics",
+        "description": "Organisieren Sie große Ziele in nachverfolgbare Arbeitselemente.",
+        "toggle_title": "Epics aktivieren",
+        "toggle_description": "Projektmitglieder können Epics erstellen und bearbeiten."
+      },
       "views": {
         "title": "Ansichten",
         "short_title": "Ansichten",

@@ -37,7 +37,7 @@ from plane.utils.grouper import (
     issue_on_results,
     issue_queryset_grouper,
 )
-from plane.utils.issue_filters import issue_filters
+from plane.utils.issue_filters import is_epic_request, issue_filters
 from plane.utils.order_queryset import order_issue_queryset
 from plane.utils.paginator import GroupedOffsetPaginator, SubGroupedOffsetPaginator
 from plane.app.permissions import allow_permission, ROLE, visible_relation_prefetches
@@ -95,12 +95,14 @@ class IssueArchiveViewSet(BaseViewSet):
         )
 
     def get_queryset(self):
-        return (
-            Issue.objects.filter(Q(type__isnull=True) | Q(type__is_epic=False))
-            .filter(archived_at__isnull=False)
-            .filter(project_id=self.kwargs.get("project_id"))
-            .filter(workspace__slug=self.kwargs.get("slug"))
+        queryset = Issue.objects.filter(
+            archived_at__isnull=False,
+            project_id=self.kwargs.get("project_id"),
+            workspace__slug=self.kwargs.get("slug"),
         )
+        if is_epic_request(self.request):
+            return queryset.filter(type__is_epic=True)
+        return queryset.filter(Q(type__isnull=True) | Q(type__is_epic=False))
 
     @method_decorator(gzip_page)
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])

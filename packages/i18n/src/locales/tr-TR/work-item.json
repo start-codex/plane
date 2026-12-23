@@ -444,6 +444,15 @@
     "title": {
       "label": "Epik Başlığı",
       "required": "Epik başlığı gereklidir."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epik mevcut değil",
+        "description": "Aradığınız epik mevcut değil veya silinmiş.",
+        "primary_button": {
+          "text": "Projeleri görüntüle"
+        }
+      }
     }
   }
 }

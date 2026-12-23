@@ -444,6 +444,15 @@
     "title": {
       "label": "史诗标题",
       "required": "史诗标题为必填项"
+    },
+    "empty_state": {
+      "detail": {
+        "title": "史诗不存在",
+        "description": "您查找的史诗不存在或已被删除。",
+        "primary_button": {
+          "text": "查看项目"
+        }
+      }
     }
   }
 }

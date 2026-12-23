@@ -52,6 +52,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import { useWorkspaceDraftIssues } from "@/hooks/store/workspace-draft";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { useProjectIssueProperties } from "@/hooks/use-project-issue-properties";
+import { IssueTypeService } from "@/services/issue";
 
 export interface IssueFormProps {
   data?: Partial<TIssue>;
@@ -76,6 +77,7 @@ export interface IssueFormProps {
   isProjectSelectionDisabled?: boolean;
   showActionButtons?: boolean;
   dataResetProperties?: any[];
+  isEpic?: boolean;
 }
 
 export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormProps) {
@@ -100,6 +102,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
     isProjectSelectionDisabled = false,
     showActionButtons = true,
     dataResetProperties = [],
+    isEpic = false,
   } = props;
 
   // states
@@ -136,6 +139,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
   } = useIssueDetail();
   const { fetchCycles } = useProjectIssueProperties();
   const { getStateById } = useProjectState();
+  const issueTypeService = useRef(new IssueTypeService()).current;
 
   // form info
   const methods = useForm<TIssue>({
@@ -197,6 +201,15 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, projectId]);
+
+  useEffect(() => {
+    if (!isEpic || !workspaceSlug || !projectId) return;
+
+    issueTypeService.getProjectIssueTypes(workspaceSlug.toString(), projectId, true).then((types) => {
+      const epicType = types.find((type) => type.is_epic);
+      if (epicType) setValue("type_id", epicType.id, { shouldValidate: true });
+    });
+  }, [isEpic, issueTypeService, projectId, setValue, workspaceSlug]);
 
   useEffect(() => {
     if (workItemTemplateId && editorRef.current) {

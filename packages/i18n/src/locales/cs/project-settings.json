@@ -343,6 +343,13 @@
         "toggle_title": "Povolit moduly",
         "toggle_description": "Členové projektu budou moci vytvářet a upravovat moduly."
       },
+      "epics": {
+        "title": "Epiky",
+        "short_title": "Epiky",
+        "description": "Organizujte velké cíle do sledovatelných pracovních položek.",
+        "toggle_title": "Povolit epiky",
+        "toggle_description": "Členové projektu budou moci vytvářet a upravovat epiky."
+      },
       "views": {
         "title": "Zobrazení",
         "short_title": "Zobrazení",

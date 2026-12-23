@@ -320,6 +320,13 @@
           "text": "Kelola fitur"
         }
       },
+      "epic": {
+        "title": "Epik belum diaktifkan untuk proyek ini.",
+        "description": "Aktifkan epik dari pengaturan proyek untuk mengatur tujuan besar menjadi item pekerjaan yang dapat dilacak.",
+        "primary_button": {
+          "text": "Kelola fitur"
+        }
+      },
       "page": {
         "title": "Halaman tidak diaktifkan untuk proyek ini.",
         "description": "Halaman adalah blok bangunan dari proyek Anda. Aktifkan halaman dari pengaturan proyek untuk mulai menggunakannya.",

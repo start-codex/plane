@@ -44,6 +44,8 @@ from plane.db.models import (
     IssueDescriptionVersion,
     ProjectMember,
     EstimatePoint,
+    IssueType,
+    ProjectIssueType,
 )
 from plane.utils.content_validator import (
     validate_html_content,
@@ -101,6 +103,9 @@ class IssueCreateSerializer(BaseSerializer):
     )
     project_id = serializers.UUIDField(source="project.id", read_only=True)
     workspace_id = serializers.UUIDField(source="workspace.id", read_only=True)
+    type_id = serializers.PrimaryKeyRelatedField(
+        source="type", queryset=IssueType.objects.all(), required=False, allow_null=True
+    )
 
     class Meta:
         model = Issue
@@ -138,6 +143,15 @@ class IssueCreateSerializer(BaseSerializer):
         return data
 
     def validate(self, attrs):
+        issue_type = attrs.get("type")
+        if issue_type and not ProjectIssueType.objects.filter(
+            project_id=self.context.get("project_id"), issue_type=issue_type, deleted_at__isnull=True
+        ).exists():
+            raise serializers.ValidationError("Issue type is not available in this project")
+
+        if self.context.get("require_epic_type") and issue_type and not issue_type.is_epic:
+            raise serializers.ValidationError("Issue type must be an epic type")
+
         allow_triage = self.context.get("allow_triage_state", False)
         state_manager = State.triage_objects if allow_triage else State.objects
 
@@ -800,11 +814,22 @@ class IssueSerializer(DynamicBaseSerializer):
     # Many to many
     label_ids = serializers.ListField(child=serializers.UUIDField(), required=False)
     assignee_ids = serializers.ListField(child=serializers.UUIDField(), required=False)
+    type_id = serializers.PrimaryKeyRelatedField(read_only=True, source="type")
+    is_epic = serializers.SerializerMethodField()
 
     # Count items
     sub_issues_count = serializers.IntegerField(read_only=True)
     attachment_count = serializers.IntegerField(read_only=True)
     link_count = serializers.IntegerField(read_only=True)
+
+    def get_is_epic(self, obj):
+        # Prefer the queryset's annotate(is_epic=F("type__is_epic")) when present
+        # to avoid an extra per-row query for the type FK; fall back to
+        # traversing the relation for querysets that don't annotate it.
+        annotated = getattr(obj, "is_epic", None)
+        if annotated is not None:
+            return annotated
+        return obj.type.is_epic if obj.type_id else False
 
     class Meta:
         model = Issue
@@ -820,6 +845,8 @@ class IssueSerializer(DynamicBaseSerializer):
             "target_date",
             "sequence_id",
             "project_id",
+            "type_id",
+            "is_epic",
             "parent_id",
             "cycle_id",
             "module_ids",
@@ -863,6 +890,15 @@ class IssueListDetailSerializer(serializers.Serializer):
     def get_assignee_ids(self, obj):
         return [assignee.assignee_id for assignee in obj.issue_assignee.all()]
 
+    def _get_is_epic(self, obj):
+        # Prefer the queryset's annotate(is_epic=F("type__is_epic")) when present
+        # to avoid an extra per-row query for the type FK; fall back to
+        # traversing the relation for querysets that don't annotate it.
+        annotated = getattr(obj, "is_epic", None)
+        if annotated is not None:
+            return annotated
+        return obj.type.is_epic if obj.type_id else False
+
     def to_representation(self, instance):
         data = {
             # Basic fields
@@ -877,6 +913,8 @@ class IssueListDetailSerializer(serializers.Serializer):
             "target_date": instance.target_date,
             "sequence_id": instance.sequence_id,
             "project_id": instance.project_id,
+            "type_id": instance.type_id,
+            "is_epic": self._get_is_epic(instance),
             "parent_id": instance.parent_id,
             "created_at": instance.created_at,
             "updated_at": instance.updated_at,

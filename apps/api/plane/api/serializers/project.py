@@ -81,6 +81,7 @@ class ProjectCreateSerializer(BaseSerializer):
             "cover_image",
             "module_view",
             "cycle_view",
+            "epic_view",
             "issue_views_view",
             "page_view",
             "intake_view",

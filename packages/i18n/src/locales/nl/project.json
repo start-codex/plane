@@ -320,6 +320,13 @@
           "text": "Functies beheren"
         }
       },
+      "epic": {
+        "title": "Epics zijn niet ingeschakeld voor dit project.",
+        "description": "Schakel Epics in via de projectinstellingen om grote doelen te organiseren in traceerbare werkitems.",
+        "primary_button": {
+          "text": "Functies beheren"
+        }
+      },
       "page": {
         "title": "Pagina's zijn niet ingeschakeld voor het project.",
         "description": "Pagina's zijn de bouwstenen van je project. Schakel pagina's in via de projectinstellingen om ze te gaan gebruiken.",

@@ -444,6 +444,15 @@
     "title": {
       "label": "Název epiku",
       "required": "Název epiku je povinný."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epik neexistuje",
+        "description": "Epik, který hledáte, neexistuje nebo byl odstraněn.",
+        "primary_button": {
+          "text": "Zobrazit projekty"
+        }
+      }
     }
   }
 }

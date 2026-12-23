@@ -444,6 +444,15 @@
     "title": {
       "label": "Epic Title",
       "required": "Epic title is required."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epic does not exist",
+        "description": "The epic you are looking for does not exist or has been deleted.",
+        "primary_button": {
+          "text": "View projects"
+        }
+      }
     }
   }
 }

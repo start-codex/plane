@@ -444,6 +444,15 @@
     "title": {
       "label": "Epic-Titel",
       "required": "Ein Titel für das Epic ist erforderlich."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epic nicht vorhanden",
+        "description": "Das gesuchte Epic ist nicht vorhanden oder wurde gelöscht.",
+        "primary_button": {
+          "text": "Projekte anzeigen"
+        }
+      }
     }
   }
 }

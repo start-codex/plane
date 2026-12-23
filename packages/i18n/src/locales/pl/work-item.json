@@ -444,6 +444,15 @@
     "title": {
       "label": "Tytuł epiku",
       "required": "Tytuł epiku jest wymagany."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epik nie istnieje",
+        "description": "Epik, którego szukasz, nie istnieje lub został usunięty.",
+        "primary_button": {
+          "text": "Wyświetl projekty"
+        }
+      }
     }
   }
 }

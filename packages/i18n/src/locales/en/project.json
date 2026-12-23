@@ -313,6 +313,13 @@
           "text": "Manage features"
         }
       },
+      "epic": {
+        "title": "Epics are not enabled for this project.",
+        "description": "Enable epics from project settings to organize large goals into trackable work items.",
+        "primary_button": {
+          "text": "Manage features"
+        }
+      },
       "module": {
         "title": "Modules are not enabled for the project.",
         "description": "Modules are the building blocks of your project. Enable modules from project settings to start using them.",

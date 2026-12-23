@@ -444,6 +444,15 @@
     "title": {
       "label": "Titlu sarcină majoră",
       "required": "Titlul sarcinii majore este obligatoriu."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epicul nu există",
+        "description": "Epicul pe care îl căutați nu există sau a fost șters.",
+        "primary_button": {
+          "text": "Vezi proiectele"
+        }
+      }
     }
   }
 }

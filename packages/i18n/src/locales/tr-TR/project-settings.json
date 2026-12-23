@@ -343,6 +343,13 @@
         "toggle_title": "Modülleri etkinleştir",
         "toggle_description": "Proje üyeleri modüller oluşturabilir ve düzenleyebilir."
       },
+      "epics": {
+        "title": "Epikler",
+        "short_title": "Epikler",
+        "description": "Büyük hedefleri takip edilebilir iş öğeleri halinde düzenleyin.",
+        "toggle_title": "Epikleri etkinleştir",
+        "toggle_description": "Proje üyeleri epik oluşturabilir ve düzenleyebilir."
+      },
       "views": {
         "title": "Görünümler",
         "short_title": "Görünümler",

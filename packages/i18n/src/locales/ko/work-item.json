@@ -444,6 +444,15 @@
     "title": {
       "label": "에픽 제목",
       "required": "에픽 제목이 필요합니다."
+    },
+    "empty_state": {
+      "detail": {
+        "title": "에픽이 존재하지 않습니다",
+        "description": "찾으시는 에픽이 존재하지 않거나 삭제되었습니다.",
+        "primary_button": {
+          "text": "프로젝트 보기"
+        }
+      }
     }
   }
 }

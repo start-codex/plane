@@ -343,6 +343,13 @@
         "toggle_title": "Modules inschakelen",
         "toggle_description": "Projectleden kunnen modules aanmaken en bewerken."
       },
+      "epics": {
+        "title": "Epics",
+        "short_title": "Epics",
+        "description": "Organiseer grote doelen in traceerbare werkitems.",
+        "toggle_title": "Epics inschakelen",
+        "toggle_description": "Projectleden kunnen Epics aanmaken en bewerken."
+      },
       "views": {
         "title": "Weergaven",
         "short_title": "Weergaven",

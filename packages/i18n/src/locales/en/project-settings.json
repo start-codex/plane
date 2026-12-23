@@ -343,6 +343,13 @@
         "toggle_title": "Enable modules",
         "toggle_description": "Project members will be able to create and edit modules."
       },
+      "epics": {
+        "title": "Epics",
+        "short_title": "Epics",
+        "description": "Organize large goals into trackable work items.",
+        "toggle_title": "Enable epics",
+        "toggle_description": "Project members will be able to create and edit epics."
+      },
       "views": {
         "title": "Views",
         "short_title": "Views",

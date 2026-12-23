@@ -444,6 +444,15 @@
     "title": {
       "label": "エピックのタイトル",
       "required": "エピックのタイトルは必須です。"
+    },
+    "empty_state": {
+      "detail": {
+        "title": "エピックが存在しません",
+        "description": "お探しのエピックは存在しないか、削除されています。",
+        "primary_button": {
+          "text": "プロジェクトを表示"
+        }
+      }
     }
   }
 }

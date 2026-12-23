@@ -444,6 +444,15 @@
     "title": {
       "label": "Tiêu đề sử thi",
       "required": "Tiêu đề sử thi là bắt buộc"
+    },
+    "empty_state": {
+      "detail": {
+        "title": "Epic không tồn tại",
+        "description": "Epic bạn đang tìm không tồn tại hoặc đã bị xóa.",
+        "primary_button": {
+          "text": "Xem dự án"
+        }
+      }
     }
   }
 }

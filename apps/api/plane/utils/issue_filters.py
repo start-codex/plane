@@ -11,6 +11,25 @@ from django.utils import timezone
 # The date from pattern
 pattern = re.compile(r"\d+_(weeks|months)$")
 
+# URL pattern names (see apps/api/plane/app/urls/issue.py) that route to the
+# epic-flavoured variant of a shared issue view. Matched against
+# request.resolver_match.url_name, which is set by the URL conf and never
+# derived from user-controlled input (unlike request.path, which contains the
+# workspace slug and could otherwise collide with "epics").
+EPIC_URL_NAMES = frozenset(
+    {
+        "project-epic",
+        "project-epic-detail",
+        "project-epics-paginated",
+        "epic-archive",
+    }
+)
+
+
+def is_epic_request(request):
+    url_name = getattr(request.resolver_match, "url_name", None)
+    return url_name in EPIC_URL_NAMES
+
 
 # check the valid uuids
 def filter_valid_uuids(uuid_list):
@@ -203,6 +222,25 @@ def filter_created_by(params, issue_filter, method, prefix=""):
 def filter_name(params, issue_filter, method, prefix=""):
     if params.get("name", "") != "":
         issue_filter[f"{prefix}name__icontains"] = params.get("name")
+    return issue_filter
+
+
+def filter_type_id(params, issue_filter, method, prefix=""):
+    if method == "GET":
+        type_ids = filter_valid_uuids([item for item in params.get("type_id").split(",") if item != "null"])
+        if type_ids:
+            issue_filter[f"{prefix}type_id__in"] = type_ids
+    elif params.get("type_id") and params.get("type_id") != "null":
+        issue_filter[f"{prefix}type_id__in"] = params.get("type_id")
+    return issue_filter
+
+
+def filter_is_epic(params, issue_filter, method, prefix=""):
+    value = params.get("is_epic")
+    if value in ("true", True):
+        issue_filter[f"{prefix}type__is_epic"] = True
+    elif value in ("false", False):
+        issue_filter[f"{prefix}type__is_epic"] = False
     return issue_filter
 
 
@@ -440,6 +478,8 @@ def issue_filters(query_params, method, prefix=""):
         "created_by": filter_created_by,
         "logged_by": filter_logged_by,
         "name": filter_name,
+        "type_id": filter_type_id,
+        "is_epic": filter_is_epic,
         "created_at": filter_created_at,
         "updated_at": filter_updated_at,
         "start_date": filter_start_date,

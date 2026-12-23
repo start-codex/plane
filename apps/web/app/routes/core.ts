@@ -162,6 +162,20 @@ export const coreRoutes: RouteConfigEntry[] = [
             ),
           ]),
 
+          // Epic Detail
+          route(
+            ":workspaceSlug/projects/:projectId/epics/:epicId",
+            "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/epics/(detail)/[epicId]/page.tsx"
+          ),
+
+          // Epics List
+          layout("./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/epics/(list)/layout.tsx", [
+            route(
+              ":workspaceSlug/projects/:projectId/epics",
+              "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/epics/(list)/page.tsx"
+            ),
+          ]),
+
           // Module Detail
           layout("./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/modules/(detail)/layout.tsx", [
             route(
@@ -310,6 +324,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/settings/projects/:projectId/features/modules",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/modules/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/features/epics",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/features/epics/page.tsx"
             ),
             route(
               ":workspaceSlug/settings/projects/:projectId/features/views",

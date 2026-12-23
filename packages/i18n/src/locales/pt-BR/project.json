@@ -320,6 +320,13 @@
           "text": "Gerenciar funcionalidades"
         }
       },
+      "epic": {
+        "title": "Os Epics não estão habilitados para este projeto.",
+        "description": "Habilite os Epics nas configurações do projeto para organizar grandes objetivos em itens de trabalho rastreáveis.",
+        "primary_button": {
+          "text": "Gerenciar funcionalidades"
+        }
+      },
       "page": {
         "title": "As páginas não estão habilitadas para o projeto.",
         "description": "As páginas são os blocos de construção do seu projeto. Habilite as páginas nas configurações do projeto para começar a usá-las.",

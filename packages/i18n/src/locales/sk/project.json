@@ -320,6 +320,13 @@
           "text": "Spravovať funkcie"
         }
       },
+      "epic": {
+        "title": "Epiky nie sú povolené pre tento projekt.",
+        "description": "Povoľte epiky v nastaveniach projektu, aby ste veľké ciele usporiadali do sledovateľných pracovných položiek.",
+        "primary_button": {
+          "text": "Spravovať funkcie"
+        }
+      },
       "page": {
         "title": "Stránky nie sú povolené",
         "description": "Aktivujte stránky v nastaveniach projektu.",

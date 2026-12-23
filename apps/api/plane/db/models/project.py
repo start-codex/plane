@@ -94,6 +94,7 @@ class Project(ChangeTrackerMixin, BaseModel):
     icon_prop = models.JSONField(null=True)
     module_view = models.BooleanField(default=False)
     cycle_view = models.BooleanField(default=False)
+    epic_view = models.BooleanField(default=True)
     issue_views_view = models.BooleanField(default=False)
     page_view = models.BooleanField(default=True)
     intake_view = models.BooleanField(default=False)

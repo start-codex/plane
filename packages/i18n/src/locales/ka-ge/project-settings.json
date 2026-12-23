@@ -343,6 +343,13 @@
         "toggle_title": "Enable modules",
         "toggle_description": "Project members will be able to create and edit modules."
       },
+      "epics": {
+        "title": "ეპიკები",
+        "short_title": "ეპიკები",
+        "description": "მოაწყვეთ დიდი მიზნები თვალსაჩინო სამუშაო ელემენტებად.",
+        "toggle_title": "ეპიკების ჩართვა",
+        "toggle_description": "პროექტის წევრებს შეეძლებათ ეპიკების შექმნა და რედაქტირება."
+      },
       "views": {
         "title": "Views",
         "short_title": "Views",
