@@ -183,6 +183,22 @@
       "select": "Seleccionar un sistema de estimaciones"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Reglas de activación y acción",
+        "description": "Aplica etiquetas o responsables automáticamente cuando un elemento de trabajo pase a un grupo de estados.",
+        "new_rule": "Nueva regla",
+        "edit_rule": "Editar regla",
+        "name_placeholder": "p. ej., Asignar QA cuando empiece el trabajo",
+        "when": "Cuando el grupo de estados cambie a",
+        "actions": "Acciones",
+        "add_action": "Añadir acción",
+        "assign_label": "Asignar etiqueta",
+        "assign_to": "Asignar a",
+        "remove_action": "Quitar acción",
+        "save": "Guardar regla",
+        "empty": "Aún no hay reglas de activación y acción.",
+        "delete_confirmation": "¿Eliminar esta regla?"
+      },
       "label": "Automatizaciones",
       "heading": "Automatizaciones",
       "description": "Configura acciones automatizadas para optimizar tu flujo de trabajo de gestión de proyectos y reducir tareas manuales.",

@@ -5,6 +5,7 @@
  */
 
 export * from "./activity";
+export * from "./automation";
 export * from "./project_filters";
 export * from "./projects";
 export * from "./project_link";

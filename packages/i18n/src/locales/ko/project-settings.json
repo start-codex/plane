@@ -183,6 +183,22 @@
       "select": "견적 시스템 선택"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "트리거 및 작업 규칙",
+        "description": "작업 항목이 상태 그룹으로 이동하면 라벨 또는 담당자를 자동으로 지정합니다.",
+        "new_rule": "새 규칙",
+        "edit_rule": "규칙 편집",
+        "name_placeholder": "예: 작업 시작 시 QA 지정",
+        "when": "상태 그룹이 다음으로 변경되면",
+        "actions": "작업",
+        "add_action": "작업 추가",
+        "assign_label": "라벨 지정",
+        "assign_to": "담당자 지정",
+        "remove_action": "작업 삭제",
+        "save": "규칙 저장",
+        "empty": "아직 트리거 및 작업 규칙이 없습니다.",
+        "delete_confirmation": "이 규칙을 삭제할까요?"
+      },
       "label": "자동화",
       "heading": "자동화",
       "description": "자동화된 액션을 구성하여 프로젝트 관리 워크플로우를 간소화하고 수동 작업을 줄이세요.",

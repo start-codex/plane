@@ -33,6 +33,7 @@ from .user.base import (
 
 
 from .base import BaseAPIView, BaseViewSet
+from .automation import ProjectAutomationListCreateAPIEndpoint, ProjectAutomationDetailAPIEndpoint
 
 from .workspace.base import (
     WorkSpaceViewSet,

@@ -183,6 +183,22 @@
       "select": "Seleziona un sistema di stime"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Regole di attivazione e azione",
+        "description": "Applica automaticamente etichette o assegnatari quando un elemento di lavoro passa a un gruppo di stati.",
+        "new_rule": "Nuova regola",
+        "edit_rule": "Modifica regola",
+        "name_placeholder": "es. Assegna QA quando inizia il lavoro",
+        "when": "Quando il gruppo di stati cambia in",
+        "actions": "Azioni",
+        "add_action": "Aggiungi azione",
+        "assign_label": "Assegna etichetta",
+        "assign_to": "Assegna a",
+        "remove_action": "Rimuovi azione",
+        "save": "Salva regola",
+        "empty": "Nessuna regola di attivazione e azione.",
+        "delete_confirmation": "Eliminare questa regola?"
+      },
       "label": "Automatizzazioni",
       "heading": "Automazioni",
       "description": "Configura azioni automatizzate per ottimizzare il flusso di gestione del progetto e ridurre le attività manuali.",

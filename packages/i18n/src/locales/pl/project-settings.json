@@ -183,6 +183,22 @@
       "select": "Wybierz system szacowania"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Reguły wyzwalacza i akcji",
+        "description": "Automatycznie dodawaj etykiety lub osoby przypisane, gdy element pracy przejdzie do grupy stanów.",
+        "new_rule": "Nowa reguła",
+        "edit_rule": "Edytuj regułę",
+        "name_placeholder": "np. Przypisz QA po rozpoczęciu pracy",
+        "when": "Gdy grupa stanów zmieni się na",
+        "actions": "Akcje",
+        "add_action": "Dodaj akcję",
+        "assign_label": "Przypisz etykietę",
+        "assign_to": "Przypisz do",
+        "remove_action": "Usuń akcję",
+        "save": "Zapisz regułę",
+        "empty": "Brak reguł wyzwalacza i akcji.",
+        "delete_confirmation": "Usunąć tę regułę?"
+      },
       "label": "Automatyzacja",
       "heading": "Automatyzacje",
       "description": "Skonfiguruj automatyczne akcje, aby usprawnić przepływ zarządzania projektem i zmniejszyć liczbę zadań ręcznych.",

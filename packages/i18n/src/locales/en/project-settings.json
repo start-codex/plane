@@ -183,6 +183,22 @@
       "select": "Select an estimate system"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Trigger & action rules",
+        "description": "Apply labels or assignees automatically when an issue moves to a state group.",
+        "new_rule": "New rule",
+        "edit_rule": "Edit rule",
+        "name_placeholder": "e.g. Assign QA when work starts",
+        "when": "When the state group changes to",
+        "actions": "Actions",
+        "add_action": "Add action",
+        "assign_label": "Assign label",
+        "assign_to": "Assign to",
+        "remove_action": "Remove action",
+        "save": "Save rule",
+        "empty": "No trigger & action rules yet.",
+        "delete_confirmation": "Delete this rule?"
+      },
       "label": "Automations",
       "heading": "Automations",
       "description": "Configure automated actions to streamline your project management workflow and reduce manual tasks.",

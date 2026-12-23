@@ -183,6 +183,22 @@
       "select": "Pilih sistem estimasi"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Aturan pemicu dan tindakan",
+        "description": "Terapkan label atau penerima tugas secara otomatis saat item pekerjaan berpindah ke grup status.",
+        "new_rule": "Aturan baru",
+        "edit_rule": "Edit aturan",
+        "name_placeholder": "misalnya, Tetapkan QA saat pekerjaan dimulai",
+        "when": "Saat grup status berubah menjadi",
+        "actions": "Tindakan",
+        "add_action": "Tambahkan tindakan",
+        "assign_label": "Tetapkan label",
+        "assign_to": "Tetapkan kepada",
+        "remove_action": "Hapus tindakan",
+        "save": "Simpan aturan",
+        "empty": "Belum ada aturan pemicu dan tindakan.",
+        "delete_confirmation": "Hapus aturan ini?"
+      },
       "label": "Otomatisasi",
       "heading": "Otomatisasi",
       "description": "Konfigurasikan aksi otomatis untuk menyederhanakan alur kerja manajemen proyek Anda dan mengurangi tugas manual.",

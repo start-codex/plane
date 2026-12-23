@@ -183,6 +183,22 @@
       "select": "見積もりシステムを選択"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "トリガーとアクションのルール",
+        "description": "作業項目がステータスグループに移動したときに、ラベルや担当者を自動的に設定します。",
+        "new_rule": "新しいルール",
+        "edit_rule": "ルールを編集",
+        "name_placeholder": "例：作業開始時に QA を割り当てる",
+        "when": "ステータスグループが次に変わったとき",
+        "actions": "アクション",
+        "add_action": "アクションを追加",
+        "assign_label": "ラベルを割り当てる",
+        "assign_to": "担当者を割り当てる",
+        "remove_action": "アクションを削除",
+        "save": "ルールを保存",
+        "empty": "トリガーとアクションのルールはまだありません。",
+        "delete_confirmation": "このルールを削除しますか？"
+      },
       "label": "自動化",
       "heading": "自動化",
       "description": "プロジェクト管理ワークフローを効率化し、手動タスクを削減するために自動化アクションを設定します。",

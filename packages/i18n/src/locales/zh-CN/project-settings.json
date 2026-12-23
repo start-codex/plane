@@ -183,6 +183,22 @@
       "select": "选择估算系统"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "触发器和操作规则",
+        "description": "当工作项移至某个状态组时，自动应用标签或分配负责人。",
+        "new_rule": "新建规则",
+        "edit_rule": "编辑规则",
+        "name_placeholder": "例如：工作开始时分配 QA",
+        "when": "当状态组变为",
+        "actions": "操作",
+        "add_action": "添加操作",
+        "assign_label": "分配标签",
+        "assign_to": "分配给",
+        "remove_action": "移除操作",
+        "save": "保存规则",
+        "empty": "尚无触发器和操作规则。",
+        "delete_confirmation": "删除此规则？"
+      },
       "label": "自动化",
       "heading": "自动化",
       "description": "配置自动化操作以简化项目管理工作流并减少手动任务。",

@@ -183,6 +183,22 @@
       "select": "Selectează un sistem de estimări"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Reguli de declanșare și acțiune",
+        "description": "Aplică automat etichete sau persoane desemnate atunci când un element de lucru trece într-un grup de stări.",
+        "new_rule": "Regulă nouă",
+        "edit_rule": "Editează regula",
+        "name_placeholder": "de ex. Desemnează QA când începe lucrul",
+        "when": "Când grupul de stări se schimbă în",
+        "actions": "Acțiuni",
+        "add_action": "Adaugă acțiune",
+        "assign_label": "Desemnează eticheta",
+        "assign_to": "Desemnează pentru",
+        "remove_action": "Elimină acțiunea",
+        "save": "Salvează regula",
+        "empty": "Nu există încă reguli de declanșare și acțiune.",
+        "delete_confirmation": "Ștergi această regulă?"
+      },
       "label": "Automatizări",
       "heading": "Automatizări",
       "description": "Configurează acțiuni automate pentru a-ți eficientiza fluxul de lucru al proiectului și a reduce sarcinile manuale.",

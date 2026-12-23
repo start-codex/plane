@@ -183,6 +183,22 @@
       "select": "Selecteer een inschattingssysteem"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Regels voor triggers en acties",
+        "description": "Pas automatisch labels toe of wijs personen toe wanneer een werkitem naar een statusgroep gaat.",
+        "new_rule": "Nieuwe regel",
+        "edit_rule": "Regel bewerken",
+        "name_placeholder": "bijv. QA toewijzen wanneer het werk begint",
+        "when": "Wanneer de statusgroep verandert in",
+        "actions": "Acties",
+        "add_action": "Actie toevoegen",
+        "assign_label": "Label toewijzen",
+        "assign_to": "Toewijzen aan",
+        "remove_action": "Actie verwijderen",
+        "save": "Regel opslaan",
+        "empty": "Er zijn nog geen trigger- en actieregels.",
+        "delete_confirmation": "Deze regel verwijderen?"
+      },
       "label": "Automatiseringen",
       "heading": "Automatiseringen",
       "description": "Configureer geautomatiseerde acties om je projectbeheerworkflow te stroomlijnen en handmatige taken te verminderen.",

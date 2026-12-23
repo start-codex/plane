@@ -11,7 +11,7 @@ import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import type { IProject } from "@plane/types";
 import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
-import { AutoArchiveAutomation, AutoCloseAutomation } from "@/components/automation";
+import { AutoArchiveAutomation, AutoCloseAutomation, ProjectTriggerActions } from "@/components/automation";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
@@ -42,16 +42,23 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Something went wrong. Please try again.",
+        title: t("common.error"),
+        message: t("common.something_went_wrong_please_try_again"),
       });
     }
   };
 
   // derived values
-  const pageTitle = projectDetails?.name ? `${projectDetails?.name} - Automations` : undefined;
+  const pageTitle = projectDetails?.name
+    ? `${projectDetails?.name} - ${t("project_settings.automations.label")}`
+    : undefined;
 
-  if (workspaceUserInfo && !canPerformProjectAdminActions) {
+  const canPerformProjectMemberActions = allowPermissions(
+    [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
+    EUserPermissionsLevel.PROJECT
+  );
+
+  if (workspaceUserInfo && !canPerformProjectMemberActions) {
     return <NotAuthorizedView section="settings" isProjectView className="h-auto" />;
   }
 
@@ -62,6 +69,11 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
         <SettingsHeading
           title={t("project_settings.automations.heading")}
           description={t("project_settings.automations.description")}
+        />
+        <ProjectTriggerActions
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          canEdit={canPerformProjectAdminActions}
         />
         <div className="mt-6 flex flex-col gap-4">
           <AutoArchiveAutomation handleChange={handleChange} />

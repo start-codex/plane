@@ -56,6 +56,7 @@ from .cycle import (
     CycleUserPropertiesSerializer,
 )
 from .asset import FileAssetSerializer
+from .automation import ProjectAutomationSerializer
 from .issue import (
     IssueCreateSerializer,
     IssueActivitySerializer,
