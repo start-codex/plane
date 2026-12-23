@@ -48,6 +48,35 @@ class TestGiteaConfigSecretKeyScope:
         assert response.json()["base_url"] == "https://git2.example.com"
 
     @pytest.mark.django_db
+    def test_regenerate_secret_as_string_false_does_not_leak_webhook_secret(self, session_client, workspace):
+        # bool("false") is True in Python; this must be read through DRF's
+        # parsed boolean, not bool(request.data[...]), or sending the literal
+        # JSON string "false" would reveal the existing secret on an update
+        # that never asked to regenerate it.
+        _make_config(workspace)
+
+        response = session_client.post(
+            _config_url(workspace.slug),
+            {"base_url": "https://git2.example.com", "regenerate_secret": "false"},
+            format="json",
+        )
+
+        assert response.status_code == status.HTTP_200_OK
+        assert "webhook_secret" not in response.json()
+
+    @pytest.mark.django_db
+    def test_webhook_secret_cannot_be_set_by_client(self, session_client, workspace):
+        response = session_client.post(
+            _config_url(workspace.slug),
+            {"base_url": "https://git.example.com", "webhook_secret": "attacker-chosen-secret"},
+            format="json",
+        )
+
+        assert response.status_code == status.HTTP_201_CREATED
+        config = WorkspaceGiteaConfig.objects.get(workspace=workspace)
+        assert config.webhook_secret != "attacker-chosen-secret"
+
+    @pytest.mark.django_db
     def test_create_reveals_webhook_secret(self, session_client, workspace):
         response = session_client.post(
             _config_url(workspace.slug), {"base_url": "https://git.example.com"}, format="json"

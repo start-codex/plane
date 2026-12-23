@@ -140,7 +140,11 @@ class WorkspaceGiteaConfigSerializer(BaseSerializer):
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "webhook_url", "created_at", "updated_at"]
+        # webhook_secret is read-only: it must always come from
+        # generate_gitea_webhook_secret() (on create, or via regenerate_secret),
+        # never from client input, since a weak/guessable secret would defeat
+        # the HMAC verification it's used for.
+        read_only_fields = ["id", "webhook_secret", "webhook_url", "created_at", "updated_at"]
 
 
 class WorkspaceLiteSerializer(BaseSerializer):

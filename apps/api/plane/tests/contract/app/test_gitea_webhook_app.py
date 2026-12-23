@@ -130,3 +130,40 @@ class TestGiteaWebhook:
         response = _webhook(APIClient(), workspace, _payload(), signature=None)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
+
+    def test_pr_url_from_a_different_origin_is_ignored(self, workspace, issue, config):
+        payload = _payload()
+        payload["pull_request"]["html_url"] = "https://attacker.example.com/acme/project/pulls/42"
+
+        response = _webhook(APIClient(), workspace, payload)
+
+        assert response.status_code == status.HTTP_200_OK
+        assert not IssueLink.objects.filter(issue=issue).exists()
+
+    def test_missing_repository_identity_is_ignored(self, workspace, issue, config):
+        payload = _payload()
+        del payload["pull_request"]["head"]["repo"]
+        del payload["pull_request"]["base"]["repo"]
+
+        response = _webhook(APIClient(), workspace, payload)
+
+        assert response.status_code == status.HTTP_200_OK
+        assert not IssueLink.objects.filter(issue=issue).exists()
+
+    def test_same_pr_number_from_different_repos_does_not_overwrite(self, workspace, issue, config):
+        client = APIClient()
+        first = _payload()
+        first["pull_request"]["head"]["repo"]["full_name"] = "acme/repo-one"
+        first["pull_request"]["base"]["repo"]["full_name"] = "acme/repo-one"
+        first["pull_request"]["html_url"] = "https://git.example.com/acme/repo-one/pulls/42"
+        assert _webhook(client, workspace, first).status_code == status.HTTP_200_OK
+
+        second = _payload(title="GIT-1 Same number, other repo")
+        second["pull_request"]["head"]["repo"]["full_name"] = "acme/repo-two"
+        second["pull_request"]["base"]["repo"]["full_name"] = "acme/repo-two"
+        second["pull_request"]["html_url"] = "https://git.example.com/acme/repo-two/pulls/42"
+        assert _webhook(client, workspace, second).status_code == status.HTTP_200_OK
+
+        links = IssueLink.objects.filter(issue=issue).order_by("metadata__repository")
+        assert links.count() == 2
+        assert [link.metadata["repository"] for link in links] == ["acme/repo-one", "acme/repo-two"]

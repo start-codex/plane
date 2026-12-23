@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import json
 import re
+from urllib.parse import urlparse
 
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -18,6 +19,18 @@ from plane.db.models import Issue, IssueLink, Workspace, WorkspaceGiteaConfig
 
 
 ISSUE_IDENTIFIER_PATTERN = re.compile(r"([A-Z][A-Z0-9]*)-(\d+)", re.IGNORECASE)
+
+
+def _url_origin_matches(url, base_url):
+    """True if url's scheme+host+port match base_url's (an http(s) link)."""
+    try:
+        parsed = urlparse(url)
+        base = urlparse(base_url)
+    except ValueError:
+        return False
+    if parsed.scheme not in ("http", "https"):
+        return False
+    return (parsed.scheme, parsed.hostname, parsed.port) == (base.scheme, base.hostname, base.port)
 
 
 class WorkspaceGiteaConfigEndpoint(BaseAPIView):
@@ -39,20 +52,23 @@ class WorkspaceGiteaConfigEndpoint(BaseAPIView):
         workspace = Workspace.objects.get(slug=slug)
         config = WorkspaceGiteaConfig.objects.filter(workspace=workspace).first()
         is_new = config is None
-        regenerate_secret = bool(request.data.get("regenerate_secret", False))
         serializer = WorkspaceGiteaConfigSerializer(
             config,
             data=request.data,
             partial=partial if config else False,
-            context={
-                "workspace_slug": slug,
-                # webhook_secret is only revealed on creation and regeneration,
-                # never on a plain update, mirroring WebhookSerializer.
-                "show_secret_key": is_new or regenerate_secret,
-            },
+            context={"workspace_slug": slug},
         )
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        # Read regenerate_secret from validated_data (DRF's parsed boolean), not
+        # raw request.data: a value DRF coerces to False, e.g. the string
+        # "false", would otherwise still be truthy under bool() and could be
+        # used to reveal the existing secret on what looks like a plain update.
+        # webhook_secret is only revealed on creation and regeneration, never on
+        # a plain update, mirroring WebhookSerializer.
+        regenerate_secret = serializer.validated_data.get("regenerate_secret", False)
+        serializer.context["show_secret_key"] = is_new or regenerate_secret
 
         serializer.save(workspace=workspace)
         return Response(serializer.data, status=status.HTTP_200_OK if config else status.HTTP_201_CREATED)
@@ -109,6 +125,12 @@ class WorkspaceGiteaWebhookEndpoint(BaseAPIView):
         if not pr_url or pr_number is None:
             return Response(status=status.HTTP_200_OK)
 
+        # Defense in depth: a validly signed payload should only ever link to
+        # the Gitea/Forgejo instance this config points at. Reject anything
+        # else instead of storing an arbitrary stored link on the issue.
+        if not _url_origin_matches(pr_url, config.base_url):
+            return Response(status=status.HTTP_200_OK)
+
         try:
             pr_number = int(pr_number)
         except (TypeError, ValueError):
@@ -127,22 +149,31 @@ class WorkspaceGiteaWebhookEndpoint(BaseAPIView):
         if issue is None:
             return Response(status=status.HTTP_200_OK)
 
+        repository_full_name = (
+            base_repo.get("full_name")
+            or repository.get("full_name")
+            or head_repo.get("full_name")
+            or ""
+        )
+        if not repository_full_name:
+            return Response(status=status.HTTP_200_OK)
+
         metadata = {
             "source": "gitea",
             "pr_number": pr_number,
             "state": state,
             "branch": head_ref,
-            "repository": (
-                base_repo.get("full_name")
-                or repository.get("full_name")
-                or head_repo.get("full_name")
-                or ""
-            ),
+            "repository": repository_full_name,
         }
+        # Scope the lookup by repository too: a workspace's Gitea config is
+        # shared across every repository that points a webhook at it, so two
+        # different repos can both have a PR #<n> for the same issue without
+        # one overwriting the other's link.
         issue_link = IssueLink.objects.filter(
             issue=issue,
             metadata__source="gitea",
             metadata__pr_number=pr_number,
+            metadata__repository=repository_full_name,
         ).first()
         if issue_link:
             issue_link.title = title
