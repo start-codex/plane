@@ -80,6 +80,8 @@ export interface IssueFormProps {
   isEpic?: boolean;
 }
 
+const issueTypeService = new IssueTypeService();
+
 export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormProps) {
   const { t } = useTranslation();
   const {
@@ -139,7 +141,6 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
   } = useIssueDetail();
   const { fetchCycles } = useProjectIssueProperties();
   const { getStateById } = useProjectState();
-  const issueTypeService = useRef(new IssueTypeService()).current;
 
   // form info
   const methods = useForm<TIssue>({
