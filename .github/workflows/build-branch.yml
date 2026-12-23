@@ -65,7 +65,14 @@ jobs:
     name: Build-Push ${{ matrix.image }}
     runs-on: ubuntu-24.04
     needs: [setup]
+    # The if: below is only a convenience guard against accidental dispatches —
+    # it lives in this same file, so it is not a real boundary against someone
+    # who can push a branch with this check edited out. The actual enforcement
+    # is the ghcr-publish environment's deployment branch policy (restricted to
+    # main in repo settings), which GitHub checks server-side regardless of
+    # what this file says on the ref being run.
     if: github.ref == 'refs/heads/main'
+    environment: ghcr-publish
     timeout-minutes: 90
     permissions:
       contents: read
@@ -112,8 +119,19 @@ jobs:
           RELEASE_VERSION: ${{ needs.setup.outputs.release_version }}
         run: |
           image="${REGISTRY}/${IMAGE_OWNER}/${{ matrix.image }}:${RELEASE_VERSION}"
-          if docker manifest inspect "$image" > /dev/null 2>&1; then
+          output=$(docker manifest inspect "$image" 2>&1)
+          status=$?
+          if [ "$status" -eq 0 ]; then
             echo "::error::$image already exists in GHCR — refusing to overwrite a published release tag. Use a new release_version."
+            exit 1
+          fi
+          # Fail closed: only treat a confirmed "manifest unknown"/404 as "tag is free".
+          # Any other failure (auth, network, rate limit...) must not be read as
+          # "doesn't exist yet", or a transient error would silently let a real
+          # release tag get overwritten.
+          if ! grep -qiE "manifest unknown|no such manifest|not found|404" <<< "$output"; then
+            echo "::error::Could not verify whether $image already exists in GHCR (unexpected error below) — failing closed instead of assuming it's free."
+            echo "$output"
             exit 1
           fi
 
