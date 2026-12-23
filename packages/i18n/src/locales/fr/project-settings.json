@@ -183,6 +183,22 @@
       "select": "Sélectionner un système d'estimation"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Règles de déclencheur et d’action",
+        "description": "Appliquez automatiquement des étiquettes ou des responsables lorsqu’un élément de travail passe à un groupe d’états.",
+        "new_rule": "Nouvelle règle",
+        "edit_rule": "Modifier la règle",
+        "name_placeholder": "p. ex. Attribuer QA quand le travail commence",
+        "when": "Lorsque le groupe d’états passe à",
+        "actions": "Actions",
+        "add_action": "Ajouter une action",
+        "assign_label": "Attribuer une étiquette",
+        "assign_to": "Attribuer à",
+        "remove_action": "Supprimer l’action",
+        "save": "Enregistrer la règle",
+        "empty": "Aucune règle de déclencheur et d’action pour le moment.",
+        "delete_confirmation": "Supprimer cette règle ?"
+      },
       "label": "Automatisations",
       "heading": "Automatisations",
       "description": "Configurez des actions automatisées pour fluidifier votre flux de gestion de projet et réduire les tâches manuelles.",

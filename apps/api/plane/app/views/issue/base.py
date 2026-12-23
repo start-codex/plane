@@ -43,6 +43,7 @@ from plane.app.serializers import (
 from plane.bgtasks.issue_activities_task import issue_activity
 from plane.bgtasks.issue_description_version_task import issue_description_version_task
 from plane.bgtasks.recent_visited_task import recent_visited_task
+from plane.bgtasks.automation_task import evaluate_project_automations
 from plane.bgtasks.webhook_task import model_activity
 from plane.db.models import (
     CycleIssue,
@@ -61,6 +62,7 @@ from plane.db.models import (
     WorkspaceMember,
     UserRecentVisit,
     IssueType,
+    State,
 )
 from plane.utils.filters import ComplexFilterBackend, IssueFilterSet
 from plane.utils.global_paginator import paginate
@@ -707,6 +709,7 @@ class IssueViewSet(BaseViewSet):
             return Response({"error": "Issue not found"}, status=status.HTTP_404_NOT_FOUND)
 
         current_instance = json.dumps(IssueDetailSerializer(issue).data, cls=DjangoJSONEncoder)
+        old_state_group = State.all_state_objects.filter(pk=issue.state_id).values_list("group", flat=True).first()
 
         serializer = IssueCreateSerializer(issue, data=request.data, partial=True, context={"project_id": project_id})
         if serializer.is_valid():
@@ -737,6 +740,18 @@ class IssueViewSet(BaseViewSet):
                     slug=slug,
                     origin=base_host(request=request, is_app=True),
                 )
+                if "state_id" in accepted_data:
+                    new_state_group = State.all_state_objects.filter(pk=serializer.instance.state_id).values_list(
+                        "group", flat=True
+                    ).first()
+                    if old_state_group != new_state_group:
+                        evaluate_project_automations.delay(
+                            issue_id=str(pk),
+                            project_id=str(project_id),
+                            old_state_group=old_state_group,
+                            new_state_group=new_state_group,
+                            actor_id=str(request.user.id),
+                        )
                 # updated issue description version
                 issue_description_version_task.delay(
                     updated_issue=current_instance,

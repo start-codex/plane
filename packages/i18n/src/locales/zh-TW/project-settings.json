@@ -183,6 +183,22 @@
       "select": "選擇估算系統"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "觸發程序與動作規則",
+        "description": "當工作項目移至某個狀態群組時，自動套用標籤或指派負責人。",
+        "new_rule": "建立規則",
+        "edit_rule": "編輯規則",
+        "name_placeholder": "例如：工作開始時指派 QA",
+        "when": "當狀態群組變更為",
+        "actions": "動作",
+        "add_action": "新增動作",
+        "assign_label": "指派標籤",
+        "assign_to": "指派給",
+        "remove_action": "移除動作",
+        "save": "儲存規則",
+        "empty": "尚無觸發程序與動作規則。",
+        "delete_confirmation": "要刪除此規則嗎？"
+      },
       "label": "自動化",
       "heading": "自動化",
       "description": "設定自動化動作以簡化您的專案管理流程並減少手動任務。",

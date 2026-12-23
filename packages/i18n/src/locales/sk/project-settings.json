@@ -183,6 +183,22 @@
       "select": "Vyberte systém odhadov"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Pravidlá spúšťačov a akcií",
+        "description": "Automaticky pridávajte štítky alebo priradených používateľov, keď pracovná položka prejde do skupiny stavov.",
+        "new_rule": "Nové pravidlo",
+        "edit_rule": "Upraviť pravidlo",
+        "name_placeholder": "napr. Priradiť QA po začatí práce",
+        "when": "Keď sa skupina stavov zmení na",
+        "actions": "Akcie",
+        "add_action": "Pridať akciu",
+        "assign_label": "Priradiť štítok",
+        "assign_to": "Priradiť používateľovi",
+        "remove_action": "Odstrániť akciu",
+        "save": "Uložiť pravidlo",
+        "empty": "Zatiaľ nemáte žiadne pravidlá spúšťačov a akcií.",
+        "delete_confirmation": "Odstrániť toto pravidlo?"
+      },
       "label": "Automatizácie",
       "heading": "Automatizácie",
       "description": "Nakonfigurujte automatizované akcie na zefektívnenie riadenia projektu a zníženie manuálnej práce.",

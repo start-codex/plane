@@ -183,6 +183,22 @@
       "select": "Vyberte systém odhadů"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Pravidla spouštěčů a akcí",
+        "description": "Automaticky přidávat štítky nebo přiřazené uživatele, když pracovní položka přejde do skupiny stavů.",
+        "new_rule": "Nové pravidlo",
+        "edit_rule": "Upravit pravidlo",
+        "name_placeholder": "např. Přiřadit QA po zahájení práce",
+        "when": "Když se skupina stavů změní na",
+        "actions": "Akce",
+        "add_action": "Přidat akci",
+        "assign_label": "Přiřadit štítek",
+        "assign_to": "Přiřadit uživateli",
+        "remove_action": "Odebrat akci",
+        "save": "Uložit pravidlo",
+        "empty": "Zatím nemáte žádná pravidla spouštěčů a akcí.",
+        "delete_confirmation": "Odstranit toto pravidlo?"
+      },
       "label": "Automatizace",
       "heading": "Automatizace",
       "description": "Konfigurujte automatické akce pro zefektivnění procesu řízení projektu a snížení manuálních úkolů.",

@@ -183,6 +183,22 @@
       "select": "Selecione um sistema de estimativas"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Regras de gatilho e ação",
+        "description": "Aplique rótulos ou responsáveis automaticamente quando um item de trabalho mudar para um grupo de estados.",
+        "new_rule": "Nova regra",
+        "edit_rule": "Editar regra",
+        "name_placeholder": "ex.: Atribuir QA quando o trabalho começar",
+        "when": "Quando o grupo de estados mudar para",
+        "actions": "Ações",
+        "add_action": "Adicionar ação",
+        "assign_label": "Atribuir rótulo",
+        "assign_to": "Atribuir a",
+        "remove_action": "Remover ação",
+        "save": "Salvar regra",
+        "empty": "Ainda não há regras de gatilho e ação.",
+        "delete_confirmation": "Excluir esta regra?"
+      },
       "label": "Automações",
       "heading": "Automações",
       "description": "Configure ações automatizadas para otimizar seu fluxo de trabalho de gerenciamento de projetos e reduzir tarefas manuais.",

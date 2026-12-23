@@ -183,6 +183,22 @@
       "select": "Wählen Sie ein Schätzsystem"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Trigger- und Aktionsregeln",
+        "description": "Labels oder Zuständige automatisch zuweisen, wenn ein Arbeitselement in eine Statusgruppe wechselt.",
+        "new_rule": "Neue Regel",
+        "edit_rule": "Regel bearbeiten",
+        "name_placeholder": "z. B. QA zuweisen, wenn die Arbeit beginnt",
+        "when": "Wenn die Statusgruppe zu folgender Gruppe wechselt:",
+        "actions": "Aktionen",
+        "add_action": "Aktion hinzufügen",
+        "assign_label": "Label zuweisen",
+        "assign_to": "Zuständigem zuweisen",
+        "remove_action": "Aktion entfernen",
+        "save": "Regel speichern",
+        "empty": "Noch keine Trigger- und Aktionsregeln.",
+        "delete_confirmation": "Diese Regel löschen?"
+      },
       "label": "Automatisierungen",
       "heading": "Automatisierungen",
       "description": "Konfigurieren Sie automatisierte Aktionen, um Ihren Projektmanagement-Workflow zu optimieren und manuelle Aufgaben zu reduzieren.",

@@ -183,6 +183,22 @@
       "select": "Chọn hệ thống ước tính"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Quy tắc kích hoạt và hành động",
+        "description": "Tự động áp dụng nhãn hoặc người được giao khi một mục công việc chuyển sang nhóm trạng thái.",
+        "new_rule": "Quy tắc mới",
+        "edit_rule": "Chỉnh sửa quy tắc",
+        "name_placeholder": "ví dụ: Giao cho QA khi bắt đầu công việc",
+        "when": "Khi nhóm trạng thái chuyển thành",
+        "actions": "Hành động",
+        "add_action": "Thêm hành động",
+        "assign_label": "Gán nhãn",
+        "assign_to": "Giao cho",
+        "remove_action": "Xóa hành động",
+        "save": "Lưu quy tắc",
+        "empty": "Chưa có quy tắc kích hoạt và hành động nào.",
+        "delete_confirmation": "Xóa quy tắc này?"
+      },
       "label": "Tự động hóa",
       "heading": "Tự động hóa",
       "description": "Cấu hình các hành động tự động để tinh giản quy trình quản lý dự án và giảm công việc thủ công.",

@@ -183,6 +183,22 @@
       "select": "Estimasyon sistemi seç"
     },
     "automations": {
+      "trigger_actions": {
+        "title": "Tetikleyici ve eylem kuralları",
+        "description": "Bir iş öğesi durum grubuna geçtiğinde etiketleri veya atanan kişileri otomatik olarak uygulayın.",
+        "new_rule": "Yeni kural",
+        "edit_rule": "Kuralı düzenle",
+        "name_placeholder": "ör. Çalışma başladığında QA ata",
+        "when": "Durum grubu şuna değiştiğinde",
+        "actions": "Eylemler",
+        "add_action": "Eylem ekle",
+        "assign_label": "Etiket ata",
+        "assign_to": "Şuna ata",
+        "remove_action": "Eylemi kaldır",
+        "save": "Kuralı kaydet",
+        "empty": "Henüz tetikleyici ve eylem kuralı yok.",
+        "delete_confirmation": "Bu kural silinsin mi?"
+      },
       "label": "Otomasyonlar",
       "heading": "Otomasyonlar",
       "description": "Proje yönetimi iş akışınızı kolaylaştırmak ve manuel görevleri azaltmak için otomatik eylemleri yapılandırın.",
