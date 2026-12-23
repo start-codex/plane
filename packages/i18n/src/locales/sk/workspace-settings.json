@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Pripojte inštanciu Gitea alebo Forgejo a prepojte pull requesty s pracovnými položkami.",
+        "base_url": "URL Gitea / Forgejo",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "URL webhooku",
+        "webhook_secret": "Tajný kľúč webhooku",
+        "generate_secret": "Vygenerovať tajný kľúč",
+        "regenerate_secret": "Vygenerovať nový tajný kľúč",
+        "show_secret": "Zobraziť tajný kľúč",
+        "hide_secret": "Skryť tajný kľúč",
+        "copy": "Kopírovať",
+        "save": "Uložiť zmeny",
+        "status": { "open": "Otvorený", "merged": "Zlúčený", "closed": "Uzavretý" },
+        "toasts": {
+          "saved": "Konfigurácia Gitea bola uložená",
+          "copied": "Skopírované do schránky",
+          "error": "Konfiguráciu Gitea sa nepodarilo uložiť"
+        }
+      },
       "api_tokens": {
         "heading": "API Tokeny",
         "description": "Generujte bezpečné API tokeny na integráciu vašich dát s externými systémami a aplikáciami.",

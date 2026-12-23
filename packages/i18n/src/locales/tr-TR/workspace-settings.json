@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Pull request'leri iş öğelerine bağlamak için bir Gitea veya Forgejo örneği bağlayın.",
+        "base_url": "Gitea / Forgejo URL'si",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "Webhook URL'si",
+        "webhook_secret": "Webhook gizli anahtarı",
+        "generate_secret": "Gizli anahtar oluştur",
+        "regenerate_secret": "Gizli anahtarı yeniden oluştur",
+        "show_secret": "Gizli anahtarı göster",
+        "hide_secret": "Gizli anahtarı gizle",
+        "copy": "Kopyala",
+        "save": "Değişiklikleri kaydet",
+        "status": { "open": "Açık", "merged": "Birleştirildi", "closed": "Kapalı" },
+        "toasts": {
+          "saved": "Gitea yapılandırması kaydedildi",
+          "copied": "Panoya kopyalandı",
+          "error": "Gitea yapılandırması kaydedilemedi"
+        }
+      },
       "api_tokens": {
         "heading": "API Token'ları",
         "description": "Verilerinizi harici sistemler ve uygulamalarla entegre etmek için güvenli API token'ları oluşturun.",

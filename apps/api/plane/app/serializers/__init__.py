@@ -27,6 +27,7 @@ from .workspace import (
     WorkspaceUserLinkSerializer,
     WorkspaceRecentVisitSerializer,
     WorkspaceHomePreferenceSerializer,
+    WorkspaceGiteaConfigSerializer,
     StickySerializer,
 )
 from .project import (

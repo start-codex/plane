@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Kết nối một phiên bản Gitea hoặc Forgejo để liên kết pull request với các mục công việc.",
+        "base_url": "URL Gitea / Forgejo",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "URL webhook",
+        "webhook_secret": "Bí mật webhook",
+        "generate_secret": "Tạo bí mật",
+        "regenerate_secret": "Tạo lại bí mật",
+        "show_secret": "Hiện bí mật",
+        "hide_secret": "Ẩn bí mật",
+        "copy": "Sao chép",
+        "save": "Lưu thay đổi",
+        "status": { "open": "Đang mở", "merged": "Đã hợp nhất", "closed": "Đã đóng" },
+        "toasts": {
+          "saved": "Đã lưu cấu hình Gitea",
+          "copied": "Đã sao chép vào bộ nhớ tạm",
+          "error": "Không thể lưu cấu hình Gitea"
+        }
+      },
       "api_tokens": {
         "heading": "Token API",
         "description": "Tạo token API bảo mật để tích hợp dữ liệu của bạn với các hệ thống và ứng dụng bên ngoài.",

@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Gitea または Forgejo のインスタンスに接続して、pull request を作業項目にリンクします。",
+        "base_url": "Gitea / Forgejo の URL",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "Webhook URL",
+        "webhook_secret": "Webhook シークレット",
+        "generate_secret": "シークレットを生成",
+        "regenerate_secret": "シークレットを再生成",
+        "show_secret": "シークレットを表示",
+        "hide_secret": "シークレットを非表示",
+        "copy": "コピー",
+        "save": "変更を保存",
+        "status": { "open": "オープン", "merged": "マージ済み", "closed": "クローズ" },
+        "toasts": {
+          "saved": "Gitea の設定を保存しました",
+          "copied": "クリップボードにコピーしました",
+          "error": "Gitea の設定を保存できませんでした"
+        }
+      },
       "api_tokens": {
         "heading": "APIトークン",
         "description": "セキュアなAPIトークンを生成して、データを外部システムやアプリケーションと統合します。",

@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Подключите инстанс Gitea или Forgejo, чтобы связывать pull request с рабочими элементами.",
+        "base_url": "URL Gitea / Forgejo",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "URL вебхука",
+        "webhook_secret": "Секрет вебхука",
+        "generate_secret": "Создать секрет",
+        "regenerate_secret": "Создать секрет заново",
+        "show_secret": "Показать секрет",
+        "hide_secret": "Скрыть секрет",
+        "copy": "Копировать",
+        "save": "Сохранить изменения",
+        "status": { "open": "Открыт", "merged": "Объединён", "closed": "Закрыт" },
+        "toasts": {
+          "saved": "Конфигурация Gitea сохранена",
+          "copied": "Скопировано в буфер обмена",
+          "error": "Не удалось сохранить конфигурацию Gitea"
+        }
+      },
       "api_tokens": {
         "heading": "API-токены",
         "description": "Создавайте безопасные API-токены для интеграции ваших данных с внешними системами и приложениями.",

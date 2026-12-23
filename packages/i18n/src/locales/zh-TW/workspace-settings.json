@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "連接 Gitea 或 Forgejo 執行個體，將 pull request 與工作項目建立關聯。",
+        "base_url": "Gitea / Forgejo URL",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "Webhook URL",
+        "webhook_secret": "Webhook 密鑰",
+        "generate_secret": "產生密鑰",
+        "regenerate_secret": "重新產生密鑰",
+        "show_secret": "顯示密鑰",
+        "hide_secret": "隱藏密鑰",
+        "copy": "複製",
+        "save": "儲存變更",
+        "status": { "open": "開啟", "merged": "已合併", "closed": "已關閉" },
+        "toasts": {
+          "saved": "Gitea 設定已儲存",
+          "copied": "已複製到剪貼簿",
+          "error": "無法儲存 Gitea 設定"
+        }
+      },
       "api_tokens": {
         "heading": "API 權杖",
         "description": "產生安全的 API 權杖，將您的資料與外部系統和應用程式整合。",

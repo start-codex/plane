@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Hubungkan instance Gitea atau Forgejo untuk menautkan pull request ke item pekerjaan.",
+        "base_url": "URL Gitea / Forgejo",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "URL webhook",
+        "webhook_secret": "Rahasia webhook",
+        "generate_secret": "Buat rahasia",
+        "regenerate_secret": "Buat ulang rahasia",
+        "show_secret": "Tampilkan rahasia",
+        "hide_secret": "Sembunyikan rahasia",
+        "copy": "Salin",
+        "save": "Simpan perubahan",
+        "status": { "open": "Terbuka", "merged": "Digabungkan", "closed": "Ditutup" },
+        "toasts": {
+          "saved": "Konfigurasi Gitea disimpan",
+          "copied": "Disalin ke clipboard",
+          "error": "Konfigurasi Gitea tidak dapat disimpan"
+        }
+      },
       "api_tokens": {
         "heading": "Token API",
         "description": "Buat token API yang aman untuk mengintegrasikan data Anda dengan sistem dan aplikasi eksternal.",

@@ -154,6 +154,31 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Connect a Gitea or Forgejo instance to link pull requests to work items.",
+        "base_url": "Gitea / Forgejo URL",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "Webhook URL",
+        "webhook_secret": "Webhook secret",
+        "generate_secret": "Generate secret",
+        "regenerate_secret": "Regenerate secret",
+        "show_secret": "Show secret",
+        "hide_secret": "Hide secret",
+        "copy": "Copy",
+        "save": "Save changes",
+        "status": {
+          "open": "Open",
+          "merged": "Merged",
+          "closed": "Closed"
+        },
+        "toasts": {
+          "saved": "Gitea configuration saved",
+          "copied": "Copied to clipboard",
+          "error": "The Gitea configuration could not be saved"
+        }
+      },
       "api_tokens": {
         "heading": "Access Tokens",
         "description": "Generate secure API tokens to integrate your data with external systems and applications.",

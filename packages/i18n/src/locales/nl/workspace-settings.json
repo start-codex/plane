@@ -154,6 +154,27 @@
           }
         }
       },
+      "gitea": {
+        "title": "Gitea / Forgejo",
+        "heading": "Gitea / Forgejo",
+        "description": "Verbind een Gitea- of Forgejo-instantie om pullrequests aan werkitems te koppelen.",
+        "base_url": "Gitea- / Forgejo-URL",
+        "base_url_placeholder": "https://git.example.com",
+        "webhook_url": "Webhook-URL",
+        "webhook_secret": "Webhookgeheim",
+        "generate_secret": "Geheim genereren",
+        "regenerate_secret": "Geheim opnieuw genereren",
+        "show_secret": "Geheim tonen",
+        "hide_secret": "Geheim verbergen",
+        "copy": "Kopiëren",
+        "save": "Wijzigingen opslaan",
+        "status": { "open": "Open", "merged": "Samengevoegd", "closed": "Gesloten" },
+        "toasts": {
+          "saved": "Gitea-configuratie opgeslagen",
+          "copied": "Gekopieerd naar klembord",
+          "error": "De Gitea-configuratie kon niet worden opgeslagen"
+        }
+      },
       "api_tokens": {
         "heading": "Toegangstokens",
         "description": "Genereer veilige API-tokens om je gegevens te integreren met externe systemen en applicaties.",
