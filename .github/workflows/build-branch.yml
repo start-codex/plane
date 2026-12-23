@@ -65,12 +65,17 @@ jobs:
     name: Build-Push ${{ matrix.image }}
     runs-on: ubuntu-24.04
     needs: [setup]
-    # The if: below is only a convenience guard against accidental dispatches —
-    # it lives in this same file, so it is not a real boundary against someone
-    # who can push a branch with this check edited out. The actual enforcement
-    # is the ghcr-publish environment's deployment branch policy (restricted to
-    # main in repo settings), which GitHub checks server-side regardless of
-    # what this file says on the ref being run.
+    # NEITHER the if: below NOR the `environment: ghcr-publish` line are a real
+    # boundary by themselves: both live in this same file, so someone who can
+    # push a branch can just edit them out. The job still logs in with the
+    # ambient secrets.GITHUB_TOKEN below, which this repo's packages accept
+    # from any workflow run by default — the environment's branch policy
+    # (main only) only gets enforced for secrets actually scoped to that
+    # environment, and GITHUB_TOKEN isn't one.
+    # Real enforcement, not yet done (needs a human decision, see the PR):
+    # move the GHCR login to a dedicated PAT stored only as a ghcr-publish
+    # environment secret, and restrict this package's "Manage Actions access"
+    # so the repo's default GITHUB_TOKEN can no longer push to it at all.
     if: github.ref == 'refs/heads/main'
     environment: ghcr-publish
     timeout-minutes: 90
