@@ -1,0 +1,95 @@
+name: Sync upstream (makeplane/plane)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  UPSTREAM_REPO: https://github.com/makeplane/plane.git
+  UPSTREAM_BRANCH: master
+  WORK_BRANCH: main
+
+jobs:
+  mirror-master:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master (mirror branch)
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Fast-forward master to upstream
+        run: |
+          git remote add upstream "$UPSTREAM_REPO"
+          git fetch upstream "$UPSTREAM_BRANCH"
+          git merge --ff-only "upstream/$UPSTREAM_BRANCH"
+          git push origin master
+
+  sync-work-branch:
+    needs: mirror-master
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout work branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORK_BRANCH }}
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Create sync branch and merge upstream
+        id: merge
+        run: |
+          DATE=$(date +%Y-%m-%d)
+          SYNC_BRANCH="sync/upstream-$DATE"
+          echo "sync_branch=$SYNC_BRANCH" >> "$GITHUB_OUTPUT"
+
+          git remote add upstream "$UPSTREAM_REPO"
+          git fetch upstream "$UPSTREAM_BRANCH"
+          git checkout -b "$SYNC_BRANCH"
+
+          if git merge --no-edit "upstream/$UPSTREAM_BRANCH"; then
+            echo "clean=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "clean=false" >> "$GITHUB_OUTPUT"
+            git status
+            git merge --abort
+          fi
+
+      - name: Push sync branch and open PR (clean merge)
+        if: steps.merge.outputs.clean == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git push origin "${{ steps.merge.outputs.sync_branch }}"
+          gh pr create \
+            --base "$WORK_BRANCH" \
+            --head "${{ steps.merge.outputs.sync_branch }}" \
+            --title "Sync upstream master ($(date +%Y-%m-%d))" \
+            --body "Merge automático de \`upstream/$UPSTREAM_BRANCH\` (makeplane/plane) en \`$WORK_BRANCH\`. Sin conflictos detectados; revisar antes de mergear."
+
+      - name: Report conflicts (no PR possible)
+        if: steps.merge.outputs.clean == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "[CONFLICTOS] Sync upstream master ($(date +%Y-%m-%d))" \
+            --body "El merge automático de \`upstream/$UPSTREAM_BRANCH\` (makeplane/plane) en \`$WORK_BRANCH\` tuvo conflictos. Resolver a mano en local:
+\`\`\`
+git fetch upstream $UPSTREAM_BRANCH
+git checkout $WORK_BRANCH
+git merge upstream/$UPSTREAM_BRANCH
+# resolver conflictos, luego:
+git push origin $WORK_BRANCH
+\`\`\`"
+          exit 1
