@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Initiatieven",
+    "description": "Gekoppelde projecten rond een gezamenlijk doel groeperen.",
+    "create": "Initiatief maken",
+    "edit": "Initiatief bewerken",
+    "name_placeholder": "Geef je initiatief een naam",
+    "description_placeholder": "Beschrijf het doel",
+    "empty_title": "Nog geen initiatieven",
+    "empty_description": "Maak een initiatief voor een gezamenlijk doel.",
+    "projects": "Projecten",
+    "add_project": "Project toevoegen",
+    "remove_project": "Project verwijderen",
+    "no_projects": "Nog geen projecten gekoppeld.",
+    "status": "Status",
+    "status_planned": "Gepland",
+    "status_in_progress": "In uitvoering",
+    "status_completed": "Voltooid",
+    "status_cancelled": "Geannuleerd",
+    "start_date": "Startdatum",
+    "end_date": "Einddatum",
+    "save": "Initiatief opslaan",
+    "delete": "Initiatief verwijderen",
+    "delete_confirmation": "Weet je zeker dat je dit initiatief wilt verwijderen?",
+    "select_project": "Project selecteren",
+    "project_summary": "{completed} van {total} werkitems voltooid"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Nog geen werkruimtes",

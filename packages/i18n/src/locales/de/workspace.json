@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Initiativen",
+    "description": "Verwandte Projekte um ein gemeinsames Ziel gruppieren.",
+    "create": "Initiative erstellen",
+    "edit": "Initiative bearbeiten",
+    "name_placeholder": "Initiative benennen",
+    "description_placeholder": "Ziel beschreiben",
+    "empty_title": "Noch keine Initiativen",
+    "empty_description": "Erstelle eine Initiative für ein gemeinsames Ziel.",
+    "projects": "Projekte",
+    "add_project": "Projekt hinzufügen",
+    "remove_project": "Projekt entfernen",
+    "no_projects": "Noch keine Projekte verknüpft.",
+    "status": "Status",
+    "status_planned": "Geplant",
+    "status_in_progress": "In Bearbeitung",
+    "status_completed": "Abgeschlossen",
+    "status_cancelled": "Abgebrochen",
+    "start_date": "Startdatum",
+    "end_date": "Enddatum",
+    "save": "Initiative speichern",
+    "delete": "Initiative löschen",
+    "delete_confirmation": "Möchtest du diese Initiative wirklich löschen?",
+    "select_project": "Projekt auswählen",
+    "project_summary": "{completed} von {total} Arbeitselementen abgeschlossen"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Noch keine Arbeitsbereiche",

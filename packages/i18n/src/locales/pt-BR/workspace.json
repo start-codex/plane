@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Iniciativas",
+    "description": "Agrupe projetos relacionados em torno de um objetivo comum.",
+    "create": "Criar iniciativa",
+    "edit": "Editar iniciativa",
+    "name_placeholder": "Dê um nome à sua iniciativa",
+    "description_placeholder": "Descreva o objetivo",
+    "empty_title": "Nenhuma iniciativa ainda",
+    "empty_description": "Crie uma iniciativa para um objetivo comum.",
+    "projects": "Projetos",
+    "add_project": "Adicionar projeto",
+    "remove_project": "Remover projeto",
+    "no_projects": "Nenhum projeto vinculado ainda.",
+    "status": "Status",
+    "status_planned": "Planejada",
+    "status_in_progress": "Em andamento",
+    "status_completed": "Concluída",
+    "status_cancelled": "Cancelada",
+    "start_date": "Data de início",
+    "end_date": "Data de término",
+    "save": "Salvar iniciativa",
+    "delete": "Excluir iniciativa",
+    "delete_confirmation": "Tem certeza de que deseja excluir esta iniciativa?",
+    "select_project": "Selecionar um projeto",
+    "project_summary": "{completed} de {total} itens concluídos"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Ainda não há espaços de trabalho",

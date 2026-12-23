@@ -9,6 +9,7 @@ from .cycle import urlpatterns as cycle_urls
 from .estimate import urlpatterns as estimate_urls
 from .external import urlpatterns as external_urls
 from .intake import urlpatterns as intake_urls
+from .initiative import urlpatterns as initiative_urls
 from .issue import urlpatterns as issue_urls
 from .issue_type import urlpatterns as issue_type_urls
 from .module import urlpatterns as module_urls
@@ -31,6 +32,7 @@ urlpatterns = [
     *estimate_urls,
     *external_urls,
     *intake_urls,
+    *initiative_urls,
     *issue_urls,
     *issue_type_urls,
     *module_urls,

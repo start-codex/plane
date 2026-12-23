@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "イニシアチブ",
+    "description": "関連プロジェクトを共通の目的でまとめます。",
+    "create": "イニシアチブを作成",
+    "edit": "イニシアチブを編集",
+    "name_placeholder": "イニシアチブ名",
+    "description_placeholder": "目的を説明",
+    "empty_title": "イニシアチブはありません",
+    "empty_description": "共通の目的でプロジェクトをまとめるイニシアチブを作成します。",
+    "projects": "プロジェクト",
+    "add_project": "プロジェクトを追加",
+    "remove_project": "プロジェクトを削除",
+    "no_projects": "リンクされたプロジェクトはありません。",
+    "status": "ステータス",
+    "status_planned": "計画中",
+    "status_in_progress": "進行中",
+    "status_completed": "完了",
+    "status_cancelled": "キャンセル",
+    "start_date": "開始日",
+    "end_date": "終了日",
+    "save": "イニシアチブを保存",
+    "delete": "イニシアチブを削除",
+    "delete_confirmation": "このイニシアチブを削除してもよろしいですか？",
+    "select_project": "プロジェクトを選択",
+    "project_summary": "{total} 件中 {completed} 件の作業項目が完了"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "ワークスペースはまだありません",

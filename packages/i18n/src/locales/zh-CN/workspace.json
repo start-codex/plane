@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "计划",
+    "description": "将相关项目围绕共同目标进行分组。",
+    "create": "创建计划",
+    "edit": "编辑计划",
+    "name_placeholder": "为计划命名",
+    "description_placeholder": "描述目标",
+    "empty_title": "暂无计划",
+    "empty_description": "创建计划以实现共同目标。",
+    "projects": "项目",
+    "add_project": "添加项目",
+    "remove_project": "移除项目",
+    "no_projects": "尚未关联项目。",
+    "status": "状态",
+    "status_planned": "已计划",
+    "status_in_progress": "进行中",
+    "status_completed": "已完成",
+    "status_cancelled": "已取消",
+    "start_date": "开始日期",
+    "end_date": "结束日期",
+    "save": "保存计划",
+    "delete": "删除计划",
+    "delete_confirmation": "确定要删除此计划吗？",
+    "select_project": "选择项目",
+    "project_summary": "已完成 {completed}/{total} 个工作项"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "暂无工作区",

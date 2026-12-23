@@ -83,6 +83,7 @@ from .workspace.cycle import WorkspaceCyclesEndpoint
 from .workspace.quick_link import QuickLinkViewSet
 from .workspace.sticky import WorkspaceStickyViewSet
 from .workspace.gitea import WorkspaceGiteaConfigEndpoint, WorkspaceGiteaWebhookEndpoint
+from .initiative import InitiativeProjectViewSet, InitiativeViewSet
 
 from .state.base import StateViewSet, IntakeStateEndpoint
 from .issue_type import IssueTypeViewSet

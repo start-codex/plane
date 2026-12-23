@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Inisiatif",
+    "description": "Kelompokkan proyek terkait dalam satu tujuan bersama.",
+    "create": "Buat inisiatif",
+    "edit": "Edit inisiatif",
+    "name_placeholder": "Beri nama inisiatif",
+    "description_placeholder": "Jelaskan tujuan",
+    "empty_title": "Belum ada inisiatif",
+    "empty_description": "Buat inisiatif untuk tujuan bersama.",
+    "projects": "Proyek",
+    "add_project": "Tambah proyek",
+    "remove_project": "Hapus proyek",
+    "no_projects": "Belum ada proyek yang ditautkan.",
+    "status": "Status",
+    "status_planned": "Direncanakan",
+    "status_in_progress": "Sedang berlangsung",
+    "status_completed": "Selesai",
+    "status_cancelled": "Dibatalkan",
+    "start_date": "Tanggal mulai",
+    "end_date": "Tanggal selesai",
+    "save": "Simpan inisiatif",
+    "delete": "Hapus inisiatif",
+    "delete_confirmation": "Apakah Anda yakin ingin menghapus inisiatif ini?",
+    "select_project": "Pilih proyek",
+    "project_summary": "{completed} dari {total} item kerja selesai"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Belum ada ruang kerja",

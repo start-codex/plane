@@ -380,6 +380,32 @@
       }
     }
   },
+  "initiatives": {
+    "title": "Инициативы",
+    "description": "Объединяйте связанные проекты вокруг общей цели.",
+    "create": "Создать инициативу",
+    "edit": "Редактировать инициативу",
+    "name_placeholder": "Назовите инициативу",
+    "description_placeholder": "Опишите цель",
+    "empty_title": "Инициатив пока нет",
+    "empty_description": "Создайте инициативу для общей цели.",
+    "projects": "Проекты",
+    "add_project": "Добавить проект",
+    "remove_project": "Удалить проект",
+    "no_projects": "Связанных проектов пока нет.",
+    "status": "Статус",
+    "status_planned": "Запланировано",
+    "status_in_progress": "В процессе",
+    "status_completed": "Завершено",
+    "status_cancelled": "Отменено",
+    "start_date": "Дата начала",
+    "end_date": "Дата окончания",
+    "save": "Сохранить инициативу",
+    "delete": "Удалить инициативу",
+    "delete_confirmation": "Вы уверены, что хотите удалить эту инициативу?",
+    "select_project": "Выберите проект",
+    "project_summary": "Завершено {completed} из {total} рабочих элементов"
+  },
   "instance_workspaces": {
     "empty_state": {
       "title": "Рабочих пространств пока нет",
