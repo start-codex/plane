@@ -210,7 +210,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
       const epicType = types.find((type) => type.is_epic);
       if (epicType) setValue("type_id", epicType.id, { shouldValidate: true });
     });
-  }, [isEpic, issueTypeService, projectId, setValue, workspaceSlug]);
+  }, [isEpic, projectId, setValue, workspaceSlug]);
 
   useEffect(() => {
     if (workItemTemplateId && editorRef.current) {
