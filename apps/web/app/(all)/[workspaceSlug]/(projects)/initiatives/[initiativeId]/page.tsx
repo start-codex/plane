@@ -37,7 +37,13 @@ function InitiativeDetailPage() {
 
   useEffect(() => {
     if (!slug || !id) return;
-    void Promise.all([fetchInitiative(slug, id), fetchProjects(slug)]).then(([result]) => setInitiative(result));
+    let cancelled = false;
+    void Promise.all([fetchInitiative(slug, id), fetchProjects(slug)]).then(
+      ([result]) => !cancelled && setInitiative(result)
+    );
+    return () => {
+      cancelled = true;
+    };
   }, [fetchInitiative, fetchProjects, id, slug]);
 
   const storeInitiative = getInitiativeById(id);
@@ -65,8 +71,11 @@ function InitiativeDetailPage() {
 
   const handleDelete = async () => {
     setIsDeleting(true);
-    await deleteInitiative(slug, id);
-    setIsDeleting(false);
+    try {
+      await deleteInitiative(slug, id);
+    } finally {
+      setIsDeleting(false);
+    }
     navigate(`/${slug}/initiatives`);
   };
 
