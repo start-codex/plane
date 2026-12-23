@@ -7,6 +7,8 @@
 // plane imports
 import { useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
+import { KeyOutline } from "@makeplane/propel/icons";
+import { Icon } from "@makeplane/propel/components/icon";
 import { API_BASE_URL } from "@plane/constants";
 import type { TOAuthConfigs, TOAuthOption } from "@plane/types";
 // assets
@@ -35,7 +37,8 @@ export const useCoreOAuthConfig = (oauthActionText: string): TOAuthConfigs => {
       (config?.is_google_enabled ||
         config?.is_github_enabled ||
         config?.is_gitlab_enabled ||
-        config?.is_gitea_enabled)) ||
+        config?.is_gitea_enabled ||
+        config?.is_oidc_enabled)) ||
     false;
   const oAuthOptions: TOAuthOption[] = [
     {
@@ -80,6 +83,15 @@ export const useCoreOAuthConfig = (oauthActionText: string): TOAuthConfigs => {
         window.location.assign(`${API_BASE_URL}/auth/gitea/${nextPathQuery}`);
       },
       enabled: config?.is_gitea_enabled,
+    },
+    {
+      id: "oidc",
+      text: `${oauthActionText} with ${config?.oidc_provider_name || "SSO"}`,
+      icon: <Icon icon={KeyOutline} />,
+      onClick: () => {
+        window.location.assign(`${API_BASE_URL}/auth/oidc/${nextPathQuery}`);
+      },
+      enabled: config?.is_oidc_enabled,
     },
   ];
 
