@@ -23,11 +23,13 @@ from django.test import RequestFactory, override_settings
 from plane.authentication.views.space.github import GitHubCallbackSpaceEndpoint
 from plane.authentication.views.space.gitlab import GitLabCallbackSpaceEndpoint
 from plane.authentication.views.space.google import GoogleCallbackSpaceEndpoint
+from plane.authentication.views.space.oidc import OIDCCallbackSpaceEndpoint
 
 CALLBACK_VIEWS = [
     GitHubCallbackSpaceEndpoint,
     GitLabCallbackSpaceEndpoint,
     GoogleCallbackSpaceEndpoint,
+    OIDCCallbackSpaceEndpoint,
 ]
 
 

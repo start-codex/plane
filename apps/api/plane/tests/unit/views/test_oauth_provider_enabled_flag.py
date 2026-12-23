@@ -3,6 +3,7 @@
 # See the LICENSE file for details.
 
 import pytest
+from unittest.mock import Mock, patch
 from django.test import RequestFactory
 
 from plane.authentication.adapter.error import AUTHENTICATION_ERROR_CODES, AuthenticationException
@@ -10,12 +11,14 @@ from plane.authentication.provider.oauth.gitea import GiteaOAuthProvider
 from plane.authentication.provider.oauth.github import GitHubOAuthProvider
 from plane.authentication.provider.oauth.gitlab import GitLabOAuthProvider
 from plane.authentication.provider.oauth.google import GoogleOAuthProvider
+from plane.authentication.provider.oauth.oidc import OidcOAuthProvider
 
 PROVIDERS = [
     ("GOOGLE", GoogleOAuthProvider),
     ("GITHUB", GitHubOAuthProvider),
     ("GITLAB", GitLabOAuthProvider),
     ("GITEA", GiteaOAuthProvider),
+    ("OIDC", OidcOAuthProvider),
 ]
 
 
@@ -31,6 +34,8 @@ class TestOAuthProviderEnabledFlag:
         monkeypatch.setenv(f"{name}_CLIENT_ID", "client-id")
         monkeypatch.setenv(f"{name}_CLIENT_SECRET", "client-secret")
         monkeypatch.setenv(f"{name}_HOST", "https://git.example.com")
+        if name == "OIDC":
+            monkeypatch.setenv("OIDC_ISSUER_URL", "https://idp.example.com")
 
     def test_disabled_provider_is_not_configured(self, name, provider_class, monkeypatch):
         monkeypatch.setenv(f"IS_{name}_ENABLED", "0")
@@ -43,6 +48,19 @@ class TestOAuthProviderEnabledFlag:
     def test_enabled_provider_is_constructed(self, name, provider_class, monkeypatch):
         monkeypatch.setenv(f"IS_{name}_ENABLED", "1")
 
-        provider = provider_class(request=RequestFactory().get("/"), state="state")
+        if name == "OIDC":
+            discovery_response = Mock()
+            discovery_response.json.return_value = {
+                "authorization_endpoint": "https://idp.example.com/authorize",
+                "token_endpoint": "https://idp.example.com/token",
+                "userinfo_endpoint": "https://idp.example.com/userinfo",
+            }
+            with patch(
+                "plane.authentication.provider.oauth.oidc.requests.get",
+                return_value=discovery_response,
+            ):
+                provider = provider_class(request=RequestFactory().get("/"), state="state")
+        else:
+            provider = provider_class(request=RequestFactory().get("/"), state="state")
 
         assert provider.get_auth_url()
