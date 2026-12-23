@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-BRANCH=${BRANCH:-master}
+BRANCH=${BRANCH:-main}
 SERVICE_FOLDER=plane-app
 SCRIPT_DIR=$PWD
 PLANE_INSTALL_DIR=$PWD/$SERVICE_FOLDER

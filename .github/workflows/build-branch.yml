@@ -26,9 +26,15 @@ jobs:
   setup:
     name: Setup
     runs-on: ubuntu-24.04
+    # workflow_dispatch lets anyone with write access pick any ref in the GitHub UI;
+    # without this guard a dispatch from a stale/unreviewed branch could publish
+    # "latest" (or an explicit release tag) built from code that never went through
+    # the normal push-to-main path. Restrict actual building/publishing to main.
+    if: github.ref == 'refs/heads/main'
     outputs:
       tags: ${{ steps.tags.outputs.tags }}
       app_version: ${{ steps.tags.outputs.app_version }}
+      release_version: ${{ steps.tags.outputs.release_version }}
     steps:
       - id: tags
         name: Compute image tags
@@ -42,17 +48,24 @@ jobs:
               echo "Invalid release_version: $RELEASE_VERSION (expected e.g. v0.26.1-startcodex.1)"
               exit 1
             fi
-            echo "tags=${RELEASE_VERSION},latest" >> "$GITHUB_OUTPUT"
-            echo "app_version=${RELEASE_VERSION}" >> "$GITHUB_OUTPUT"
+            {
+              echo "tags=${RELEASE_VERSION},latest"
+              echo "app_version=${RELEASE_VERSION}"
+              echo "release_version=${RELEASE_VERSION}"
+            } >> "$GITHUB_OUTPUT"
           else
-            echo "tags=latest,sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
-            echo "app_version=sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+            {
+              echo "tags=latest,sha-${SHORT_SHA}"
+              echo "app_version=sha-${SHORT_SHA}"
+              echo "release_version="
+            } >> "$GITHUB_OUTPUT"
           fi
 
   build:
     name: Build-Push ${{ matrix.image }}
     runs-on: ubuntu-24.04
     needs: [setup]
+    if: github.ref == 'refs/heads/main'
     timeout-minutes: 90
     permissions:
       contents: read
@@ -92,6 +105,17 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Refuse to overwrite an existing release tag
+        if: needs.setup.outputs.release_version != ''
+        env:
+          RELEASE_VERSION: ${{ needs.setup.outputs.release_version }}
+        run: |
+          image="${REGISTRY}/${IMAGE_OWNER}/${{ matrix.image }}:${RELEASE_VERSION}"
+          if docker manifest inspect "$image" > /dev/null 2>&1; then
+            echo "::error::$image already exists in GHCR — refusing to overwrite a published release tag. Use a new release_version."
+            exit 1
+          fi
 
       - name: Compute full tags
         id: full_tags
