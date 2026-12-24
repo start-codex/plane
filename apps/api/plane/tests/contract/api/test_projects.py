@@ -8,7 +8,15 @@ from uuid import uuid4
 import pytest
 from rest_framework import status
 
-from plane.db.models import Project, ProjectMember, State, User, WorkspaceMember
+from plane.db.models import (
+    IssueType,
+    Project,
+    ProjectIssueType,
+    ProjectMember,
+    State,
+    User,
+    WorkspaceMember,
+)
 
 
 @pytest.fixture
@@ -149,6 +157,27 @@ class TestProjectListCreateAPIEndpoint:
         project = Project.objects.get(id=response.data["id"])
         assert ProjectMember.objects.filter(project=project, member=create_user, role=20).count() == 1
         assert State.objects.filter(project=project).count() == 5
+
+    @pytest.mark.django_db
+    def test_create_project_provisions_the_epic_work_item_type(self, api_key_client, workspace, create_user):
+        """A project created through this API-key endpoint must get the same
+        workspace "Epic" IssueType (and its ProjectIssueType link) that the
+        app API's project creation provisions, or the Epics view stays
+        permanently empty for any project made this way."""
+        url = self.get_url(workspace.slug)
+        payload = {
+            "name": "Epic Having Project",
+            "identifier": "EHP",
+        }
+
+        response = api_key_client.post(url, payload, format="json")
+
+        assert response.status_code == status.HTTP_201_CREATED, f"Got {response.status_code}: {response.data!r}"
+        project = Project.objects.get(id=response.data["id"])
+
+        epic_type = IssueType.objects.get(workspace=workspace, name="Epic")
+        assert epic_type.is_epic is True
+        assert ProjectIssueType.objects.filter(project=project, issue_type=epic_type).exists()
 
     @pytest.mark.django_db
     def test_create_project_with_lead_not_in_workspace_returns_400(self, api_key_client, workspace, outsider_user):

@@ -11,7 +11,15 @@ from rest_framework import serializers
 import re
 
 # Module imports
-from plane.db.models import Project, ProjectIdentifier, WorkspaceMember, State, Estimate
+from plane.db.models import (
+    Project,
+    ProjectIdentifier,
+    WorkspaceMember,
+    State,
+    Estimate,
+    IssueType,
+    ProjectIssueType,
+)
 
 from plane.utils.content_validator import (
     validate_html_content,
@@ -160,7 +168,18 @@ class ProjectCreateSerializer(BaseSerializer):
                 },
             }
 
-        project = Project.objects.create(**validated_data, workspace_id=self.context["workspace_id"])
+        workspace_id = self.context["workspace_id"]
+        project = Project.objects.create(**validated_data, workspace_id=workspace_id)
+
+        # Keep parity with the app API: every project gets the workspace's
+        # "Epic" work item type, or the Epics view stays empty forever.
+        epic_type, _ = IssueType.objects.get_or_create(
+            workspace_id=workspace_id,
+            name="Epic",
+            defaults={"is_epic": True},
+        )
+        ProjectIssueType.objects.get_or_create(project=project, issue_type=epic_type, workspace_id=workspace_id)
+
         return project
 
 
