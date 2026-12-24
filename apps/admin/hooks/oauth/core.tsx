@@ -96,8 +96,8 @@ export const getCoreAuthenticationModesMap: (
     },
     oidc: {
       key: "oidc",
-      name: t("auth.sso.providers.oidc.header"),
-      description: t("auth.sso.providers.oidc.description"),
+      name: t("sso.providers.oidc.header"),
+      description: t("sso.providers.oidc.description"),
       icon: <KeyOutline className="h-6 w-6 p-0.5 text-tertiary" />,
       config: <OidcConfiguration disabled={disabled} updateConfig={updateConfig} />,
       enabledConfigKey: "IS_OIDC_ENABLED",
