@@ -31,7 +31,6 @@ import { IssueDetailWidgets } from "../issue-detail-widgets";
 import { NameDescriptionUpdateStatus } from "../issue-update-status";
 import { PeekOverviewProperties } from "../peek-overview/properties";
 import { IssueTitleInput } from "../title-input";
-import { DescriptionOverflow } from "./description-overflow";
 import { IssueDetailMetaRow } from "./detail-meta-row";
 import { IssueActivity } from "./issue-activity";
 import { IssueParentDetail } from "./parent";
@@ -165,28 +164,26 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
             />
           </div>
         ) : (
-          <DescriptionOverflow>
-            <DescriptionInput
-              issueSequenceId={issue.sequence_id}
-              containerClassName="-ml-6 border-none p-0! pl-6!"
-              disabled={isArchived || !isEditable}
-              editorRef={editorRef}
-              entityId={issue.id}
-              fileAssetType={EFileAssetType.ISSUE_DESCRIPTION}
-              initialValue={issue.description_html}
-              key={issue.id}
-              onSubmit={async (value, isMigrationUpdate) => {
-                if (!issue.id || !issue.project_id) return;
-                await issueOperations.update(workspaceSlug, issue.project_id, issue.id, {
-                  description_html: value.description_html,
-                  ...(isMigrationUpdate ? { skip_activity: "true" } : {}),
-                });
-              }}
-              projectId={issue.project_id}
-              setIsSubmitting={(value) => setIsSubmitting(value)}
-              workspaceSlug={workspaceSlug}
-            />
-          </DescriptionOverflow>
+          <DescriptionInput
+            issueSequenceId={issue.sequence_id}
+            containerClassName="-ml-6 border-none p-0! pl-6!"
+            disabled={isArchived || !isEditable}
+            editorRef={editorRef}
+            entityId={issue.id}
+            fileAssetType={EFileAssetType.ISSUE_DESCRIPTION}
+            initialValue={issue.description_html}
+            key={issue.id}
+            onSubmit={async (value, isMigrationUpdate) => {
+              if (!issue.id || !issue.project_id) return;
+              await issueOperations.update(workspaceSlug, issue.project_id, issue.id, {
+                description_html: value.description_html,
+                ...(isMigrationUpdate ? { skip_activity: "true" } : {}),
+              });
+            }}
+            projectId={issue.project_id}
+            setIsSubmitting={(value) => setIsSubmitting(value)}
+            workspaceSlug={workspaceSlug}
+          />
         )}
 
         <div className="flex items-center justify-between gap-2">
