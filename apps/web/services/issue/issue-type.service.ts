@@ -5,6 +5,7 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
+import type { TLogoProps } from "@plane/types";
 import { APIService } from "@/services/api.service";
 
 export type TIssueType = {
@@ -13,6 +14,8 @@ export type TIssueType = {
   is_epic: boolean;
   is_default: boolean;
   is_active: boolean;
+  description: string;
+  logo_props: TLogoProps | null | undefined;
 };
 
 export class IssueTypeService extends APIService {
