@@ -91,3 +91,24 @@ class TestPageOrderByAllowlist:
         assert asc.status_code == status.HTTP_200_OK
         assert [p["name"] for p in asc.json()] == ["Alpha", "Beta", "Gamma"]
         assert [p["name"] for p in desc.json()] == ["Gamma", "Beta", "Alpha"]
+
+    @pytest.mark.django_db
+    def test_sort_order_is_exposed_and_orders_results(self, session_client, workspace, create_user):
+        project = Project.objects.create(name="P3", identifier="ORD2", workspace=workspace)
+        ProjectMember.objects.create(
+            workspace=workspace, project=project, member=create_user, role=20, is_active=True
+        )
+        for name, sort_order in (("Last", 20), ("First", 10)):
+            page = Page.objects.create(
+                workspace=workspace,
+                owned_by=create_user,
+                access=Page.PUBLIC_ACCESS,
+                name=name,
+                sort_order=sort_order,
+            )
+            ProjectPage.objects.create(workspace=workspace, project=project, page=page)
+
+        response = session_client.get(_pages_url(workspace.slug, project.id), {"order_by": "sort_order"})
+
+        assert response.status_code == status.HTTP_200_OK
+        assert [(page["name"], page["sort_order"]) for page in response.json()] == [("First", 10), ("Last", 20)]

@@ -96,7 +96,6 @@ class PageViewSet(BaseViewSet):
                 projects__project_projectmember__is_active=True,
                 projects__archived_at__isnull=True,
             )
-            .filter(parent__isnull=True)
             .filter(Q(owned_by=self.request.user) | Q(access=0))
             .prefetch_related("projects")
             .select_related("workspace")
@@ -194,13 +193,13 @@ class PageViewSet(BaseViewSet):
                 "parent" in request.data
                 and str(request.data.get("parent") or "") != str(page.parent_id or "")
                 and request.user.id != page.owned_by_id
-                and ProjectMember.objects.filter(
-                    project_id=project_id, member=request.user, is_active=True, role__lte=15
+                and not ProjectMember.objects.filter(
+                    project_id=project_id, member=request.user, is_active=True, role__gte=20
                 ).exists()
             ):
                 return Response(
                     {"error": "Only the owner or admin can change the parent of the page"},
-                    status=status.HTTP_400_BAD_REQUEST,
+                    status=status.HTTP_403_FORBIDDEN,
                 )
 
             # Only update access if the page owner is the requesting  user

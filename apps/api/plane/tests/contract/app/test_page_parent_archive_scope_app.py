@@ -20,6 +20,10 @@ def _page_url(slug, project_id, page_id, suffix=""):
     return f"/api/workspaces/{slug}/projects/{project_id}/pages/{page_id}/{suffix}"
 
 
+def _pages_url(slug, project_id):
+    return f"/api/workspaces/{slug}/projects/{project_id}/pages/"
+
+
 def _user(workspace, project, role):
     unique_id = uuid4().hex[:8]
     user = User.objects.create(email=f"u-{unique_id}@plane.so", username=f"u_{unique_id}")
@@ -58,7 +62,7 @@ class TestPageParentArchiveScope:
         response = client.patch(
             _page_url(workspace.slug, project.id, target.id), {"parent": str(own.id)}, format="json"
         )
-        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.status_code == status.HTTP_403_FORBIDDEN
 
         client.post(_page_url(workspace.slug, project.id, own.id, "archive/"))
         target.refresh_from_db()
@@ -74,6 +78,56 @@ class TestPageParentArchiveScope:
 
         client = APIClient()
         client.force_authenticate(user=owner)
+        response = client.patch(
+            _page_url(workspace.slug, project.id, page.id), {"parent": str(parent.id)}, format="json"
+        )
+        assert response.status_code == status.HTTP_200_OK, response.data
+        page.refresh_from_db()
+        assert page.parent_id == parent.id
+
+    def test_owner_can_update_sort_order(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        page = _page(workspace, project, owner)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        response = client.patch(
+            _page_url(workspace.slug, project.id, page.id), {"sort_order": 123.5}, format="json"
+        )
+        assert response.status_code == status.HTTP_200_OK, response.data
+        assert response.data["sort_order"] == 123.5
+        page.refresh_from_db()
+        assert page.sort_order == 123.5
+
+    def test_child_page_is_in_list_and_retrievable_after_reparenting(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        parent = _page(workspace, project, owner)
+        child = _page(workspace, project, owner)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        response = client.patch(
+            _page_url(workspace.slug, project.id, child.id), {"parent": str(parent.id)}, format="json"
+        )
+        assert response.status_code == status.HTTP_200_OK, response.data
+
+        list_response = client.get(_pages_url(workspace.slug, project.id))
+        assert list_response.status_code == status.HTTP_200_OK, list_response.data
+        assert child.id in {page["id"] for page in list_response.data}
+
+        retrieve_response = client.get(_page_url(workspace.slug, project.id, child.id))
+        assert retrieve_response.status_code == status.HTTP_200_OK, retrieve_response.data
+        assert retrieve_response.data["id"] == child.id
+        assert retrieve_response.data["parent"] == parent.id
+
+    def test_project_admin_can_set_parent(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        admin = _user(workspace, project, 20)
+        parent = _page(workspace, project, admin)
+        page = _page(workspace, project, owner)
+
+        client = APIClient()
+        client.force_authenticate(user=admin)
         response = client.patch(
             _page_url(workspace.slug, project.id, page.id), {"parent": str(parent.id)}, format="json"
         )

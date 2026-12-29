@@ -5,6 +5,7 @@
  */
 
 import { observer } from "mobx-react";
+import { useCallback } from "react";
 // types
 import type { TPageNavigationTabs } from "@plane/types";
 // components
@@ -23,15 +24,35 @@ type TPagesListRoot = {
 export const PagesListRoot = observer(function PagesListRoot(props: TPagesListRoot) {
   const { pageType, storeType } = props;
   // store hooks
-  const { getCurrentProjectFilteredPageIdsByTab } = usePageStore(storeType);
+  const { getCurrentProjectFilteredPageTreeByTab, updatePagePosition } = usePageStore(storeType);
   // derived values
-  const filteredPageIds = getCurrentProjectFilteredPageIdsByTab(pageType);
+  const pageTree = getCurrentProjectFilteredPageTreeByTab(pageType);
 
-  if (!filteredPageIds) return <></>;
+  const onDrop = useCallback(
+    (
+      draggingPageId: string,
+      droppedParentId: string | null,
+      droppedPageId: string | undefined,
+      dropAtEndOfList: boolean
+    ) => {
+      void updatePagePosition(draggingPageId, droppedParentId, droppedPageId, dropAtEndOfList);
+    },
+    [updatePagePosition]
+  );
+
+  if (!pageTree) return <></>;
   return (
     <ListLayout>
-      {filteredPageIds.map((pageId) => (
-        <PageListBlock key={pageId} pageId={pageId} storeType={storeType} />
+      {pageTree.map((page, index) => (
+        <PageListBlock
+          key={page.id}
+          pageId={page.id as string}
+          storeType={storeType}
+          pageChildren={page.children}
+          isGroup={page.children.length > 0}
+          isLastChild={index === pageTree.length - 1}
+          onDrop={onDrop}
+        />
       ))}
     </ListLayout>
   );
