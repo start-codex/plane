@@ -150,9 +150,7 @@ class TestPageParentArchiveScope:
 
         client = APIClient()
         client.force_authenticate(user=owner)
-        response = client.patch(
-            _page_url(workspace.slug, project.id, page.id), {"parent": str(page.id)}, format="json"
-        )
+        response = client.patch(_page_url(workspace.slug, project.id, page.id), {"parent": str(page.id)}, format="json")
         assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
         page.refresh_from_db()
         assert page.parent_id is None
@@ -193,3 +191,62 @@ class TestPageParentArchiveScope:
             assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
         page.refresh_from_db()
         assert page.sort_order == Page.DEFAULT_SORT_ORDER
+
+    def test_self_parent_cycle_check_is_not_bypassed_by_id_casing(self, workspace, project):
+        """The cycle check must compare real pks, not raw request strings: a
+        same-id value spelled with different case/hyphens must still match."""
+        owner = _user(workspace, project, 15)
+        page = _page(workspace, project, owner)
+        differently_formatted_self_id = str(page.id).replace("-", "").upper()
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        response = client.patch(
+            _page_url(workspace.slug, project.id, page.id),
+            {"parent": differently_formatted_self_id},
+            format="json",
+        )
+        assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
+        page.refresh_from_db()
+        assert page.parent_id is None
+
+    def test_reparenting_cannot_create_a_cycle_through_another_project(self, workspace, project):
+        """A page's ancestor chain can leave the current project (a page can
+        belong to several projects); the cycle check must keep following it
+        instead of stopping at the project boundary and reporting no cycle."""
+        owner = _user(workspace, project, 15)
+        other = Project.objects.create(name="Other", identifier=uuid4().hex[:8].upper(), workspace=workspace)
+        ProjectMember.objects.create(project=other, member=owner, workspace=workspace, role=15)
+
+        page_x = _page(workspace, project, owner)
+        page_y = _page(workspace, project, owner)
+        page_z = _page(workspace, other, owner)  # linked only to "other", not "project"
+        Page.objects.filter(pk=page_y.pk).update(parent=page_z)
+        Page.objects.filter(pk=page_z.pk).update(parent=page_x)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        # x -> y would close the loop x -> y -> z -> x, with z only visible
+        # through "other", not through "project" (the project in the URL).
+        response = client.patch(
+            _page_url(workspace.slug, project.id, page_x.id), {"parent": str(page_y.id)}, format="json"
+        )
+        assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
+        page_x.refresh_from_db()
+        assert page_x.parent_id is None
+
+    def test_create_rejects_parent_from_another_project(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        other = Project.objects.create(name="Other2", identifier=uuid4().hex[:8].upper(), workspace=workspace)
+        ProjectMember.objects.create(project=other, member=owner, workspace=workspace, role=15)
+        foreign_page = _page(workspace, other, owner)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        response = client.post(
+            _pages_url(workspace.slug, project.id),
+            {"name": "New", "parent": str(foreign_page.id)},
+            format="json",
+        )
+        assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
+        assert not Page.objects.filter(name="New", parent_id=foreign_page.id).exists()
