@@ -8,7 +8,7 @@ from datetime import datetime
 from django.core.serializers.json import DjangoJSONEncoder
 
 # Django imports
-from django.db import connection
+from django.db import connection, transaction
 from django.db.models import (
     Exists,
     OuterRef,
@@ -60,10 +60,12 @@ from plane.app.permissions import ProjectPagePermission
 
 def unarchive_archive_page_and_descendants(page_id, archived_at):
     # Your SQL query
+    # UNION (not UNION ALL) de-duplicates by id, so a pre-existing cycle in the
+    # parent chain still terminates instead of recursing forever.
     sql = """
     WITH RECURSIVE descendants AS (
         SELECT id FROM pages WHERE id = %s
-        UNION ALL
+        UNION
         SELECT pages.id FROM pages, descendants WHERE pages.parent_id = descendants.id
     )
     UPDATE pages SET archived_at = %s WHERE id IN (SELECT id FROM descendants);
@@ -72,6 +74,37 @@ def unarchive_archive_page_and_descendants(page_id, archived_at):
     # Execute the SQL query
     with connection.cursor() as cursor:
         cursor.execute(sql, [page_id, archived_at])
+
+
+def _would_create_cycle(page_id, new_parent_id, slug, project_id):
+    """True if new_parent_id's ancestor chain reaches page_id (page_id included).
+
+    Locks each visited row (SELECT ... FOR UPDATE) so a concurrent re-parent of
+    the same lineage can't slip a cycle in between this check and the save;
+    callers must run inside transaction.atomic().
+    """
+    current_id = new_parent_id
+    seen = set()
+    while current_id:
+        if str(current_id) == str(page_id):
+            return True
+        if current_id in seen:
+            return False  # already-corrupt chain elsewhere; stop rather than loop forever
+        seen.add(current_id)
+        row = (
+            Page.objects.filter(
+                pk=current_id,
+                workspace__slug=slug,
+                projects__id=project_id,
+                project_pages__deleted_at__isnull=True,
+            )
+            .select_for_update()
+            .first()
+        )
+        if row is None:
+            return False
+        current_id = row.parent_id
+    return False
 
 
 class PageViewSet(BaseViewSet):
@@ -179,6 +212,7 @@ class PageViewSet(BaseViewSet):
                 return Response({"error": "Page is locked"}, status=status.HTTP_400_BAD_REQUEST)
 
             parent = request.data.get("parent", None)
+            parent_changed = "parent" in request.data and str(parent or "") != str(page.parent_id or "")
             if parent:
                 _ = Page.objects.get(
                     pk=parent,
@@ -190,8 +224,7 @@ class PageViewSet(BaseViewSet):
             # Re-parenting decides which pages an archive cascades to, so it follows the
             # archive rule: only the page owner or a project admin may change the parent.
             if (
-                "parent" in request.data
-                and str(request.data.get("parent") or "") != str(page.parent_id or "")
+                parent_changed
                 and request.user.id != page.owned_by_id
                 and not ProjectMember.objects.filter(
                     project_id=project_id, member=request.user, is_active=True, role__gte=20
@@ -209,20 +242,27 @@ class PageViewSet(BaseViewSet):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-            serializer = PageDetailSerializer(page, data=request.data, partial=True)
-            page_description = page.description_html
-            if serializer.is_valid():
-                serializer.save()
-                # capture the page transaction
-                if request.data.get("description_html"):
-                    page_transaction.delay(
-                        new_description_html=request.data.get("description_html", "<p></p>"),
-                        old_description_html=page_description,
-                        page_id=page_id,
+            with transaction.atomic():
+                if parent and parent_changed and _would_create_cycle(page_id, parent, slug, project_id):
+                    return Response(
+                        {"error": "Cannot set parent: this would make the page its own ancestor."},
+                        status=status.HTTP_400_BAD_REQUEST,
                     )
 
-                return Response(serializer.data, status=status.HTTP_200_OK)
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+                serializer = PageDetailSerializer(page, data=request.data, partial=True)
+                page_description = page.description_html
+                if serializer.is_valid():
+                    serializer.save()
+                    # capture the page transaction
+                    if request.data.get("description_html"):
+                        page_transaction.delay(
+                            new_description_html=request.data.get("description_html", "<p></p>"),
+                            old_description_html=page_description,
+                            page_id=page_id,
+                        )
+
+                    return Response(serializer.data, status=status.HTTP_200_OK)
+                return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         except Page.DoesNotExist:
             return Response(
                 {"error": "Access cannot be updated since this page is owned by someone else"},

@@ -143,3 +143,53 @@ class TestPageParentArchiveScope:
         client.force_authenticate(user=member)
         response = client.patch(_page_url(workspace.slug, project.id, page.id), {"name": "New"}, format="json")
         assert response.status_code == status.HTTP_200_OK, response.data
+
+    def test_page_cannot_be_set_as_its_own_parent(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        page = _page(workspace, project, owner)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        response = client.patch(
+            _page_url(workspace.slug, project.id, page.id), {"parent": str(page.id)}, format="json"
+        )
+        assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
+        page.refresh_from_db()
+        assert page.parent_id is None
+
+    def test_reparenting_cannot_create_a_cycle(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        page_a = _page(workspace, project, owner)
+        page_b = _page(workspace, project, owner)
+        Page.objects.filter(pk=page_b.pk).update(parent=page_a)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        # a is not b's parent yet, but setting a's parent to b would make a
+        # its own grandparent (a -> b -> a)
+        response = client.patch(
+            _page_url(workspace.slug, project.id, page_a.id), {"parent": str(page_b.id)}, format="json"
+        )
+        assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
+        page_a.refresh_from_db()
+        assert page_a.parent_id is None
+
+    def test_sort_order_rejects_non_finite_values(self, workspace, project):
+        owner = _user(workspace, project, 15)
+        page = _page(workspace, project, owner)
+
+        client = APIClient()
+        client.force_authenticate(user=owner)
+        # DRF's own JSON renderer refuses to encode NaN/Infinity (format="json"
+        # would raise client-side), but Python's json.loads accepts these
+        # literals on decode, so an attacker sending a raw body still reaches
+        # the server's parser; send the raw bytes to exercise that path.
+        for bad_literal in ("NaN", "Infinity", "-Infinity"):
+            response = client.patch(
+                _page_url(workspace.slug, project.id, page.id),
+                data=f'{{"sort_order": {bad_literal}}}',
+                content_type="application/json",
+            )
+            assert response.status_code == status.HTTP_400_BAD_REQUEST, response.data
+        page.refresh_from_db()
+        assert page.sort_order == Page.DEFAULT_SORT_ORDER

@@ -5,6 +5,7 @@
 # Third party imports
 from rest_framework import serializers
 import base64
+import math
 
 # Module imports
 from .base import BaseSerializer
@@ -68,6 +69,11 @@ class PageSerializer(BaseSerializer):
             "created_by",
             "updated_by",
         ]
+
+    def validate_sort_order(self, value):
+        if not math.isfinite(value):
+            raise serializers.ValidationError("sort_order must be a finite number")
+        return value
 
     def create(self, validated_data):
         labels = validated_data.pop("labels", None)

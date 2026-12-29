@@ -288,7 +288,7 @@ export class BasePage extends ExtendedBasePage implements TBasePage {
         });
       });
 
-      return await this.services.update(this.asJSON);
+      return await this.services.update(pageData);
     } catch (error) {
       runInAction(() => {
         Object.keys(pageData).forEach((key) => {
