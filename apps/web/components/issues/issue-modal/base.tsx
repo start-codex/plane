@@ -158,7 +158,8 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
 
   const handleCreateIssue = async (
     payload: Partial<TIssue>,
-    is_draft_issue: boolean = false
+    is_draft_issue: boolean = false,
+    saveProperties?: (id: string) => Promise<boolean>
   ): Promise<TIssue | undefined> => {
     if (!workspaceSlug || !payload.project_id) return;
 
@@ -232,15 +233,17 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
         });
       }
 
-      setToast({
-        type: "success",
-        title: t("success"),
-        message: `${is_draft_issue ? t("draft_created") : t("issue_created_successfully")} `,
-        actionItems:
-          !is_draft_issue && response?.project_id
-            ? buildCreateIssueToastActions({ workspaceSlug: workspaceSlug.toString(), issueId: response.id })
-            : undefined,
-      });
+      const saved = is_draft_issue || !saveProperties || (await saveProperties(response.id));
+      if (saved)
+        setToast({
+          type: "success",
+          title: t("success"),
+          message: `${is_draft_issue ? t("draft_created") : t("issue_created_successfully")} `,
+          actionItems:
+            !is_draft_issue && response?.project_id
+              ? buildCreateIssueToastActions({ workspaceSlug: workspaceSlug.toString(), issueId: response.id })
+              : undefined,
+        });
       if (!createMore) handleClose();
       if (createMore && issueTitleRef) issueTitleRef?.current?.focus();
       setDescription("<p></p>");
@@ -317,7 +320,10 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
     }
   };
 
-  const handleUpdateIssue = async (payload: Partial<TIssue>): Promise<TIssue | undefined> => {
+  const handleUpdateIssue = async (
+    payload: Partial<TIssue>,
+    saveProperties?: (id: string) => Promise<boolean>
+  ): Promise<TIssue | undefined> => {
     if (!workspaceSlug || !payload.project_id || !data?.id) return;
 
     try {
@@ -336,6 +342,8 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
         isDraft: isDraft,
       });
 
+      if (saveProperties && !(await saveProperties(data.id)))
+        return Promise.reject(new Error(t("custom_fields.error")));
       setToast({
         type: "success",
         title: t("success"),
@@ -353,10 +361,15 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
         title: t("error"),
         message: error?.error ?? t("issue_could_not_be_updated"),
       });
+      throw error;
     }
   };
 
-  const handleFormSubmit = async (payload: Partial<TIssue>, is_draft_issue: boolean = false) => {
+  const handleFormSubmit = async (
+    payload: Partial<TIssue>,
+    is_draft_issue: boolean = false,
+    saveProperties?: (id: string) => Promise<boolean>
+  ) => {
     if (!workspaceSlug || !payload.project_id || !storeType) return;
     // remove sourceIssueId from payload since it is not needed
     if (data?.sourceIssueId) delete data.sourceIssueId;
@@ -365,8 +378,8 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
 
     try {
       if (beforeFormSubmit) await beforeFormSubmit();
-      if (!data?.id) response = await handleCreateIssue(payload, is_draft_issue);
-      else response = await handleUpdateIssue(payload);
+      if (!data?.id) response = await handleCreateIssue(payload, is_draft_issue, saveProperties);
+      else response = await handleUpdateIssue(payload, saveProperties);
     } finally {
       if (response != undefined && onSubmit) await onSubmit(response);
     }
@@ -391,7 +404,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
     },
     onAssetUpload: handleUpdateUploadedAssetIds,
     onClose: handleClose,
-    onSubmit: (payload) => handleFormSubmit(payload, isDraft),
+    onSubmit: (payload, _, saveProperties) => handleFormSubmit(payload, isDraft, saveProperties),
     projectId: activeProjectId,
     isCreateMoreToggleEnabled: createMore,
     onCreateMoreToggleChange: handleCreateMoreToggleChange,
