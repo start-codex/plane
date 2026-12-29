@@ -1,4 +1,32 @@
 {
+  "custom_fields": {
+    "title": "Work item properties",
+    "required": "Required",
+    "empty": "No value",
+    "yes": "Yes",
+    "no": "No",
+    "clear": "Clear",
+    "loading": "Loading properties…",
+    "failed": "Could not load properties.",
+    "save_failed": "The work item was saved, but its properties could not be saved. Check them in the work item details.",
+    "error": "Could not save property changes.",
+    "add": "Add property",
+    "name": "Property name",
+    "type": "Property type",
+    "option": "Option name",
+    "add_option": "Add option",
+    "remove": "Remove option",
+    "confirm": "Delete this property and its values?",
+    "none": "No properties for this work item type.",
+    "no_types": "No work item types available.",
+    "text": "Text",
+    "number": "Number",
+    "date": "Date",
+    "boolean": "Yes or no",
+    "select": "Single choice",
+    "multi_select": "Multiple choice",
+    "member": "Project members"
+  },
   "project_settings": {
     "general": {
       "enter_project_id": "Enter project ID",

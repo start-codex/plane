@@ -30,6 +30,7 @@ export type TProjectSettingsTabs =
   | "features_intake"
   | "states"
   | "labels"
+  | "properties"
   | "estimates"
   | "automations";
 export type TProjectSettingsItem = {

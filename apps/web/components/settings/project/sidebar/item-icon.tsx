@@ -35,6 +35,7 @@ export const PROJECT_SETTINGS_ICONS: Record<TProjectSettingsTabs, IconGlyph | Re
   features_intake: IntakeOutline,
   states: StateOutline,
   labels: LabelsOutline,
+  properties: StateOutline,
   estimates: EstimateOutline,
   automations: TriggerOutline,
 };

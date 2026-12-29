@@ -112,6 +112,8 @@ INSTALLED_APPS = [
     "plane.license",
     "plane.api",
     "plane.authentication",
+    # Fork extensions
+    "plane.ext",
     # Third-party things
     "rest_framework",
     "corsheaders",
