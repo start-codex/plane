@@ -91,6 +91,37 @@ class TestIssuePropertyContract:
         denied_values = guest_client.post(values_url, {property_id: ["from guest"]}, format="json")
         assert denied_values.status_code == status.HTTP_403_FORBIDDEN, denied_values.data
 
+    def test_project_admin_without_workspace_admin_cannot_mutate_shared_properties(
+        self, session_client, workspace, project, create_user
+    ):
+        """A type can be linked to several projects; only a workspace admin may
+        create, rename or delete its properties — not just an admin of one of
+        the linked projects, since that would let them affect every other
+        project sharing the type."""
+        other = _project(workspace, "Other")
+        issue_type = _link_type(workspace, project, name="Bug")
+        ProjectIssueType.objects.create(project=other, issue_type=issue_type, workspace=workspace)
+
+        other_user = UserFactory()
+        WorkspaceMember.objects.create(workspace=workspace, member=other_user, role=MEMBER)
+        ProjectMember.objects.create(project=other, member=other_user, role=ADMIN)
+        other_admin_client = APIClient()
+        other_admin_client.force_authenticate(user=other_user)
+
+        url = _properties_url(workspace.slug, other.id, issue_type.id)
+        created = session_client.post(url, {"name": "Severity", "property_type": "text"}, format="json")
+        assert created.status_code == status.HTTP_201_CREATED, created.data
+        property_id = created.data["id"]
+        detail = _properties_url(workspace.slug, other.id, issue_type.id, property_id)
+
+        denied_create = other_admin_client.post(url, {"name": "Leak", "property_type": "text"}, format="json")
+        assert denied_create.status_code == status.HTTP_403_FORBIDDEN, denied_create.data
+        denied_patch = other_admin_client.patch(detail, {"name": "Renamed"}, format="json")
+        assert denied_patch.status_code == status.HTTP_403_FORBIDDEN, denied_patch.data
+        denied_delete = other_admin_client.delete(detail)
+        assert denied_delete.status_code == status.HTTP_403_FORBIDDEN, denied_delete.data
+        assert IssueProperty.objects.filter(pk=property_id, name="Severity").exists()
+
     def test_property_type_is_immutable(self, session_client, workspace, project):
         issue_type = _link_type(workspace, project)
         created = session_client.post(

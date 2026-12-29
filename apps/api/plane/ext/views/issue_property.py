@@ -82,7 +82,7 @@ class IssuePropertyViewSet(BaseViewSet):
             return Response({"error": "Property not found."}, status=status.HTTP_404_NOT_FOUND)
         return Response(IssuePropertySerializer(prop).data, status=status.HTTP_200_OK)
 
-    @allow_permission([ROLE.ADMIN])
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def create(self, request, slug, project_id, type_id):
         issue_type = _linked_issue_type(slug, project_id, type_id)
         if issue_type is None:
@@ -102,7 +102,7 @@ class IssuePropertyViewSet(BaseViewSet):
         prop = self.get_queryset().get(pk=serializer.instance.pk)
         return Response(IssuePropertySerializer(prop).data, status=status.HTTP_201_CREATED)
 
-    @allow_permission([ROLE.ADMIN])
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def partial_update(self, request, slug, project_id, type_id, pk=None):
         missing = self._missing_type(slug, project_id, type_id)
         if missing is not None:
@@ -130,7 +130,7 @@ class IssuePropertyViewSet(BaseViewSet):
         prop = self.get_queryset().get(pk=prop.pk)
         return Response(IssuePropertySerializer(prop).data, status=status.HTTP_200_OK)
 
-    @allow_permission([ROLE.ADMIN])
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def destroy(self, request, slug, project_id, type_id, pk=None):
         missing = self._missing_type(slug, project_id, type_id)
         if missing is not None:
