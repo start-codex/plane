@@ -4,9 +4,12 @@
 
 from plane.app.serializers.base import BaseSerializer
 from plane.db.models import IssueType
+from rest_framework import serializers
 
 
 class IssueTypeSerializer(BaseSerializer):
+    is_default = serializers.BooleanField(source="project_is_default", read_only=True)
+
     class Meta:
         model = IssueType
         fields = [

@@ -3,11 +3,12 @@
 # See the LICENSE file for details.
 
 from rest_framework.response import Response
+from django.db.models import Exists, OuterRef
 
 from plane.app.permissions import ROLE, allow_permission
 from plane.app.serializers import IssueTypeSerializer
 from plane.app.views.base import BaseViewSet
-from plane.db.models import IssueType
+from plane.db.models import IssueType, ProjectIssueType
 
 
 class IssueTypeViewSet(BaseViewSet):
@@ -23,6 +24,16 @@ class IssueTypeViewSet(BaseViewSet):
                 project_issue_types__project_id=self.kwargs.get("project_id"),
                 project_issue_types__deleted_at__isnull=True,
                 is_active=True,
+            )
+            .annotate(
+                project_is_default=Exists(
+                    ProjectIssueType.objects.filter(
+                        issue_type_id=OuterRef("pk"),
+                        project_id=self.kwargs.get("project_id"),
+                        deleted_at__isnull=True,
+                        is_default=True,
+                    )
+                )
             )
             .distinct()
         )
