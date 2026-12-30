@@ -8,11 +8,22 @@ import { useEffect, useState } from "react";
 import type { TIssueType } from "@/services/issue";
 import { IssueTypeService } from "@/services/issue";
 
-const issueTypeService = new IssueTypeService();
+export const issueTypeService = new IssueTypeService();
 const issueTypesCache = new Map<string, TIssueType[]>();
 const issueTypesRequests = new Map<string, Promise<TIssueType[]>>();
+const issueTypesListeners = new Map<string, Set<() => void>>();
 
 const getCacheKey = (workspaceSlug: string, projectId: string) => `${workspaceSlug}:${projectId}`;
+
+/** Clears the cached issue types for a project and notifies every mounted
+ *  useProjectIssueTypes instance watching it, so they refetch immediately
+ *  (used after an action that changes the data, such as setting a default type). */
+export const invalidateProjectIssueTypes = (workspaceSlug: string, projectId: string) => {
+  const cacheKey = getCacheKey(workspaceSlug, projectId);
+  issueTypesCache.delete(cacheKey);
+  issueTypesRequests.delete(cacheKey);
+  issueTypesListeners.get(cacheKey)?.forEach((listener) => listener());
+};
 
 const fetchProjectIssueTypes = (workspaceSlug: string, projectId: string) => {
   const cacheKey = getCacheKey(workspaceSlug, projectId);
@@ -47,27 +58,36 @@ export const useProjectIssueTypes = (workspaceSlug?: string, projectId?: string)
       return;
     }
 
-    const cachedTypes = issueTypesCache.get(cacheKey);
-    if (cachedTypes) {
-      setIssueTypes(cachedTypes);
-      return;
-    }
-
     let isMounted = true;
-    setIssueTypes(undefined);
-    fetchProjectIssueTypes(workspaceSlug, projectId).then(
-      (types) => {
-        if (isMounted) setIssueTypes(types);
-        return types;
-      },
-      () => {
-        if (isMounted) setIssueTypes(undefined);
-        return undefined;
+    const load = (force: boolean) => {
+      const cachedTypes = !force ? issueTypesCache.get(cacheKey) : undefined;
+      if (cachedTypes) {
+        setIssueTypes(cachedTypes);
+        return;
       }
-    );
+      setIssueTypes(undefined);
+      fetchProjectIssueTypes(workspaceSlug, projectId).then(
+        (types) => {
+          if (isMounted) setIssueTypes(types);
+          return types;
+        },
+        () => {
+          if (isMounted) setIssueTypes(undefined);
+          return undefined;
+        }
+      );
+    };
+
+    load(false);
+
+    const onInvalidate = () => load(true);
+    const listeners = issueTypesListeners.get(cacheKey) ?? new Set();
+    listeners.add(onInvalidate);
+    issueTypesListeners.set(cacheKey, listeners);
 
     return () => {
       isMounted = false;
+      listeners.delete(onInvalidate);
     };
   }, [cacheKey, projectId, workspaceSlug]);
 

@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-from rest_framework.response import Response
+from django.db import transaction
 from django.db.models import Exists, OuterRef
+from rest_framework import status
+from rest_framework.response import Response
 
 from plane.app.permissions import ROLE, allow_permission
 from plane.app.serializers import IssueTypeSerializer
@@ -48,3 +50,25 @@ class IssueTypeViewSet(BaseViewSet):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
     def retrieve(self, request, slug, project_id, pk=None):
         return super().retrieve(request, slug=slug, project_id=project_id, pk=pk)
+
+    @allow_permission([ROLE.ADMIN])
+    def set_default(self, request, slug, project_id, pk=None):
+        with transaction.atomic():
+            project_issue_type = (
+                ProjectIssueType.objects.filter(issue_type_id=pk, project_id=project_id, deleted_at__isnull=True)
+                .select_for_update()
+                .first()
+            )
+            if project_issue_type is None:
+                return Response(
+                    {"error": "Work item type not found for this project."},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
+            ProjectIssueType.objects.filter(project_id=project_id, deleted_at__isnull=True).exclude(
+                pk=project_issue_type.pk
+            ).update(is_default=False)
+            if not project_issue_type.is_default:
+                project_issue_type.is_default = True
+                project_issue_type.save(update_fields=["is_default"])
+        issue_type = self.get_queryset().get(pk=pk)
+        return Response(IssueTypeSerializer(issue_type).data)

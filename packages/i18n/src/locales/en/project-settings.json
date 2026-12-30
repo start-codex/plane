@@ -25,7 +25,10 @@
     "boolean": "Yes or no",
     "select": "Single choice",
     "multi_select": "Multiple choice",
-    "member": "Project members"
+    "member": "Project members",
+    "default_type": "Default",
+    "set_default_type": "Set as default",
+    "set_default_type_failed": "Could not set this as the default work item type."
   },
   "project_settings": {
     "general": {

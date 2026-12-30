@@ -18,4 +18,9 @@ urlpatterns = [
         IssueTypeViewSet.as_view({"get": "retrieve"}),
         name="project-issue-type",
     ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/<uuid:pk>/set-default/",
+        IssueTypeViewSet.as_view({"post": "set_default"}),
+        name="project-issue-type-set-default",
+    ),
 ]

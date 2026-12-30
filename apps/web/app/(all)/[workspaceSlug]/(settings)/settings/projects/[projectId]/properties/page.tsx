@@ -17,7 +17,7 @@ import { IssueTypeSelect } from "@plane/blocks/property-select";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsPageHeader } from "@/components/settings/page-header";
 import { useUserPermissions } from "@/hooks/store/user";
-import { useProjectIssueTypes } from "@/hooks/use-project-issue-types";
+import { invalidateProjectIssueTypes, issueTypeService, useProjectIssueTypes } from "@/hooks/use-project-issue-types";
 import { propertyService, propertyTypes } from "@/services/issue/issue-property.service";
 import type { IssueProperty, PropertyInput, PropertyType } from "@/services/issue/issue-property.service";
 
@@ -246,14 +246,44 @@ export default observer(function PropertiesPage() {
   const types = useProjectIssueTypes(slug, project)?.filter((item) => !item.is_epic);
   const [selected, setSelected] = useState<string>();
   const type = types?.find((item) => item.id === selected) ?? types?.find((item) => item.is_default) ?? types?.[0];
+  const [settingDefault, setSettingDefault] = useState(false);
+  const [defaultError, setDefaultError] = useState("");
+  async function handleSetDefault(issueTypeId: string) {
+    setSettingDefault(true);
+    setDefaultError("");
+    try {
+      await issueTypeService.setDefaultIssueType(slug, project, issueTypeId);
+      invalidateProjectIssueTypes(slug, project);
+    } catch {
+      setDefaultError(t("custom_fields.set_default_type_failed"));
+    } finally {
+      setSettingDefault(false);
+    }
+  }
   return (
     <SettingsContentWrapper header={<SettingsPageHeader leftItem={<h1>{t("custom_fields.title")}</h1>} />}>
       <div className="mx-auto flex max-w-3xl flex-col gap-6 p-6 text-13">
         {type ? (
           <>
-            <div>
+            <div className="flex items-center gap-3">
               <IssueTypeSelect getValues={() => types ?? []} value={type} variant="select-md" onChange={setSelected} />
+              {type.is_default ? (
+                <span className="text-secondary">{t("custom_fields.default_type")}</span>
+              ) : (
+                admin && (
+                  <Button
+                    size="md"
+                    stretch="auto"
+                    variant="secondary"
+                    disabled={settingDefault}
+                    loading={settingDefault}
+                    onClick={() => void handleSetDefault(type.id)}
+                    label={t("custom_fields.set_default_type")}
+                  />
+                )
+              )}
             </div>
+            {defaultError && <p role="alert">{defaultError}</p>}
             <PropertyList
               key={project + type.id}
               url={propertyService.propertiesUrl(slug, project, type.id)}

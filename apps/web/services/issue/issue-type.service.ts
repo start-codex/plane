@@ -32,4 +32,12 @@ export class IssueTypeService extends APIService {
         throw error?.response?.data;
       });
   }
+
+  async setDefaultIssueType(workspaceSlug: string, projectId: string, issueTypeId: string): Promise<TIssueType> {
+    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-types/${issueTypeId}/set-default/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
 }
