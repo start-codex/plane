@@ -9,7 +9,18 @@ from django.urls import path
 
 from plane.ext.views import IssuePropertyValueEndpoint, IssuePropertyViewSet
 
+from plane.ext.views.oauth_provider import AppInstallationDeleteView, OAuthApplicationViewSet
+
 urlpatterns = [
+    path(
+        "workspaces/<str:slug>/app-installations/<uuid:app_installation_id>/",
+        AppInstallationDeleteView.as_view(),
+    ),
+    path("workspaces/<str:slug>/applications/", OAuthApplicationViewSet.as_view({"get": "list", "post": "create"})),
+    path(
+        "workspaces/<str:slug>/applications/<uuid:pk>/",
+        OAuthApplicationViewSet.as_view({"get": "retrieve", "delete": "destroy"}),
+    ),
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/<uuid:type_id>/properties/",
         IssuePropertyViewSet.as_view({"get": "list", "post": "create"}),

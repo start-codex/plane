@@ -115,10 +115,31 @@ INSTALLED_APPS = [
     # Fork extensions
     "plane.ext",
     # Third-party things
+    "oauth2_provider",
     "rest_framework",
     "corsheaders",
     "django_celery_beat",
 ]
+
+OAUTH2_PROVIDER_APPLICATION_MODEL = "ext.Application"
+OAUTH2_PROVIDER = {
+    "OAUTH2_VALIDATOR_CLASS": "plane.ext.oauth_validator.PlaneOAuth2Validator",
+    "ACCESS_TOKEN_EXPIRE_SECONDS": 86400,
+    "REFRESH_TOKEN_EXPIRE_SECONDS": 60 * 60 * 24 * 30,
+    # RFC 8707 "resource" indicators name the OAuth-proxy client's own downstream
+    # resource (e.g. plane-mcp-server's own /mcp endpoint), not Plane's API, so the
+    # toolkit's default audience check (added in 3.4) must not bind to it.
+    "RESOURCE_SERVER_TOKEN_RESOURCE_VALIDATOR": None,
+    "SCOPES": {
+        "read": "Read access across granted resources (generic OAuth-proxy clients, e.g. plane-mcp-server)",
+        "write": "Read/write access across granted resources (generic OAuth-proxy clients, e.g. plane-mcp-server)",
+        "workspaces:read": "Read workspaces",
+        "projects:read": "Read projects",
+        "projects:write": "Write projects",
+        "issues:read": "Read work items",
+        "issues:write": "Write work items",
+    },
+}
 
 # Middlewares
 MIDDLEWARE = [

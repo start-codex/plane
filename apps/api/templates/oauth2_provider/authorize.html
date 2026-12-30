@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorize {{ app.name }} · Plane</title>
+<style>
+body {font: 16px/1.5 system-ui; background:#f5f6fa; color:#171a22}
+main {max-width:28rem; margin:8vh auto; padding:2rem; background:white; border-radius:1rem; overflow-wrap:anywhere}
+button,select {padding:.7rem; border:1px solid #ddd; border-radius:.5rem; font:inherit}
+button[value=yes] {background:#3f55d9;color:white}
+</style>
+<main>
+<img src="/favicon/android-chrome-192x192.png" width="28" height="28" alt=""> <strong>Plane</strong>
+<h1>Install {{ app.name }}?</h1>
+<p><strong>This app will have Member-level access to the selected workspace.</strong>
+The scopes listed below are not yet enforced per API endpoint. Even if only read scopes are listed,
+the app can make changes wherever a Member can.</p>
+<ul>{% for scope in app.scopes %}<li>{{ scope }}</li>{% endfor %}</ul>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="client_id" value="{{ app.client_id }}">
+<input type="hidden" name="redirect_uri" value="{{ app.redirect_uris }}">
+<input type="hidden" name="state" value="{{ state }}">
+<label>Workspace <select name="workspace">{% for m in memberships %}<option value="{{ m.workspace_id }}">{{ m.workspace.name }}</option>{% endfor %}</select></label>
+<p>Return to {{ app.redirect_uris }}</p>
+<button name="allow" value="yes">Install app</button>
+<button name="allow" value="no">Cancel</button>
+</form>
+</main>
+</html>

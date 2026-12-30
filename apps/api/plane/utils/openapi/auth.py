@@ -32,3 +32,23 @@ class APIKeyAuthenticationExtension(OpenApiAuthenticationExtension):
             "name": "X-API-Key",
             "description": "API key authentication. Provide your API key in the X-API-Key header.",  # noqa: E501
         }
+
+
+class BotAuthenticationExtension(OpenApiAuthenticationExtension):
+    target_class = "plane.ext.oauth_validator.BotAuthentication"
+    name = "OAuth2"
+    priority = 1
+
+    def get_security_definition(self, auto_schema):
+        from django.conf import settings
+
+        return {
+            "type": "oauth2",
+            "flows": {
+                "clientCredentials": {
+                    "tokenUrl": "/auth/o/token/",
+                    "scopes": settings.OAUTH2_PROVIDER["SCOPES"],
+                }
+            },
+            "description": "Include app_installation_id in the token request.",
+        }

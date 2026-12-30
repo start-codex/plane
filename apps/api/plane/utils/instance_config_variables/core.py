@@ -290,6 +290,12 @@ unsplash_config_variables = [
 ]
 
 core_config_variables = [
+    {
+        "key": "ENABLE_OAUTH_PROVIDER",
+        "value": os.environ.get("ENABLE_OAUTH_PROVIDER", "0"),
+        "category": "OAUTH_PROVIDER",
+        "is_encrypted": False,
+    },
     *authentication_config_variables,
     *workspace_management_config_variables,
     *google_config_variables,

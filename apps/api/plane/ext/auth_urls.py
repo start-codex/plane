@@ -5,4 +5,6 @@
 # Fork authentication endpoints, mounted under /auth/ alongside
 # plane.authentication.urls.
 
-urlpatterns = []
+from django.urls import include, path
+
+urlpatterns = [path("o/", include("plane.ext.oauth_urls"))]

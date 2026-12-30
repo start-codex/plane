@@ -6,6 +6,6 @@
 
 db: 0129_add_project_automation
 
-ext: 0001_issue_properties
+ext: 0002_oauth_application
 
 license: 0006_instance_is_current_version_deprecated

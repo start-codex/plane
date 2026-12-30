@@ -14,6 +14,10 @@ class ApiKeyRateThrottle(SimpleRateThrottle):
     rate = settings.API_KEY_RATE_LIMIT
 
     def get_cache_key(self, request, view):
+        if getattr(request, "installation", None):
+            return f"{self.scope}:bot:{request.user.pk}"
+        if getattr(request, "oauth_user_authenticated", False):
+            return f"{self.scope}:oauth-user:{request.user.pk}"
         # Retrieve the API key from the request header
         api_key = request.headers.get("X-Api-Key")
         if not api_key:
