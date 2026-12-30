@@ -10,6 +10,7 @@ and its API tokens working.
 """
 
 import json
+from datetime import timedelta
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -21,10 +22,13 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.encoding import smart_bytes
 from django.utils.http import urlsafe_base64_encode
+from oauth2_provider.models import get_access_token_model, get_grant_model, get_refresh_token_model
 
 from plane.db.models import APIToken, User
+from plane.ext.models import Application
 from plane.license.models import Instance, InstanceAdmin
 from plane.settings.redis import redis_instance
+from plane.tests.factories import WorkspaceFactory
 
 EMAIL = "claimed@plane.so"
 SIGNUP_PASSWORD = "Sign-up-pass-123!"
@@ -101,6 +105,44 @@ class TestUnverifiedAccountClaim:
         # the owner's token list shows the deactivated token as inactive
         tokens = new_client.get("/api/users/api-tokens/").json()
         assert [t["is_active"] for t in tokens if t["id"] == str(token.id)] == [False]
+
+    def test_magic_sign_in_revokes_oauth_tokens_and_grants(self, signed_up):
+        # The sign-up attacker could have authorized an OAuth app against this account too;
+        # those credentials must not outlive the claim any more than a plain API token does.
+        user, _old_client, _token = signed_up
+        app = Application.objects.create(
+            name="Attacker App",
+            client_type=Application.CLIENT_CONFIDENTIAL,
+            authorization_grant_type=Application.GRANT_AUTHORIZATION_CODE,
+            workspace=WorkspaceFactory(owner=user),
+            redirect_uris="https://example.com/callback",
+            scopes=["workspaces:read"],
+        )
+        AccessToken, RefreshToken, Grant = get_access_token_model(), get_refresh_token_model(), get_grant_model()
+        access_token = AccessToken.objects.create(
+            user=user,
+            application=app,
+            token="unverified-access-token",
+            expires=timezone.now() + timedelta(days=1),
+            scope="workspaces:read",
+        )
+        RefreshToken.objects.create(
+            user=user, application=app, token="unverified-refresh-token", access_token=access_token
+        )
+        Grant.objects.create(
+            user=user,
+            application=app,
+            code="unverified-grant-code",
+            expires=timezone.now() + timedelta(minutes=5),
+            redirect_uri="https://example.com/callback",
+            scope="workspaces:read",
+        )
+
+        magic_sign_in()
+
+        assert not AccessToken.objects.filter(user=user).exists()
+        assert not RefreshToken.objects.filter(user=user).exists()
+        assert not Grant.objects.filter(user=user).exists()
 
     def test_verified_account_keeps_its_access(self, signed_up):
         user, old_client, token = signed_up

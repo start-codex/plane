@@ -234,6 +234,10 @@ def _user_installation_payload(application, user):
 class AppInstallationDetailView(APIView):
     authentication_classes = [oauth_validator.BotAuthentication, oauth_validator.UserTokenAuthentication]
     permission_classes = [IsAuthenticated]
+    # No `slug` in this route: safe to exempt from OAuth workspace confinement, every branch
+    # below derives its response from the token's own installation/application, never from a
+    # URL-supplied workspace.
+    oauth_token_scope_exempt = True
 
     def get(self, request):
         installation_id = request.query_params.get("id")

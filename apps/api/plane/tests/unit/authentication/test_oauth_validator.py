@@ -71,3 +71,27 @@ def test_user_token_rate_limit_uses_human_identity():
 
     request = SimpleNamespace(oauth_user_authenticated=True, user=SimpleNamespace(pk=uuid4()))
     assert ApiKeyRateThrottle().get_cache_key(request, None) == f"api_key:oauth-user:{request.user.pk}"
+
+
+def _scope_request(slug=None, oauth_token_scope_exempt=False):
+    from plane.ext.oauth_validator import _workspace_scope_ok
+
+    view = SimpleNamespace(oauth_token_scope_exempt=oauth_token_scope_exempt)
+    request = SimpleNamespace(parser_context={"kwargs": {"slug": slug} if slug else {}, "view": view})
+    return _workspace_scope_ok(request, "the-workspace")
+
+
+def test_workspace_scope_matches_url_slug():
+    assert _scope_request(slug="the-workspace") is True
+
+
+def test_workspace_scope_rejects_mismatched_slug():
+    assert _scope_request(slug="other-workspace") is False
+
+
+def test_workspace_scope_fails_closed_without_slug_by_default():
+    assert _scope_request(slug=None, oauth_token_scope_exempt=False) is False
+
+
+def test_workspace_scope_allows_slugless_route_that_opts_in():
+    assert _scope_request(slug=None, oauth_token_scope_exempt=True) is True

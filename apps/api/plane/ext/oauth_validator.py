@@ -115,6 +115,17 @@ class PlaneBearerAuthentication(OAuth2Authentication):
         return result
 
 
+def _workspace_scope_ok(request, workspace_slug):
+    # Routes without a `slug` kwarg are not confined to the token's workspace by URL, so they
+    # must opt in explicitly (oauth_token_scope_exempt = True on the view) to stay reachable
+    # without it; anything else fails closed instead of granting unscoped, cross-workspace access.
+    slug = request.parser_context["kwargs"].get("slug")
+    if slug:
+        return slug == workspace_slug
+    view = request.parser_context.get("view")
+    return bool(getattr(view, "oauth_token_scope_exempt", False))
+
+
 class UserTokenAuthentication(PlaneBearerAuthentication):
     grant_type = Application.GRANT_AUTHORIZATION_CODE
 
@@ -123,8 +134,7 @@ class UserTokenAuthentication(PlaneBearerAuthentication):
         if not result:
             return None
         _, token = result
-        slug = request.parser_context["kwargs"].get("slug")
-        if slug and slug != token.application.workspace.slug:
+        if not _workspace_scope_ok(request, token.application.workspace.slug):
             return None
         request.oauth_user_authenticated = True
         return result
@@ -148,8 +158,7 @@ class BotAuthentication(PlaneBearerAuthentication):
             workspace=installation.workspace, member=user, is_active=True
         ).exists():
             return None
-        slug = request.parser_context["kwargs"].get("slug")
-        if slug and slug != installation.workspace.slug:
+        if not _workspace_scope_ok(request, installation.workspace.slug):
             return None
         request.installation = installation
         return result
