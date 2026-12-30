@@ -11,7 +11,7 @@ from unittest import mock
 import pytest
 from rest_framework.test import APIClient
 
-from plane.db.models import DeployBoard, FileAsset, Project
+from plane.db.models import DeployBoard, FileAsset, Issue, Project
 
 
 @pytest.mark.contract
@@ -70,12 +70,16 @@ def test_spaces_asset_disposition_follows_allow_list(
     deploy_board = DeployBoard.objects.create(
         entity_name="project", entity_identifier=project.id, project=project, workspace=workspace
     )
+    # The asset must be bound to a work item the public board actually shows
+    # (see WEB-10373): an unbound ISSUE_DESCRIPTION asset is correctly 404'd.
+    issue = Issue.objects.create(name="Public work item", project=project, workspace=workspace)
     asset = FileAsset.objects.create(
         attributes={"name": "a.png", "type": claimed_type, "size": 10},
         asset=f"{workspace.id}/description",
         size=10,
         workspace=workspace,
         project=project,
+        issue=issue,
         created_by=create_user,
         entity_type=FileAsset.EntityTypeContext.ISSUE_DESCRIPTION,
         is_uploaded=True,
