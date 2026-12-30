@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Proprietățile activității",
+    "required": "Obligatoriu",
+    "empty": "Fără valoare",
+    "yes": "Da",
+    "no": "Nu",
+    "clear": "Șterge",
+    "loading": "Se încarcă proprietățile…",
+    "failed": "Proprietățile nu au putut fi încărcate.",
+    "save_failed": "Activitatea a fost salvată, dar proprietățile ei nu au putut fi salvate. Verifică-le în detaliile activității.",
+    "error": "Modificările proprietății nu au putut fi salvate.",
+    "add": "Adaugă proprietate",
+    "name": "Numele proprietății",
+    "type": "Tipul proprietății",
+    "option": "Numele opțiunii",
+    "add_option": "Adaugă opțiune",
+    "remove": "Elimină opțiunea",
+    "confirm": "Ștergi această proprietate și valorile ei?",
+    "none": "Nicio proprietate pentru acest tip de activitate.",
+    "none_description": "Adaugă câmpuri precum severitatea sau efortul pentru a surprinde detalii suplimentare pe fiecare activitate de acest tip.",
+    "no_types": "Niciun tip de activitate disponibil.",
+    "text": "Text",
+    "number": "Număr",
+    "date": "Dată",
+    "boolean": "Da sau Nu",
+    "select": "Alegere unică",
+    "multi_select": "Alegere multiplă",
+    "member": "Membrii proiectului",
+    "work_item_type": "Tipul activității",
+    "default_type": "Implicit",
+    "set_default_type": "Setează ca implicit",
+    "set_default_type_failed": "Acest tip de activitate nu a putut fi setat ca implicit."
   }
 }

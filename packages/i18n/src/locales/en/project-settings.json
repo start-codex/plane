@@ -18,6 +18,7 @@
     "remove": "Remove option",
     "confirm": "Delete this property and its values?",
     "none": "No properties for this work item type.",
+    "none_description": "Add fields like severity or effort to capture extra details on every work item of this type.",
     "no_types": "No work item types available.",
     "text": "Text",
     "number": "Number",
@@ -26,6 +27,7 @@
     "select": "Single choice",
     "multi_select": "Multiple choice",
     "member": "Project members",
+    "work_item_type": "Work item type",
     "default_type": "Default",
     "set_default_type": "Set as default",
     "set_default_type_failed": "Could not set this as the default work item type."

@@ -8,9 +8,14 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
+import { Badge } from "@makeplane/propel/components/badge";
 import { Button } from "@makeplane/propel/components/button";
-import { Checkbox } from "@makeplane/propel/components/checkbox";
-import { Input } from "@makeplane/propel/components/input";
+import { CheckboxField } from "@makeplane/propel/components/checkbox-field";
+import { Icon } from "@makeplane/propel/components/icon";
+import { InputField } from "@makeplane/propel/components/input-field";
+import { Select, SelectContent, SelectItem, SelectList, SelectTrigger } from "@makeplane/propel/components/select";
+import { FieldLabel } from "@makeplane/propel/elements/field";
+import { PropertiesOutline, TickOutline } from "@makeplane/propel/icons";
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { IssueTypeSelect } from "@plane/blocks/property-select";
@@ -42,12 +47,13 @@ function PropertyList({ url, admin }: { url: string; admin: boolean }) {
       setBusy(false);
     }
   }
-  if (error || !data) return <p>{t(error ? "custom_fields.failed" : "custom_fields.loading")}</p>;
+  if (error || !data)
+    return <p className="px-5 py-4 text-secondary">{t(error ? "custom_fields.failed" : "custom_fields.loading")}</p>;
+  const isEmpty = data.length === 0;
   return (
-    <div className="flex flex-col gap-4">
-      {data.length === 0 && <p>{t("custom_fields.none")}</p>}
+    <div className="flex flex-col">
       {data.map((item) => (
-        <div key={item.id} className="flex items-center gap-3 border-b border-subtle py-3">
+        <div key={item.id} className="flex items-center gap-3 border-b border-subtle px-5 py-3 last:border-b-0">
           <div className="grow">
             <div className="font-medium">{item.name}</div>
             <p className="text-secondary">
@@ -83,9 +89,16 @@ function PropertyList({ url, admin }: { url: string; admin: boolean }) {
           )}
         </div>
       ))}
-      {admin &&
-        (editing === undefined ? (
-          <div>
+      {isEmpty && editing === undefined && (
+        <div className="flex flex-col items-center gap-3 px-5 py-12 text-center">
+          <div className="flex size-12 items-center justify-center rounded-full bg-layer-1">
+            <Icon icon={PropertiesOutline} size="lg" tint="tertiary" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <p className="font-medium">{t("custom_fields.none")}</p>
+            <p className="max-w-xs text-secondary">{t("custom_fields.none_description")}</p>
+          </div>
+          {admin && (
             <Button
               size="md"
               stretch="auto"
@@ -97,8 +110,11 @@ function PropertyList({ url, admin }: { url: string; admin: boolean }) {
               }}
               label={t("custom_fields.add")}
             />
-          </div>
-        ) : (
+          )}
+        </div>
+      )}
+      {editing !== undefined && (
+        <div className="px-5 py-4">
           <PropertyEditor
             initial={editing}
             busy={busy}
@@ -115,8 +131,28 @@ function PropertyList({ url, admin }: { url: string; admin: boolean }) {
               })
             }
           />
-        ))}
-      {failure && <p role="alert">{failure}</p>}
+        </div>
+      )}
+      {admin && !isEmpty && editing === undefined && (
+        <div className="px-5 py-4">
+          <Button
+            size="md"
+            stretch="auto"
+            variant="secondary"
+            disabled={busy}
+            onClick={() => {
+              setFailure("");
+              setEditing(null);
+            }}
+            label={t("custom_fields.add")}
+          />
+        </div>
+      )}
+      {failure && (
+        <p role="alert" className="px-5 pb-4 text-danger-primary">
+          {failure}
+        </p>
+      )}
     </div>
   );
 }
@@ -160,38 +196,53 @@ function PropertyEditor({
         });
       }}
     >
-      <fieldset disabled={busy} className="flex flex-col items-start gap-4 rounded-lg border border-subtle p-4">
-        <label>
-          {t("custom_fields.name")}
-          <Input size="md" required value={name} onChange={(event) => setName(event.target.value)} />
-        </label>
-        <label>
-          {t("custom_fields.type")}
-          <select
-            className="ml-3 rounded border border-subtle bg-surface-1 p-2"
-            disabled={!!initial}
+      <fieldset disabled={busy} className="flex w-full flex-col items-start gap-4 rounded-lg border border-subtle p-4">
+        <InputField
+          size="lg"
+          orientation="vertical"
+          id="property-name"
+          name="name"
+          type="text"
+          label={t("custom_fields.name")}
+          required
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+        <div className="flex flex-col gap-1.5">
+          <FieldLabel size="lg" inset={false} htmlFor="property-type">
+            {t("custom_fields.type")}
+          </FieldLabel>
+          <Select<PropertyType>
+            items={Object.fromEntries(propertyTypes.map((type) => [type, t(`custom_fields.${type}`)]))}
             value={kind}
-            onChange={(event) => setKind(event.target.value as PropertyType)}
+            onValueChange={(next) => next && setKind(next)}
+            disabled={!!initial}
           >
-            {propertyTypes.map((type) => (
-              <option key={type} value={type}>
-                {t(`custom_fields.${type}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex gap-2">
-          <Checkbox checked={required} onCheckedChange={(value) => setRequired(value === true)} />
-          {t("custom_fields.required")}
-        </label>
+            <SelectTrigger id="property-type" size="lg" />
+            <SelectContent side="bottom" align="start">
+              <SelectList>
+                {propertyTypes.map((type) => (
+                  <SelectItem key={type} value={type} size="lg" label={t(`custom_fields.${type}`)} />
+                ))}
+              </SelectList>
+            </SelectContent>
+          </Select>
+        </div>
+        <CheckboxField
+          size="lg"
+          label={t("custom_fields.required")}
+          checked={required}
+          onCheckedChange={(value) => setRequired(value === true)}
+        />
         {choice && (
           <>
             {options.map((option, index) => (
-              <div className="flex gap-2" key={option.key}>
-                <Input
-                  size="md"
+              <div className="flex items-end gap-2" key={option.key}>
+                <InputField
+                  size="lg"
+                  orientation="vertical"
                   required
-                  placeholder={t("custom_fields.option")}
+                  label={t("custom_fields.option")}
                   value={option.name}
                   onChange={(event) =>
                     setOptions(
@@ -264,32 +315,51 @@ export default observer(function PropertiesPage() {
     <SettingsContentWrapper header={<SettingsPageHeader leftItem={<h1>{t("custom_fields.title")}</h1>} />}>
       <div className="mx-auto flex max-w-3xl flex-col gap-6 p-6 text-13">
         {type ? (
-          <>
-            <div className="flex items-center gap-3">
-              <IssueTypeSelect getValues={() => types ?? []} value={type} variant="select-md" onChange={setSelected} />
-              {type.is_default ? (
-                <span className="text-secondary">{t("custom_fields.default_type")}</span>
-              ) : (
-                admin && (
-                  <Button
-                    size="md"
-                    stretch="auto"
-                    variant="secondary"
-                    disabled={settingDefault}
-                    loading={settingDefault}
-                    onClick={() => void handleSetDefault(type.id)}
-                    label={t("custom_fields.set_default_type")}
+          <div className="rounded-lg border border-subtle bg-surface-1">
+            <div className="flex flex-col gap-1.5 border-b border-subtle px-5 py-4">
+              <FieldLabel size="lg" inset={false}>
+                {t("custom_fields.work_item_type")}
+              </FieldLabel>
+              <div className="flex items-center gap-3">
+                <IssueTypeSelect
+                  getValues={() => types ?? []}
+                  value={type}
+                  variant="select-md"
+                  onChange={setSelected}
+                />
+                {type.is_default ? (
+                  <Badge
+                    variant="success"
+                    size="sm"
+                    startIcon={<Icon icon={TickOutline} />}
+                    label={t("custom_fields.default_type")}
                   />
-                )
-              )}
+                ) : (
+                  admin && (
+                    <Button
+                      size="md"
+                      stretch="auto"
+                      variant="secondary"
+                      disabled={settingDefault}
+                      loading={settingDefault}
+                      onClick={() => void handleSetDefault(type.id)}
+                      label={t("custom_fields.set_default_type")}
+                    />
+                  )
+                )}
+              </div>
             </div>
-            {defaultError && <p role="alert">{defaultError}</p>}
+            {defaultError && (
+              <p role="alert" className="px-5 pt-4 text-danger-primary">
+                {defaultError}
+              </p>
+            )}
             <PropertyList
               key={project + type.id}
               url={propertyService.propertiesUrl(slug, project, type.id)}
               admin={admin}
             />
-          </>
+          </div>
         ) : (
           <p>{t(types ? "custom_fields.no_types" : "custom_fields.loading")}</p>
         )}

@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Vlastnosti pracovní položky",
+    "required": "Povinné",
+    "empty": "Žádná hodnota",
+    "yes": "Ano",
+    "no": "Ne",
+    "clear": "Vymazat",
+    "loading": "Načítání vlastností…",
+    "failed": "Vlastnosti se nepodařilo načíst.",
+    "save_failed": "Pracovní položka byla uložena, ale její vlastnosti se nepodařilo uložit. Zkontrolujte je v podrobnostech pracovní položky.",
+    "error": "Změny vlastnosti se nepodařilo uložit.",
+    "add": "Přidat vlastnost",
+    "name": "Název vlastnosti",
+    "type": "Typ vlastnosti",
+    "option": "Název možnosti",
+    "add_option": "Přidat možnost",
+    "remove": "Odebrat možnost",
+    "confirm": "Odstranit tuto vlastnost a její hodnoty?",
+    "none": "Pro tento typ pracovní položky nejsou žádné vlastnosti.",
+    "none_description": "Přidejte pole jako závažnost nebo pracnost a zaznamenávejte další podrobnosti u každé pracovní položky tohoto typu.",
+    "no_types": "Nejsou k dispozici žádné typy pracovních položek.",
+    "text": "Text",
+    "number": "Číslo",
+    "date": "Datum",
+    "boolean": "Ano nebo Ne",
+    "select": "Jedna možnost",
+    "multi_select": "Více možností",
+    "member": "Členové projektu",
+    "work_item_type": "Typ pracovní položky",
+    "default_type": "Výchozí",
+    "set_default_type": "Nastavit jako výchozí",
+    "set_default_type_failed": "Tento typ pracovní položky se nepodařilo nastavit jako výchozí."
   }
 }

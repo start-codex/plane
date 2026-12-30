@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Propriedades do item de trabalho",
+    "required": "Obrigatório",
+    "empty": "Sem valor",
+    "yes": "Sim",
+    "no": "Não",
+    "clear": "Limpar",
+    "loading": "Carregando propriedades…",
+    "failed": "Não foi possível carregar as propriedades.",
+    "save_failed": "O item de trabalho foi salvo, mas não foi possível salvar suas propriedades. Verifique-as nos detalhes do item de trabalho.",
+    "error": "Não foi possível salvar as alterações da propriedade.",
+    "add": "Adicionar propriedade",
+    "name": "Nome da propriedade",
+    "type": "Tipo de propriedade",
+    "option": "Nome da opção",
+    "add_option": "Adicionar opção",
+    "remove": "Remover opção",
+    "confirm": "Excluir esta propriedade e seus valores?",
+    "none": "Nenhuma propriedade para este tipo de item de trabalho.",
+    "none_description": "Adicione campos como gravidade ou esforço para capturar detalhes extras em cada item de trabalho deste tipo.",
+    "no_types": "Nenhum tipo de item de trabalho disponível.",
+    "text": "Texto",
+    "number": "Número",
+    "date": "Data",
+    "boolean": "Sim ou Não",
+    "select": "Escolha única",
+    "multi_select": "Múltipla escolha",
+    "member": "Membros do projeto",
+    "work_item_type": "Tipo de item de trabalho",
+    "default_type": "Padrão",
+    "set_default_type": "Definir como padrão",
+    "set_default_type_failed": "Não foi possível definir este tipo de item de trabalho como padrão."
   }
 }

@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "工作事項屬性",
+    "required": "必填",
+    "empty": "無值",
+    "yes": "是",
+    "no": "否",
+    "clear": "清除",
+    "loading": "正在載入屬性…",
+    "failed": "無法載入屬性。",
+    "save_failed": "工作事項已儲存，但其屬性未能儲存。請在工作事項詳情中查看。",
+    "error": "無法儲存屬性變更。",
+    "add": "新增屬性",
+    "name": "屬性名稱",
+    "type": "屬性類型",
+    "option": "選項名稱",
+    "add_option": "新增選項",
+    "remove": "移除選項",
+    "confirm": "刪除此屬性及其值？",
+    "none": "此工作事項類型沒有屬性。",
+    "none_description": "新增嚴重程度或工作量等欄位，以便在此類型的每個工作事項上記錄更多詳情。",
+    "no_types": "沒有可用的工作事項類型。",
+    "text": "文字",
+    "number": "數字",
+    "date": "日期",
+    "boolean": "是或否",
+    "select": "單選",
+    "multi_select": "多選",
+    "member": "專案成員",
+    "work_item_type": "工作事項類型",
+    "default_type": "預設",
+    "set_default_type": "設為預設",
+    "set_default_type_failed": "無法將此工作事項類型設為預設。"
   }
 }

@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Properti item kerja",
+    "required": "Diperlukan",
+    "empty": "Tidak ada nilai",
+    "yes": "Ya",
+    "no": "Tidak",
+    "clear": "Bersihkan",
+    "loading": "Memuat properti…",
+    "failed": "Properti tidak dapat dimuat.",
+    "save_failed": "Item kerja telah disimpan, tetapi propertinya tidak dapat disimpan. Periksa di detail item kerja.",
+    "error": "Perubahan properti tidak dapat disimpan.",
+    "add": "Tambah properti",
+    "name": "Nama properti",
+    "type": "Tipe properti",
+    "option": "Nama opsi",
+    "add_option": "Tambah opsi",
+    "remove": "Hapus opsi",
+    "confirm": "Hapus properti ini beserta nilainya?",
+    "none": "Tidak ada properti untuk tipe item kerja ini.",
+    "none_description": "Tambahkan bidang seperti tingkat keparahan atau upaya untuk mencatat detail tambahan pada setiap item kerja dari tipe ini.",
+    "no_types": "Tidak ada tipe item kerja yang tersedia.",
+    "text": "Teks",
+    "number": "Angka",
+    "date": "Tanggal",
+    "boolean": "Ya atau Tidak",
+    "select": "Pilihan tunggal",
+    "multi_select": "Pilihan ganda",
+    "member": "Anggota proyek",
+    "work_item_type": "Tipe item kerja",
+    "default_type": "Bawaan",
+    "set_default_type": "Jadikan bawaan",
+    "set_default_type_failed": "Tipe item kerja ini tidak dapat dijadikan bawaan."
   }
 }

@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Propiedades del elemento de trabajo",
+    "required": "Requerido",
+    "empty": "Sin valor",
+    "yes": "Sí",
+    "no": "No",
+    "clear": "Limpiar",
+    "loading": "Cargando propiedades…",
+    "failed": "No se pudieron cargar las propiedades.",
+    "save_failed": "El elemento de trabajo se guardó, pero no se pudieron guardar sus propiedades. Revísalas en los detalles del elemento de trabajo.",
+    "error": "No se pudieron guardar los cambios de la propiedad.",
+    "add": "Agregar propiedad",
+    "name": "Nombre de la propiedad",
+    "type": "Tipo de propiedad",
+    "option": "Nombre de la opción",
+    "add_option": "Agregar opción",
+    "remove": "Quitar opción",
+    "confirm": "¿Eliminar esta propiedad y sus valores?",
+    "none": "No hay propiedades para este tipo de elemento de trabajo.",
+    "none_description": "Agrega campos como gravedad o esfuerzo para capturar detalles adicionales en cada elemento de trabajo de este tipo.",
+    "no_types": "No hay tipos de elementos de trabajo disponibles.",
+    "text": "Texto",
+    "number": "Número",
+    "date": "Fecha",
+    "boolean": "Sí o No",
+    "select": "Opción única",
+    "multi_select": "Opción múltiple",
+    "member": "Miembros del proyecto",
+    "work_item_type": "Tipo de elemento de trabajo",
+    "default_type": "Predeterminado",
+    "set_default_type": "Establecer como predeterminado",
+    "set_default_type_failed": "No se pudo establecer este tipo de elemento de trabajo como predeterminado."
   }
 }

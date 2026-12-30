@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Werkitemeigenschappen",
+    "required": "Verplicht",
+    "empty": "Geen waarde",
+    "yes": "Ja",
+    "no": "Nee",
+    "clear": "Wissen",
+    "loading": "Eigenschappen laden…",
+    "failed": "Eigenschappen konden niet worden geladen.",
+    "save_failed": "Het werkitem is opgeslagen, maar de eigenschappen ervan konden niet worden opgeslagen. Controleer ze in de werkitemdetails.",
+    "error": "Wijzigingen aan de eigenschap konden niet worden opgeslagen.",
+    "add": "Eigenschap toevoegen",
+    "name": "Naam van de eigenschap",
+    "type": "Type eigenschap",
+    "option": "Naam van de optie",
+    "add_option": "Optie toevoegen",
+    "remove": "Optie verwijderen",
+    "confirm": "Deze eigenschap en de bijbehorende waarden verwijderen?",
+    "none": "Geen eigenschappen voor dit werkitemtype.",
+    "none_description": "Voeg velden toe zoals ernst of inspanning om extra details vast te leggen bij elk werkitem van dit type.",
+    "no_types": "Geen werkitemtypen beschikbaar.",
+    "text": "Tekst",
+    "number": "Getal",
+    "date": "Datum",
+    "boolean": "Ja of Nee",
+    "select": "Enkele keuze",
+    "multi_select": "Meerdere keuzes",
+    "member": "Projectleden",
+    "work_item_type": "Werkitemtype",
+    "default_type": "Standaard",
+    "set_default_type": "Als standaard instellen",
+    "set_default_type_failed": "Dit werkitemtype kon niet als standaard worden ingesteld."
   }
 }

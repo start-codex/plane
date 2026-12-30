@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Proprietà dell'elemento di lavoro",
+    "required": "Obbligatorio",
+    "empty": "Nessun valore",
+    "yes": "Sì",
+    "no": "No",
+    "clear": "Pulisci",
+    "loading": "Caricamento delle proprietà…",
+    "failed": "Impossibile caricare le proprietà.",
+    "save_failed": "L'elemento di lavoro è stato salvato, ma non è stato possibile salvare le sue proprietà. Controllale nei dettagli dell'elemento di lavoro.",
+    "error": "Impossibile salvare le modifiche alla proprietà.",
+    "add": "Aggiungi proprietà",
+    "name": "Nome della proprietà",
+    "type": "Tipo di proprietà",
+    "option": "Nome dell'opzione",
+    "add_option": "Aggiungi opzione",
+    "remove": "Rimuovi opzione",
+    "confirm": "Eliminare questa proprietà e i suoi valori?",
+    "none": "Nessuna proprietà per questo tipo di elemento di lavoro.",
+    "none_description": "Aggiungi campi come gravità o impegno per acquisire dettagli aggiuntivi su ogni elemento di lavoro di questo tipo.",
+    "no_types": "Nessun tipo di elemento di lavoro disponibile.",
+    "text": "Testo",
+    "number": "Numero",
+    "date": "Data",
+    "boolean": "Sì o No",
+    "select": "Scelta singola",
+    "multi_select": "Scelta multipla",
+    "member": "Membri del progetto",
+    "work_item_type": "Tipo di elemento di lavoro",
+    "default_type": "Predefinito",
+    "set_default_type": "Imposta come predefinito",
+    "set_default_type_failed": "Impossibile impostare questo tipo di elemento di lavoro come predefinito."
   }
 }
