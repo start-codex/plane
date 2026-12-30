@@ -25,7 +25,7 @@ from django.utils.http import urlsafe_base64_encode
 from oauth2_provider.models import get_access_token_model, get_grant_model, get_refresh_token_model
 
 from plane.db.models import APIToken, User
-from plane.ext.models import Application
+from plane.ext.models import AppInstallation, Application
 from plane.license.models import Instance, InstanceAdmin
 from plane.settings.redis import redis_instance
 from plane.tests.factories import WorkspaceFactory
@@ -143,6 +143,45 @@ class TestUnverifiedAccountClaim:
         assert not AccessToken.objects.filter(user=user).exists()
         assert not RefreshToken.objects.filter(user=user).exists()
         assert not Grant.objects.filter(user=user).exists()
+
+    def test_magic_sign_in_revokes_published_apps_and_installations(self, signed_up):
+        # The sign-up attacker could have published its own app (holding its plaintext client
+        # secret) and, separately, gotten itself made admin of some other workspace and
+        # installed someone else's app there. Neither should outlive the claim.
+        user, _old_client, _token = signed_up
+        own_workspace = WorkspaceFactory(owner=user)
+        published_app = Application.objects.create(
+            name="Attacker's Own App",
+            client_type=Application.CLIENT_CONFIDENTIAL,
+            authorization_grant_type=Application.GRANT_CLIENT_CREDENTIALS,
+            workspace=own_workspace,
+            user=user,
+            redirect_uris="",
+            scopes=["read"],
+        )
+        own_installation = AppInstallation.install(published_app, own_workspace, user)
+
+        other_workspace = WorkspaceFactory()
+        other_app = Application.objects.create(
+            name="Someone Else's App",
+            client_type=Application.CLIENT_CONFIDENTIAL,
+            authorization_grant_type=Application.GRANT_CLIENT_CREDENTIALS,
+            workspace=other_workspace,
+            redirect_uris="",
+            scopes=["read"],
+        )
+        installed_elsewhere = AppInstallation.install(other_app, other_workspace, user)
+
+        magic_sign_in()
+
+        assert not Application.objects.filter(pk=published_app.pk).exists()
+        assert not AppInstallation.objects.filter(pk=own_installation.pk).exists()
+
+        assert not AppInstallation.objects.filter(pk=installed_elsewhere.pk).exists()
+        assert Application.objects.filter(pk=other_app.pk).exists()
+        bot = installed_elsewhere.bot_user
+        bot.refresh_from_db()
+        assert bot.is_active is False
 
     def test_verified_account_keeps_its_access(self, signed_up):
         user, old_client, token = signed_up
