@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "토큰 유형",
+    "bot_token": "봇 토큰",
+    "user_token": "사용자 토큰",
+    "enable_provider": "OAuth2 공급자 활성화",
+    "build_your_own": "내 앱 만들기",
+    "redirect_uri": "리디렉션 URI",
+    "save_credentials": "이 인증 정보를 안전하게 보관하세요. 한 번만 표시됩니다.",
+    "delete_app": "이 앱을 삭제하고 모든 설치에 대한 액세스 권한을 취소하시겠습니까?",
     "integrations": "인테그레이션",
     "loading": "로딩 중",
     "unauthorized": "이 페이지를 볼 권한이 없습니다.",

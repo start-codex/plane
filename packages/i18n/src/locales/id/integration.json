@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Jenis token",
+    "bot_token": "Token bot",
+    "user_token": "Token pengguna",
+    "enable_provider": "Aktifkan penyedia OAuth2",
+    "build_your_own": "Buat aplikasi sendiri",
+    "redirect_uri": "URI pengalihan",
+    "save_credentials": "Simpan kredensial ini di tempat yang aman. Kredensial ini hanya ditampilkan sekali.",
+    "delete_app": "Hapus aplikasi ini dan cabut akses untuk semua instalasinya?",
     "integrations": "Integrasi",
     "loading": "Memuat",
     "unauthorized": "Anda tidak berwenang untuk melihat halaman ini.",

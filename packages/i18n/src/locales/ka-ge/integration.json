@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "ტოკენის ტიპი",
+    "bot_token": "ბოტის ტოკენი",
+    "user_token": "მომხმარებლის ტოკენი",
+    "enable_provider": "OAuth2 პროვაიდერის ჩართვა",
+    "build_your_own": "საკუთარი აპის შექმნა",
+    "redirect_uri": "გადამისამართების URI",
+    "save_credentials": "შეინახეთ წვდომის მონაცემები უსაფრთხო ადგილას. ისინი მხოლოდ ერთხელ გამოჩნდება.",
+    "delete_app": "წაიშალოს ეს აპი და გაუუქმდეს წვდომა მის ყველა ინსტალაციას?",
     "integrations": "Integrations",
     "loading": "Loading",
     "unauthorized": "You are not authorized to view this page.",

@@ -7,12 +7,33 @@
 import { API_BASE_URL } from "@plane/constants";
 import type { IAppIntegration, IImporterService, IWorkspaceIntegration, IExportServiceResponse } from "@plane/types";
 import { APIService } from "@/services/api.service";
-// types
-// helper
+
+export type ApplicationInput = {
+  name: string;
+  setup_url: string;
+  redirect_uri: string;
+  webhook_url: string;
+  enable_app_mentions: boolean;
+  grant_type: "client_credentials" | "authorization_code";
+  scopes: string[];
+};
+export type AppCredentials = { client_id: string; client_secret: string };
 
 export class IntegrationService extends APIService {
   constructor() {
     super(API_BASE_URL);
+  }
+
+  async listApplications(url: string): Promise<(ApplicationInput & { id: string })[]> {
+    return (await this.get(url)).data;
+  }
+
+  async createApplication(url: string, input: ApplicationInput): Promise<AppCredentials> {
+    return (await this.post(url, input)).data;
+  }
+
+  async deleteApplication(url: string, id: string) {
+    await this.delete(`${url}${id}/`);
   }
 
   async getAppIntegrationsList(): Promise<IAppIntegration[]> {

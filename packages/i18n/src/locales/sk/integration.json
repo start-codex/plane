@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Typ tokenu",
+    "bot_token": "Token bota",
+    "user_token": "Token používateľa",
+    "enable_provider": "Povoliť poskytovateľa OAuth2",
+    "build_your_own": "Vytvoriť vlastnú aplikáciu",
+    "redirect_uri": "URI presmerovania",
+    "save_credentials": "Uložte tieto prihlasovacie údaje na bezpečné miesto. Zobrazia sa iba raz.",
+    "delete_app": "Odstrániť túto aplikáciu a zrušiť prístup pre všetky jej inštalácie?",
     "integrations": "Integrácie",
     "loading": "Načítava sa",
     "unauthorized": "Nemáte oprávnenie na zobrazenie tejto stránky.",

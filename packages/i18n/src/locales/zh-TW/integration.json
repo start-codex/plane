@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "權杖類型",
+    "bot_token": "機器人權杖",
+    "user_token": "使用者權杖",
+    "enable_provider": "啟用 OAuth2 提供者",
+    "build_your_own": "建立自己的應用程式",
+    "redirect_uri": "重新導向 URI",
+    "save_credentials": "請妥善保存這些憑證。這些憑證只會顯示一次。",
+    "delete_app": "要刪除此應用程式並撤銷所有已安裝執行個體的存取權嗎？",
     "integrations": "整合",
     "loading": "加載中",
     "unauthorized": "您無權查看此頁面。",

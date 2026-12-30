@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "令牌类型",
+    "bot_token": "机器人令牌",
+    "user_token": "用户令牌",
+    "enable_provider": "启用 OAuth2 提供方",
+    "build_your_own": "创建自己的应用",
+    "redirect_uri": "重定向 URI",
+    "save_credentials": "请妥善保存这些凭据。它们只会显示一次。",
+    "delete_app": "要删除此应用并撤销所有已安装实例的访问权限吗？",
     "integrations": "集成",
     "loading": "正在加载",
     "unauthorized": "您无权查看此页面。",

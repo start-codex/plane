@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "トークンの種類",
+    "bot_token": "ボットトークン",
+    "user_token": "ユーザートークン",
+    "enable_provider": "OAuth2 プロバイダーを有効にする",
+    "build_your_own": "独自のアプリを作成",
+    "redirect_uri": "リダイレクト URI",
+    "save_credentials": "認証情報を安全な場所に保存してください。表示されるのは今回のみです。",
+    "delete_app": "このアプリを削除して、すべてのインストール先でアクセス権を取り消しますか？",
     "integrations": "インテグレーション",
     "loading": "読み込み中",
     "unauthorized": "このページを表示する権限がありません。",

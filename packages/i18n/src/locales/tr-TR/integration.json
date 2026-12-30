@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Belirteç türü",
+    "bot_token": "Bot belirteci",
+    "user_token": "Kullanıcı belirteci",
+    "enable_provider": "OAuth2 sağlayıcısını etkinleştir",
+    "build_your_own": "Kendi uygulamanızı oluşturun",
+    "redirect_uri": "Yönlendirme URI’si",
+    "save_credentials": "Bu kimlik bilgilerini güvenli bir yerde saklayın. Yalnızca bir kez gösterilir.",
+    "delete_app": "Bu uygulama silinsin ve tüm kurulumlarının erişimi iptal edilsin mi?",
     "integrations": "Entegrasyonlar",
     "loading": "Yükleniyor",
     "unauthorized": "Bu sayfayı görüntüleme yetkiniz yok.",
