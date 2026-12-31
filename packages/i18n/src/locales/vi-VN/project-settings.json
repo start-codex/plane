@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Thuộc tính mục công việc",
+    "required": "Bắt buộc",
+    "empty": "Không có giá trị",
+    "yes": "Có",
+    "no": "Không",
+    "clear": "Xóa",
+    "loading": "Đang tải thuộc tính…",
+    "failed": "Không thể tải thuộc tính.",
+    "save_failed": "Mục công việc đã được lưu, nhưng không thể lưu các thuộc tính của nó. Hãy kiểm tra trong chi tiết mục công việc.",
+    "error": "Không thể lưu thay đổi thuộc tính.",
+    "add": "Thêm thuộc tính",
+    "name": "Tên thuộc tính",
+    "type": "Loại thuộc tính",
+    "option": "Tên tùy chọn",
+    "add_option": "Thêm tùy chọn",
+    "remove": "Xóa tùy chọn",
+    "confirm": "Xóa thuộc tính này và các giá trị của nó?",
+    "none": "Không có thuộc tính nào cho loại mục công việc này.",
+    "none_description": "Thêm các trường như mức độ nghiêm trọng hoặc công sức để ghi lại thêm chi tiết trên mọi mục công việc thuộc loại này.",
+    "no_types": "Không có loại mục công việc nào khả dụng.",
+    "text": "Văn bản",
+    "number": "Số",
+    "date": "Ngày",
+    "boolean": "Có hoặc Không",
+    "select": "Chọn một",
+    "multi_select": "Chọn nhiều",
+    "member": "Thành viên dự án",
+    "work_item_type": "Loại mục công việc",
+    "default_type": "Mặc định",
+    "set_default_type": "Đặt làm mặc định",
+    "set_default_type_failed": "Không thể đặt loại mục công việc này làm mặc định."
   }
 }

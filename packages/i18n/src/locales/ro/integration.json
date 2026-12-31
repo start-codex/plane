@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Tip de token",
+    "bot_token": "Token de bot",
+    "user_token": "Token de utilizator",
+    "enable_provider": "Activează furnizorul OAuth2",
+    "build_your_own": "Creați propria aplicație",
+    "redirect_uri": "URI de redirecționare",
+    "save_credentials": "Păstrați aceste date de autentificare în siguranță. Vor fi afișate o singură dată.",
+    "delete_app": "Ștergeți această aplicație și revocați accesul pentru toate instalările sale?",
     "integrations": "Integrări",
     "loading": "Se încarcă",
     "unauthorized": "Nu ești autorizat să vezi această pagină.",

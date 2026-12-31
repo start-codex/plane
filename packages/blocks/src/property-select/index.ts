@@ -15,6 +15,8 @@ export { EstimateSelect } from "./estimate-select";
 export type { EstimateOption, EstimateSelectProps } from "./estimate-select";
 export { IntakeStateSelect } from "./intake-state-select";
 export type { IntakeStateOption, IntakeStateSelectProps } from "./intake-state-select";
+export { IssueTypeSelect } from "./issue-type-select";
+export type { IssueTypeOption, IssueTypeSelectProps } from "./issue-type-select";
 export { LabelSelect } from "./label-select/label-select";
 export type { LabelOption, LabelSelectProps } from "./label-select/label-select";
 export { LabelPill, LABEL_PILL_MAX_WIDTH_PX } from "./label-select/label-pill";

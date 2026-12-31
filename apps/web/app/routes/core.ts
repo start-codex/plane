@@ -306,6 +306,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/webhooks/[webhookId]/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/integrations",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/integrations/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/gitea",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/gitea/page.tsx"
           ),
@@ -363,6 +367,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/settings/projects/:projectId/labels",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/labels/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/properties",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/properties/page.tsx"
             ),
             // Project Estimates
             route(

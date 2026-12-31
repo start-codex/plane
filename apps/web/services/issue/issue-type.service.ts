@@ -5,6 +5,7 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
+import type { TLogoProps } from "@plane/types";
 import { APIService } from "@/services/api.service";
 
 export type TIssueType = {
@@ -13,6 +14,8 @@ export type TIssueType = {
   is_epic: boolean;
   is_default: boolean;
   is_active: boolean;
+  description: string;
+  logo_props: TLogoProps | null | undefined;
 };
 
 export class IssueTypeService extends APIService {
@@ -24,6 +27,14 @@ export class IssueTypeService extends APIService {
     return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-types/`, {
       params: isEpic ? { is_epic: true } : undefined,
     })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async setDefaultIssueType(workspaceSlug: string, projectId: string, issueTypeId: string): Promise<TIssueType> {
+    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-types/${issueTypeId}/set-default/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

@@ -10,6 +10,7 @@ import {
   BuildingOutline,
   ExportOutline,
   GitBranchOutline,
+  IntegrationsOutline,
   MembersOutline,
   WebhooksOutline,
 } from "@makeplane/propel/icons";
@@ -23,5 +24,6 @@ export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph 
   export: ExportOutline,
   "billing-and-plans": BillingsOutline,
   webhooks: WebhooksOutline,
+  integrations: IntegrationsOutline,
   gitea: GitBranchOutline,
 };

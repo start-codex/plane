@@ -8,7 +8,7 @@ from datetime import datetime
 from django.core.serializers.json import DjangoJSONEncoder
 
 # Django imports
-from django.db import connection
+from django.db import connection, transaction
 from django.db.models import (
     Exists,
     OuterRef,
@@ -60,10 +60,12 @@ from plane.app.permissions import ProjectPagePermission
 
 def unarchive_archive_page_and_descendants(page_id, archived_at):
     # Your SQL query
+    # UNION (not UNION ALL) de-duplicates by id, so a pre-existing cycle in the
+    # parent chain still terminates instead of recursing forever.
     sql = """
     WITH RECURSIVE descendants AS (
         SELECT id FROM pages WHERE id = %s
-        UNION ALL
+        UNION
         SELECT pages.id FROM pages, descendants WHERE pages.parent_id = descendants.id
     )
     UPDATE pages SET archived_at = %s WHERE id IN (SELECT id FROM descendants);
@@ -72,6 +74,39 @@ def unarchive_archive_page_and_descendants(page_id, archived_at):
     # Execute the SQL query
     with connection.cursor() as cursor:
         cursor.execute(sql, [page_id, archived_at])
+
+
+def _would_create_cycle(page_id, new_parent_id, slug):
+    """True if new_parent_id's ancestor chain reaches page_id (page_id included).
+
+    page_id and new_parent_id must be actual Page.pk values (uuid.UUID, as
+    Django returns them), not raw request strings: comparing request-supplied
+    strings directly would miss a match written in a different case/hyphen
+    form than the canonical one.
+
+    Walks by primary key only, not scoped to a project: the parent/child link
+    isn't confined to one project, so filtering by project could stop at a
+    project boundary and wrongly report "no cycle". Uses all_objects so a
+    cycle through a soft-deleted page is still caught. An ancestor id that
+    can't be resolved fails closed (treated as a cycle) rather than open.
+
+    Locks each visited row (SELECT ... FOR UPDATE) so a concurrent re-parent of
+    the same lineage can't slip a cycle in between this check and the save;
+    callers must run inside transaction.atomic().
+    """
+    current_id = new_parent_id
+    seen = set()
+    while current_id:
+        if current_id == page_id:
+            return True
+        if current_id in seen:
+            return True  # already-corrupt chain elsewhere; fail closed rather than loop forever
+        seen.add(current_id)
+        row = Page.all_objects.filter(pk=current_id, workspace__slug=slug).select_for_update().first()
+        if row is None:
+            return True  # unresolvable ancestor: fail closed, this can't be verified safe
+        current_id = row.parent_id
+    return False
 
 
 class PageViewSet(BaseViewSet):
@@ -96,7 +131,6 @@ class PageViewSet(BaseViewSet):
                 projects__project_projectmember__is_active=True,
                 projects__archived_at__isnull=True,
             )
-            .filter(parent__isnull=True)
             .filter(Q(owned_by=self.request.user) | Q(access=0))
             .prefetch_related("projects")
             .select_related("workspace")
@@ -143,6 +177,18 @@ class PageViewSet(BaseViewSet):
         )
 
     def create(self, request, slug, project_id):
+        parent = request.data.get("parent", None)
+        if (
+            parent
+            and not Page.objects.filter(
+                pk=parent,
+                workspace__slug=slug,
+                projects__id=project_id,
+                project_pages__deleted_at__isnull=True,
+            ).exists()
+        ):
+            return Response({"error": "Parent page not found."}, status=status.HTTP_400_BAD_REQUEST)
+
         serializer = PageSerializer(
             data=request.data,
             context={
@@ -169,61 +215,76 @@ class PageViewSet(BaseViewSet):
 
     def partial_update(self, request, slug, project_id, page_id):
         try:
-            page = Page.objects.get(
-                pk=page_id,
-                workspace__slug=slug,
-                projects__id=project_id,
-                project_pages__deleted_at__isnull=True,
-            )
-
-            if page.is_locked:
-                return Response({"error": "Page is locked"}, status=status.HTTP_400_BAD_REQUEST)
-
-            parent = request.data.get("parent", None)
-            if parent:
-                _ = Page.objects.get(
-                    pk=parent,
-                    workspace__slug=slug,
-                    projects__id=project_id,
-                    project_pages__deleted_at__isnull=True,
+            with transaction.atomic():
+                # Lock the row being updated for the whole check-then-save sequence below,
+                # so a concurrent request can't change is_locked/access/parent between the
+                # checks and the save.
+                page = (
+                    Page.objects.filter(
+                        pk=page_id,
+                        workspace__slug=slug,
+                        projects__id=project_id,
+                        project_pages__deleted_at__isnull=True,
+                    )
+                    .select_for_update(of=("self",))
+                    .get()
                 )
 
-            # Re-parenting decides which pages an archive cascades to, so it follows the
-            # archive rule: only the page owner or a project admin may change the parent.
-            if (
-                "parent" in request.data
-                and str(request.data.get("parent") or "") != str(page.parent_id or "")
-                and request.user.id != page.owned_by_id
-                and ProjectMember.objects.filter(
-                    project_id=project_id, member=request.user, is_active=True, role__lte=15
-                ).exists()
-            ):
-                return Response(
-                    {"error": "Only the owner or admin can change the parent of the page"},
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
+                if page.is_locked:
+                    return Response({"error": "Page is locked"}, status=status.HTTP_400_BAD_REQUEST)
 
-            # Only update access if the page owner is the requesting  user
-            if page.access != request.data.get("access", page.access) and page.owned_by_id != request.user.id:
-                return Response(
-                    {"error": "Access cannot be updated since this page is owned by someone else"},
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
-
-            serializer = PageDetailSerializer(page, data=request.data, partial=True)
-            page_description = page.description_html
-            if serializer.is_valid():
-                serializer.save()
-                # capture the page transaction
-                if request.data.get("description_html"):
-                    page_transaction.delay(
-                        new_description_html=request.data.get("description_html", "<p></p>"),
-                        old_description_html=page_description,
-                        page_id=page_id,
+                parent = request.data.get("parent", None)
+                parent_changed = "parent" in request.data and str(parent or "") != str(page.parent_id or "")
+                parent_page = None
+                if parent:
+                    parent_page = Page.objects.get(
+                        pk=parent,
+                        workspace__slug=slug,
+                        projects__id=project_id,
+                        project_pages__deleted_at__isnull=True,
                     )
 
-                return Response(serializer.data, status=status.HTTP_200_OK)
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+                # Re-parenting decides which pages an archive cascades to, so it follows the
+                # archive rule: only the page owner or a project admin may change the parent.
+                if (
+                    parent_changed
+                    and request.user.id != page.owned_by_id
+                    and not ProjectMember.objects.filter(
+                        project_id=project_id, member=request.user, is_active=True, role__gte=20
+                    ).exists()
+                ):
+                    return Response(
+                        {"error": "Only the owner or admin can change the parent of the page"},
+                        status=status.HTTP_403_FORBIDDEN,
+                    )
+
+                # Only update access if the page owner is the requesting  user
+                if page.access != request.data.get("access", page.access) and page.owned_by_id != request.user.id:
+                    return Response(
+                        {"error": "Access cannot be updated since this page is owned by someone else"},
+                        status=status.HTTP_400_BAD_REQUEST,
+                    )
+
+                if parent_page and parent_changed and _would_create_cycle(page.pk, parent_page.pk, slug):
+                    return Response(
+                        {"error": "Cannot set parent: this would make the page its own ancestor."},
+                        status=status.HTTP_400_BAD_REQUEST,
+                    )
+
+                serializer = PageDetailSerializer(page, data=request.data, partial=True)
+                page_description = page.description_html
+                if serializer.is_valid():
+                    serializer.save()
+                    # capture the page transaction
+                    if request.data.get("description_html"):
+                        page_transaction.delay(
+                            new_description_html=request.data.get("description_html", "<p></p>"),
+                            old_description_html=page_description,
+                            page_id=page_id,
+                        )
+
+                    return Response(serializer.data, status=status.HTTP_200_OK)
+                return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         except Page.DoesNotExist:
             return Response(
                 {"error": "Access cannot be updated since this page is owned by someone else"},

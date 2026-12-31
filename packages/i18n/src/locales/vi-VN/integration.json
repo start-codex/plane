@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Loại mã thông báo",
+    "bot_token": "Mã thông báo của bot",
+    "user_token": "Mã thông báo của người dùng",
+    "enable_provider": "Bật nhà cung cấp OAuth2",
+    "build_your_own": "Tạo ứng dụng riêng",
+    "redirect_uri": "URI chuyển hướng",
+    "save_credentials": "Hãy lưu thông tin xác thực này ở nơi an toàn. Thông tin chỉ hiển thị một lần.",
+    "delete_app": "Xóa ứng dụng này và thu hồi quyền truy cập của tất cả các bản cài đặt?",
     "integrations": "Tích hợp",
     "loading": "Đang tải",
     "unauthorized": "Bạn không được phép xem trang này.",

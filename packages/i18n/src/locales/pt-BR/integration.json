@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Tipo de token",
+    "bot_token": "Token de bot",
+    "user_token": "Token de usuário",
+    "enable_provider": "Ativar provedor OAuth2",
+    "build_your_own": "Crie seu próprio aplicativo",
+    "redirect_uri": "URI de redirecionamento",
+    "save_credentials": "Guarde estas credenciais em um local seguro. Elas serão exibidas apenas uma vez.",
+    "delete_app": "Excluir este aplicativo e revogar o acesso de todas as instalações dele?",
     "integrations": "Integrações",
     "loading": "Carregando",
     "unauthorized": "Você não está autorizado a visualizar esta página.",

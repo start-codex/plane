@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Właściwości elementu pracy",
+    "required": "Wymagane",
+    "empty": "Brak wartości",
+    "yes": "Tak",
+    "no": "Nie",
+    "clear": "Wyczyść",
+    "loading": "Ładowanie właściwości…",
+    "failed": "Nie udało się wczytać właściwości.",
+    "save_failed": "Element pracy został zapisany, ale nie udało się zapisać jego właściwości. Sprawdź je w szczegółach elementu pracy.",
+    "error": "Nie udało się zapisać zmian właściwości.",
+    "add": "Dodaj właściwość",
+    "name": "Nazwa właściwości",
+    "type": "Typ właściwości",
+    "option": "Nazwa opcji",
+    "add_option": "Dodaj opcję",
+    "remove": "Usuń opcję",
+    "confirm": "Usunąć tę właściwość i jej wartości?",
+    "none": "Brak właściwości dla tego typu elementu pracy.",
+    "none_description": "Dodaj pola, takie jak istotność czy nakład pracy, aby rejestrować dodatkowe szczegóły w każdym elemencie pracy tego typu.",
+    "no_types": "Brak dostępnych typów elementów pracy.",
+    "text": "Tekst",
+    "number": "Liczba",
+    "date": "Data",
+    "boolean": "Tak lub Nie",
+    "select": "Pojedynczy wybór",
+    "multi_select": "Wielokrotny wybór",
+    "member": "Członkowie projektu",
+    "work_item_type": "Typ elementu pracy",
+    "default_type": "Domyślne",
+    "set_default_type": "Ustaw jako domyślne",
+    "set_default_type_failed": "Nie udało się ustawić tego typu elementu pracy jako domyślnego."
   }
 }

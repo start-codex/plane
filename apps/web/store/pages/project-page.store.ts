@@ -4,12 +4,12 @@
  * See the LICENSE file for details.
  */
 
-import { unset, set } from "lodash-es";
+import { set, unset } from "lodash-es";
 import { makeObservable, observable, runInAction, action, reaction, computed } from "mobx";
 import { computedFn } from "mobx-utils";
 // types
 import { EUserPermissions } from "@plane/constants";
-import type { TPage, TPageFilters, TPageNavigationTabs } from "@plane/types";
+import type { TPage, TPageFilters, TPageNavigationTabs, TPageTree } from "@plane/types";
 import { EUserProjectRoles } from "@plane/types";
 // helpers
 import { filterPagesByPageType, getPageName, orderPages, shouldFilterPage } from "@plane/utils";
@@ -21,6 +21,7 @@ import { ProjectPageService } from "@/services/page";
 import type { CoreRootStore } from "../root.store";
 import type { TProjectPage } from "./project-page";
 import { ProjectPage } from "./project-page";
+import { buildProjectPageTree, getPagePositionSortOrder } from "./project-page-tree";
 
 type TLoader = "init-loader" | "mutation-loader" | undefined;
 
@@ -42,10 +43,12 @@ export interface IProjectPageStore {
   // computed
   isAnyPageAvailable: boolean;
   canCurrentUserCreatePage: boolean;
+  projectPagesTree: TPageTree[] | undefined;
   // helper actions
   getCurrentProjectPageIdsByTab: (pageType: TPageNavigationTabs) => string[] | undefined;
   getCurrentProjectPageIds: (projectId: string) => string[];
   getCurrentProjectFilteredPageIdsByTab: (pageType: TPageNavigationTabs) => string[] | undefined;
+  getCurrentProjectFilteredPageTreeByTab: (pageType: TPageNavigationTabs) => TPageTree[] | undefined;
   getPageById: (pageId: string) => TProjectPage | undefined;
   updateFilters: <T extends keyof TPageFilters>(filterKey: T, filterValue: TPageFilters[T]) => void;
   clearAllFilters: () => void;
@@ -64,6 +67,12 @@ export interface IProjectPageStore {
   createPage: (pageData: Partial<TPage>) => Promise<TPage | undefined>;
   removePage: (params: { pageId: string; shouldSync?: boolean }) => Promise<void>;
   movePage: (workspaceSlug: string, projectId: string, pageId: string, newProjectId: string) => Promise<void>;
+  updatePagePosition: (
+    draggingPageId: string,
+    droppedParentId: string | null,
+    droppedPageId: string | undefined,
+    dropAtEndOfList: boolean
+  ) => Promise<void>;
 }
 
 export class ProjectPageStore implements IProjectPageStore {
@@ -90,6 +99,7 @@ export class ProjectPageStore implements IProjectPageStore {
       // computed
       isAnyPageAvailable: computed,
       canCurrentUserCreatePage: computed,
+      projectPagesTree: computed,
       // helper actions
       updateFilters: action,
       clearAllFilters: action,
@@ -99,6 +109,7 @@ export class ProjectPageStore implements IProjectPageStore {
       createPage: action,
       removePage: action,
       movePage: action,
+      updatePagePosition: action,
     });
     this.rootStore = store;
     // service
@@ -131,6 +142,14 @@ export class ProjectPageStore implements IProjectPageStore {
       projectId?.toString() || ""
     );
     return !!currentUserProjectRole && ROLE_PERMISSIONS_TO_CREATE_PAGE.includes(currentUserProjectRole);
+  }
+
+  get projectPagesTree() {
+    const { projectId } = this.store.router;
+    if (!projectId) return undefined;
+
+    const pages = Object.values(this.data).filter((page) => page.project_ids?.includes(projectId));
+    return buildProjectPageTree(pages);
   }
 
   /**
@@ -180,6 +199,14 @@ export class ProjectPageStore implements IProjectPageStore {
     const pages = (filteredPages.map((page) => page.id) as string[]) || undefined;
 
     return pages ?? undefined;
+  });
+
+  getCurrentProjectFilteredPageTreeByTab = computedFn((pageType: TPageNavigationTabs) => {
+    const pageIds = this.getCurrentProjectFilteredPageIdsByTab(pageType);
+    if (!pageIds) return undefined;
+
+    const pages = pageIds.map((pageId) => this.getPageById(pageId)).filter((page): page is TProjectPage => !!page);
+    return buildProjectPageTree(pages);
   });
 
   /**
@@ -366,5 +393,35 @@ export class ProjectPageStore implements IProjectPageStore {
       console.error("Unable to move page", error);
       throw error;
     }
+  };
+
+  updatePagePosition = async (
+    draggingPageId: string,
+    droppedParentId: string | null,
+    droppedPageId: string | undefined,
+    dropAtEndOfList: boolean
+  ) => {
+    const currentPage = this.getPageById(draggingPageId);
+    const pageTree = this.projectPagesTree;
+    if (!currentPage || !pageTree) return;
+
+    if (currentPage.parent === droppedParentId && !droppedPageId) return;
+
+    const data: Partial<TPage> = { parent: droppedParentId };
+    let siblings: TPage[];
+
+    if (!droppedParentId) siblings = pageTree;
+    else siblings = pageTree.find((page) => page.id === droppedParentId)?.children || [];
+
+    // Exclude the page being dragged: it is still in this list at its old position, and
+    // leaving it in would let its own stale sort_order be used as one of the two bounds below.
+    const currentArray = siblings.filter((page) => page.id !== draggingPageId);
+
+    let droppedPageIndex = currentArray.findIndex((page) => page.id === droppedPageId);
+    if (dropAtEndOfList || droppedPageIndex === -1) droppedPageIndex = currentArray.length;
+
+    if (currentArray.length > 0) data.sort_order = getPagePositionSortOrder(currentArray, droppedPageIndex);
+
+    await currentPage.update(data);
   };
 }

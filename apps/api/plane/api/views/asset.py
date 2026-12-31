@@ -51,6 +51,10 @@ from plane.utils.exception_logger import log_exception
 class UserAssetEndpoint(BaseAPIView):
     """This endpoint is used to upload user profile images."""
 
+    # No `slug` in this route: safe to exempt from OAuth workspace confinement, it only ever
+    # touches the authenticated user's own avatar/cover assets, never workspace-scoped data.
+    oauth_token_scope_exempt = True
+
     def asset_delete(self, asset_id):
         asset = FileAsset.objects.filter(id=asset_id).first()
         if asset is None:
@@ -248,6 +252,10 @@ class UserAssetEndpoint(BaseAPIView):
 
 class UserServerAssetEndpoint(BaseAPIView):
     """This endpoint is used to upload user profile images."""
+
+    # No `slug` in this route: safe to exempt from OAuth workspace confinement, it only ever
+    # touches the authenticated user's own avatar/cover assets, never workspace-scoped data.
+    oauth_token_scope_exempt = True
 
     def asset_delete(self, asset_id):
         asset = FileAsset.objects.filter(id=asset_id).first()

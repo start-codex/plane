@@ -7,6 +7,7 @@
  * See the LICENSE file for details.
  */
 
+import { PropertyFields, usePropertyFields } from "../custom-properties/fields";
 import React, { useState, useRef, useEffect } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
@@ -62,7 +63,11 @@ export interface IssueFormProps {
   onCreateMoreToggleChange: (value: boolean) => void;
   onChange?: (formData: Partial<TIssue> | null) => void;
   onClose: () => void;
-  onSubmit: (values: Partial<TIssue>, is_draft_issue?: boolean) => Promise<void>;
+  onSubmit: (
+    values: Partial<TIssue>,
+    is_draft_issue?: boolean,
+    saveProperties?: (id: string) => Promise<boolean>
+  ) => Promise<void>;
   projectId: string;
   isDraft: boolean;
   moveToIssue?: boolean;
@@ -159,6 +164,12 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
   } = methods;
 
   const projectId = watch("project_id");
+  const customFields = usePropertyFields({
+    slug: workspaceSlug?.toString() ?? "",
+    project: projectId ?? "",
+    type: isEpic || isDraft ? null : watch("type_id"),
+    issue: data?.id,
+  });
 
   const isDisabled = isSubmitting || isApplyingTemplate;
 
@@ -213,6 +224,17 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
   }, [isEpic, projectId, setValue, workspaceSlug]);
 
   useEffect(() => {
+    if (isEpic || !workspaceSlug || !projectId || getValues("type_id")) return;
+
+    issueTypeService.getProjectIssueTypes(workspaceSlug.toString(), projectId).then((types) => {
+      if (getValues("type_id")) return;
+
+      const defaultType = types.find((type) => type.is_default);
+      if (defaultType) setValue("type_id", defaultType.id, { shouldValidate: true });
+    });
+  }, [getValues, isEpic, projectId, setValue, workspaceSlug]);
+
+  useEffect(() => {
     if (workItemTemplateId && editorRef.current) {
       handleTemplateChange({
         workspaceSlug: workspaceSlug?.toString(),
@@ -257,7 +279,8 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
     // this condition helps to move the issues from draft to project issues
     if (formData.hasOwnProperty("is_draft")) submitData.is_draft = formData.is_draft;
 
-    await onSubmit(submitData, is_draft_issue)
+    if (!is_draft_issue && !customFields.valid()) return;
+    await onSubmit(submitData, is_draft_issue, customFields.save)
       .then(() => {
         setGptAssistantModal(false);
         if (isCreateMoreToggleEnabled && workItemTemplateId) {
@@ -428,6 +451,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                 onAssetUpload={onAssetUpload}
                 onClose={onClose}
               />
+              <PropertyFields fields={customFields} disabled={isDisabled} />
             </DialogBody>
             <div className="shrink-0">
               <IssueDefaultProperties

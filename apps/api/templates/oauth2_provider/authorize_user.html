@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorize access · Plane</title>
+<style>
+body {font: 16px/1.5 system-ui; background:#f5f6fa; color:#171a22}
+main {max-width:28rem; margin:8vh auto; padding:2rem; background:white; border-radius:1rem; overflow-wrap:anywhere}
+button,select {padding:.7rem; border:1px solid #ddd; border-radius:.5rem; font:inherit}
+button[value=yes] {background:#3f55d9;color:white}
+</style>
+<main>
+<img src="/favicon/android-chrome-192x192.png" width="28" height="28" alt=""> <strong>Plane</strong>
+{% if login_url %}
+<h1>Sign in to Plane</h1>
+<p><a href="{{ login_url }}" target="_blank" rel="noopener noreferrer">Sign in to Plane</a> in this browser, then reopen the original authorization link.</p>
+{% elif error %}
+<h1>Authorization failed</h1>
+<p>{{ error.description }}</p>
+{% else %}
+<h1>Authorize {{ application.name }}?</h1>
+<p>This app will act as you, but only within the <strong>{{ application.workspace.name }}</strong> workspace. The requested scopes below do not yet restrict individual API actions.</p>
+<ul>{% for scope in scopes_descriptions %}<li>{{ scope }}</li>{% endfor %}</ul>
+<form method="post">
+{% csrf_token %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{{ form.errors }}
+<button name="allow" value="yes">Authorize</button>
+<button type="submit">Cancel</button>
+</form>
+{% endif %}
+</main>
+</html>

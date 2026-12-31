@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "İş öğesi özellikleri",
+    "required": "Gerekli",
+    "empty": "Değer yok",
+    "yes": "Evet",
+    "no": "Hayır",
+    "clear": "Temizle",
+    "loading": "Özellikler yükleniyor…",
+    "failed": "Özellikler yüklenemedi.",
+    "save_failed": "İş öğesi kaydedildi, ancak özellikleri kaydedilemedi. Bunları iş öğesi ayrıntılarında kontrol edin.",
+    "error": "Özellik değişiklikleri kaydedilemedi.",
+    "add": "Özellik ekle",
+    "name": "Özellik adı",
+    "type": "Özellik türü",
+    "option": "Seçenek adı",
+    "add_option": "Seçenek ekle",
+    "remove": "Seçeneği kaldır",
+    "confirm": "Bu özellik ve değerleri silinsin mi?",
+    "none": "Bu iş öğesi türü için özellik yok.",
+    "none_description": "Bu türdeki her iş öğesinde ek ayrıntıları yakalamak için önem derecesi veya efor gibi alanlar ekleyin.",
+    "no_types": "Kullanılabilir iş öğesi türü yok.",
+    "text": "Metin",
+    "number": "Sayı",
+    "date": "Tarih",
+    "boolean": "Evet veya Hayır",
+    "select": "Tekli seçim",
+    "multi_select": "Çoklu seçim",
+    "member": "Proje üyeleri",
+    "work_item_type": "İş öğesi türü",
+    "default_type": "Varsayılan",
+    "set_default_type": "Varsayılan olarak ayarla",
+    "set_default_type_failed": "Bu, varsayılan iş öğesi türü olarak ayarlanamadı."
   }
 }

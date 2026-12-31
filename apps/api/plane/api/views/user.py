@@ -18,6 +18,9 @@ from plane.utils.openapi import USER_EXAMPLE
 class UserEndpoint(BaseAPIView):
     serializer_class = UserLiteSerializer
     model = User
+    # No `slug` in this route: safe to exempt from OAuth workspace confinement, it only ever
+    # returns the authenticated user/bot's own identity, never workspace-scoped data.
+    oauth_token_scope_exempt = True
 
     @user_docs(
         operation_id="get_current_user",

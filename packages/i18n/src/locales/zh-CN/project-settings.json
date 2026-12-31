@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "工作项属性",
+    "required": "必填",
+    "empty": "无值",
+    "yes": "是",
+    "no": "否",
+    "clear": "清除",
+    "loading": "正在加载属性…",
+    "failed": "无法加载属性。",
+    "save_failed": "工作项已保存，但其属性未能保存。请在工作项详情中查看。",
+    "error": "无法保存属性更改。",
+    "add": "添加属性",
+    "name": "属性名称",
+    "type": "属性类型",
+    "option": "选项名称",
+    "add_option": "添加选项",
+    "remove": "移除选项",
+    "confirm": "删除此属性及其值？",
+    "none": "此工作项类型没有属性。",
+    "none_description": "添加严重程度或工作量等字段，以便在此类型的每个工作项上记录更多详情。",
+    "no_types": "没有可用的工作项类型。",
+    "text": "文本",
+    "number": "数字",
+    "date": "日期",
+    "boolean": "是或否",
+    "select": "单选",
+    "multi_select": "多选",
+    "member": "项目成员",
+    "work_item_type": "工作项类型",
+    "default_type": "默认",
+    "set_default_type": "设为默认",
+    "set_default_type_failed": "无法将此工作项类型设为默认。"
   }
 }

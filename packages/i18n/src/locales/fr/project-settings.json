@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Propriétés de l'élément de travail",
+    "required": "Requis",
+    "empty": "Aucune valeur",
+    "yes": "Oui",
+    "no": "Non",
+    "clear": "Effacer",
+    "loading": "Chargement des propriétés…",
+    "failed": "Impossible de charger les propriétés.",
+    "save_failed": "L'élément de travail a été enregistré, mais ses propriétés n'ont pas pu être enregistrées. Vérifiez-les dans les détails de l'élément de travail.",
+    "error": "Impossible d'enregistrer les modifications de la propriété.",
+    "add": "Ajouter une propriété",
+    "name": "Nom de la propriété",
+    "type": "Type de propriété",
+    "option": "Nom de l'option",
+    "add_option": "Ajouter une option",
+    "remove": "Supprimer l'option",
+    "confirm": "Supprimer cette propriété et ses valeurs ?",
+    "none": "Aucune propriété pour ce type d'élément de travail.",
+    "none_description": "Ajoutez des champs comme la gravité ou l'effort pour saisir des détails supplémentaires sur chaque élément de travail de ce type.",
+    "no_types": "Aucun type d'élément de travail disponible.",
+    "text": "Texte",
+    "number": "Nombre",
+    "date": "Date",
+    "boolean": "Oui ou Non",
+    "select": "Choix unique",
+    "multi_select": "Choix multiple",
+    "member": "Membres du projet",
+    "work_item_type": "Type d'élément de travail",
+    "default_type": "Par défaut",
+    "set_default_type": "Définir par défaut",
+    "set_default_type_failed": "Impossible de définir ce type d'élément de travail par défaut."
   }
 }

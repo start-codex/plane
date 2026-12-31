@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Tokentype",
+    "bot_token": "Bottoken",
+    "user_token": "Gebruikerstoken",
+    "enable_provider": "OAuth2-provider inschakelen",
+    "build_your_own": "Eigen app bouwen",
+    "redirect_uri": "Omleidings-URI",
+    "save_credentials": "Bewaar deze inloggegevens op een veilige plek. Ze worden maar één keer getoond.",
+    "delete_app": "Deze app verwijderen en de toegang voor alle installaties intrekken?",
     "integrations": "Integraties",
     "loading": "Laden",
     "unauthorized": "Je hebt geen toestemming om deze pagina te bekijken.",

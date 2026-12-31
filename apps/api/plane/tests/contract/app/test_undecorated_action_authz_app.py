@@ -169,7 +169,13 @@ class TestWorkItemByIdentifierGuestScope:
 
     @pytest.mark.django_db
     def test_non_member_is_refused(self, workspace, project, foreign_issue):
-        """A user with no project membership must still be refused outright."""
+        """A user with no project membership must still be refused outright.
+
+        The view resolves the project through the caller's own membership
+        (see SECU-318), so a non-member gets 404 — the same as a project that
+        doesn't exist at all — rather than a 403 that would confirm the
+        project exists.
+        """
         outsider = _make_user("outsider")
         WorkspaceMember.objects.create(workspace=workspace, member=outsider, role=15)
 
@@ -180,7 +186,7 @@ class TestWorkItemByIdentifierGuestScope:
         )
         response = _client_for(outsider).get(url)
 
-        assert response.status_code == status.HTTP_403_FORBIDDEN, (
+        assert response.status_code == status.HTTP_404_NOT_FOUND, (
             f"Got {response.status_code}: {getattr(response, 'data', None)!r}"
         )
 

@@ -22,6 +22,7 @@ import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
+import { DetailProperties } from "../custom-properties/fields";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
@@ -141,6 +142,16 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
                 tooltip
               />
             </SidebarPropertyListItem>
+          )}
+          {issue.type_id && !issue.is_epic && (
+            <DetailProperties
+              key={issueId + issue.type_id}
+              slug={workspaceSlug}
+              project={projectId}
+              issue={issueId}
+              type={issue.type_id}
+              disabled={disabled}
+            />
           )}
         </IssueDetailSidebarGroup>
 

@@ -1,5 +1,13 @@
 {
   "integrations": {
+    "token_type": "Type de jeton",
+    "bot_token": "Jeton de bot",
+    "user_token": "Jeton utilisateur",
+    "enable_provider": "Activer le fournisseur OAuth2",
+    "build_your_own": "Créer votre application",
+    "redirect_uri": "URI de redirection",
+    "save_credentials": "Conservez ces identifiants en lieu sûr. Ils ne seront affichés qu’une seule fois.",
+    "delete_app": "Supprimer cette application et révoquer l’accès de toutes ses installations ?",
     "integrations": "Intégrations",
     "loading": "Chargement",
     "unauthorized": "Vous n'êtes pas autorisé à voir cette page.",

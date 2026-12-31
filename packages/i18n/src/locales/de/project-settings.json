@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Arbeitselementeigenschaften",
+    "required": "Erforderlich",
+    "empty": "Kein Wert",
+    "yes": "Ja",
+    "no": "Nein",
+    "clear": "Löschen",
+    "loading": "Eigenschaften werden geladen…",
+    "failed": "Eigenschaften konnten nicht geladen werden.",
+    "save_failed": "Das Arbeitselement wurde gespeichert, aber seine Eigenschaften konnten nicht gespeichert werden. Überprüfen Sie sie in den Arbeitselement-Details.",
+    "error": "Änderungen an der Eigenschaft konnten nicht gespeichert werden.",
+    "add": "Eigenschaft hinzufügen",
+    "name": "Eigenschaftsname",
+    "type": "Eigenschaftstyp",
+    "option": "Optionsname",
+    "add_option": "Option hinzufügen",
+    "remove": "Option entfernen",
+    "confirm": "Diese Eigenschaft und ihre Werte löschen?",
+    "none": "Keine Eigenschaften für diesen Arbeitselementtyp.",
+    "none_description": "Fügen Sie Felder wie Schweregrad oder Aufwand hinzu, um zusätzliche Details zu jedem Arbeitselement dieses Typs zu erfassen.",
+    "no_types": "Keine Arbeitselementtypen verfügbar.",
+    "text": "Text",
+    "number": "Zahl",
+    "date": "Datum",
+    "boolean": "Ja oder Nein",
+    "select": "Einzelauswahl",
+    "multi_select": "Mehrfachauswahl",
+    "member": "Projektmitglieder",
+    "work_item_type": "Arbeitselementtyp",
+    "default_type": "Standard",
+    "set_default_type": "Als Standard festlegen",
+    "set_default_type_failed": "Dieser Typ konnte nicht als Standard-Arbeitselementtyp festgelegt werden."
   }
 }

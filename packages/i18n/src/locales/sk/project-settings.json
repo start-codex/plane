@@ -551,5 +551,38 @@
         }
       }
     }
+  },
+  "custom_fields": {
+    "title": "Vlastnosti pracovnej položky",
+    "required": "Povinné",
+    "empty": "Žiadna hodnota",
+    "yes": "Áno",
+    "no": "Nie",
+    "clear": "Vymazať",
+    "loading": "Načítavanie vlastností…",
+    "failed": "Vlastnosti sa nepodarilo načítať.",
+    "save_failed": "Pracovná položka bola uložená, ale jej vlastnosti sa nepodarilo uložiť. Skontrolujte ich v podrobnostiach pracovnej položky.",
+    "error": "Zmeny vlastnosti sa nepodarilo uložiť.",
+    "add": "Pridať vlastnosť",
+    "name": "Názov vlastnosti",
+    "type": "Typ vlastnosti",
+    "option": "Názov možnosti",
+    "add_option": "Pridať možnosť",
+    "remove": "Odstrániť možnosť",
+    "confirm": "Odstrániť túto vlastnosť a jej hodnoty?",
+    "none": "Pre tento typ pracovnej položky nie sú žiadne vlastnosti.",
+    "none_description": "Pridajte polia ako závažnosť alebo pracnosť a zaznamenávajte ďalšie podrobnosti pri každej pracovnej položke tohto typu.",
+    "no_types": "Nie sú k dispozícii žiadne typy pracovných položiek.",
+    "text": "Text",
+    "number": "Číslo",
+    "date": "Dátum",
+    "boolean": "Áno alebo Nie",
+    "select": "Jedna možnosť",
+    "multi_select": "Viac možností",
+    "member": "Členovia projektu",
+    "work_item_type": "Typ pracovnej položky",
+    "default_type": "Predvolené",
+    "set_default_type": "Nastaviť ako predvolené",
+    "set_default_type_failed": "Tento typ pracovnej položky sa nepodarilo nastaviť ako predvolený."
   }
 }

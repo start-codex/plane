@@ -69,14 +69,13 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
       },
     });
 
-    await updateConfigPromise
-      .then(() => {
-        setIsSubmitting(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setIsSubmitting(false);
-      });
+    try {
+      await updateConfigPromise;
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -121,6 +120,21 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
           <Skeleton>
             <Skeleton.Item height="50px" width="100%" />
           </Skeleton>
+        )}
+        {formattedConfig && (
+          <div className="flex items-center justify-between gap-4 rounded-lg border border-subtle bg-layer-2 px-4 py-3">
+            <label htmlFor="oauth-provider" className="text-body-sm-medium text-primary">
+              {t("integrations.enable_provider")}
+            </label>
+            <Switch
+              id="oauth-provider"
+              size="sm"
+              disabled={isSubmitting}
+              checked={formattedConfig.ENABLE_OAUTH_PROVIDER === "1"}
+              onCheckedChange={(enabled) => void updateConfig("ENABLE_OAUTH_PROVIDER", enabled ? "1" : "0")}
+              aria-label={t("integrations.enable_provider")}
+            />
+          </div>
         )}
         {workspaceLoader !== "init-loader" ? (
           <>
