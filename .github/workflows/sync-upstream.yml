@@ -85,11 +85,11 @@ jobs:
           gh issue create \
             --title "[CONFLICTOS] Sync upstream master ($(date +%Y-%m-%d))" \
             --body "El merge automático de \`upstream/$UPSTREAM_BRANCH\` (makeplane/plane) en \`$WORK_BRANCH\` tuvo conflictos. Resolver a mano en local:
-\`\`\`
-git fetch upstream $UPSTREAM_BRANCH
-git checkout $WORK_BRANCH
-git merge upstream/$UPSTREAM_BRANCH
-# resolver conflictos, luego:
-git push origin $WORK_BRANCH
-\`\`\`"
+          \`\`\`
+          git fetch upstream $UPSTREAM_BRANCH
+          git checkout $WORK_BRANCH
+          git merge upstream/$UPSTREAM_BRANCH
+          # resolver conflictos, luego:
+          git push origin $WORK_BRANCH
+          \`\`\`"
           exit 1
