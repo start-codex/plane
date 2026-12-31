@@ -44,8 +44,13 @@ class AppInstallation(models.Model):
         bot.save()
         WorkspaceMember.objects.create(workspace=workspace, member=bot, role=15)
         # A workspace membership alone doesn't let the bot read or write issues: the public API's
-        # ProjectEntityPermission requires an active ProjectMember row per project. Add it to every
-        # project that exists in the workspace at install time, same role as its workspace membership.
-        for project in Project.objects.filter(workspace=workspace):
+        # ProjectEntityPermission requires an active ProjectMember row per project. Grant it only
+        # where the installing admin already has active project access themselves -- never every
+        # project in the workspace, which would hand the bot a Secret project the admin can't even
+        # see, with no project list ever shown on the consent screen.
+        installer_project_ids = ProjectMember.objects.filter(
+            project__workspace=workspace, member=admin, is_active=True
+        ).values_list("project_id", flat=True)
+        for project in Project.objects.filter(workspace=workspace, pk__in=installer_project_ids):
             ProjectMember.objects.create(project=project, member=bot, role=15)
         return cls.objects.create(application=application, workspace=workspace, bot_user=bot, installed_by=admin)
