@@ -198,6 +198,22 @@ def replace_issue_property_values(*, slug, project_id, issue_id, payload, user):
         if type_id is None or len(properties) != len(property_ids):
             raise PropertyValueRejected("One or more properties are not available on this work item.")
 
+        # A required property not present in this payload is left untouched (per this function's
+        # own contract), but it still needs a value from an earlier request. Mirrors missingRequired()
+        # in apps/web/components/issues/custom-properties/values.ts, server-side.
+        required_ids = set(
+            IssueProperty.objects.filter(issue_type_id=type_id, is_required=True).values_list("id", flat=True)
+        )
+        untouched_required_ids = required_ids - set(properties.keys())
+        if untouched_required_ids:
+            covered_ids = set(
+                IssuePropertyValue.objects.filter(
+                    issue=issue, property_id__in=untouched_required_ids
+                ).values_list("property_id", flat=True)
+            )
+            if not untouched_required_ids <= covered_ids:
+                raise PropertyValueRejected("A required property cannot be cleared.")
+
         planned = []
         member_ids = set()
         member_plans = []

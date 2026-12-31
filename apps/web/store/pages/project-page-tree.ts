@@ -25,18 +25,11 @@ export const buildProjectPageTree = (pages: TPage[]): TPageTree[] => {
 };
 
 export const getPagePositionSortOrder = (pages: TPage[], droppedPageIndex: number): number => {
-  let prevSortOrder: number | undefined;
-  let nextSortOrder: number | undefined;
+  const prevSortOrder: number | undefined = pages[droppedPageIndex - 1]?.sort_order;
+  const nextSortOrder: number | undefined = pages[droppedPageIndex]?.sort_order;
 
-  if (typeof pages[droppedPageIndex - 1] !== "undefined") {
-    prevSortOrder = pages[droppedPageIndex - 1].sort_order;
-  }
-  if (typeof pages[droppedPageIndex] !== "undefined") {
-    nextSortOrder = pages[droppedPageIndex].sort_order;
-  }
-
-  if (prevSortOrder && nextSortOrder) return (prevSortOrder + nextSortOrder) / 2;
-  if (nextSortOrder) return nextSortOrder / 2;
-  if (prevSortOrder) return prevSortOrder + 10000;
+  if (prevSortOrder !== undefined && nextSortOrder !== undefined) return (prevSortOrder + nextSortOrder) / 2;
+  if (nextSortOrder !== undefined) return nextSortOrder / 2;
+  if (prevSortOrder !== undefined) return prevSortOrder + 10000;
   return 65535;
 };

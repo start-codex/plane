@@ -14,9 +14,9 @@ from django.test import Client, RequestFactory
 
 from plane.ext.oauth_validator import BotAuthentication, UserTokenAuthentication
 
-from plane.db.models import WorkspaceMember
+from plane.db.models import ProjectMember, WorkspaceMember
 from plane.ext.models import AppInstallation, Application
-from plane.tests.factories import UserFactory, WorkspaceFactory
+from plane.tests.factories import ProjectFactory, UserFactory, WorkspaceFactory
 
 pytestmark = [pytest.mark.contract, pytest.mark.django_db]
 
@@ -101,6 +101,7 @@ def test_registration_credentials_are_one_time(session_client, applications, reg
 def test_admin_consent_bot_identity_and_revocation(
     client, create_user, workspace, session_client, applications, registration, consent
 ):
+    project = ProjectFactory(workspace=workspace)
     client.force_login(create_user)
     page = client.get(AUTHORIZE, {"client_id": consent["client_id"], "redirect_uri": consent["redirect_uri"]})
     assert page.status_code == 200
@@ -116,6 +117,7 @@ def test_admin_consent_bot_identity_and_revocation(
     assert bot.is_bot and bot.is_active and not bot.has_usable_password()
     assert installation.installed_by == create_user
     assert WorkspaceMember.objects.filter(workspace=workspace, member=bot, is_active=True, role=15).exists()
+    assert ProjectMember.objects.filter(project=project, member=bot, is_active=True, role=15).exists()
 
     response = exchange(registration, app_installation_id=installation_id)
     assert response.status_code == 200
@@ -125,6 +127,8 @@ def test_admin_consent_bot_identity_and_revocation(
     assert set(result["scope"].split()) == set(REGISTRATION["scopes"])
     api = Client(HTTP_AUTHORIZATION=f"Bearer {result['access_token']}")
     assert api.get(ME).json()["id"] == str(bot.pk)
+    issues_url = f"/api/v1/workspaces/{workspace.slug}/projects/{project.id}/issues/"
+    assert api.get(issues_url).status_code == 200
     request = RequestFactory().get(ME, HTTP_AUTHORIZATION=f"Bearer {result['access_token']}")
     assert UserTokenAuthentication().authenticate(request) is None
     data = api.get(DETAIL, {"id": installation_id}).json()

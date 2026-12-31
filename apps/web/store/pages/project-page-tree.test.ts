@@ -34,3 +34,11 @@ test("calculates the same fractional positions as the label store", () => {
   assert.equal(getPagePositionSortOrder(pages, pages.length), 10050);
   assert.equal(getPagePositionSortOrder([], 0), 65535);
 });
+
+test("treats a sort_order of 0 as a real boundary, not a missing one", () => {
+  const pages = [page("first", 0), page("second", 10)];
+
+  assert.equal(getPagePositionSortOrder(pages, 1), 5);
+  assert.equal(getPagePositionSortOrder(pages, 0), 0);
+  assert.equal(getPagePositionSortOrder([page("only", 0)], 1), 10000);
+});

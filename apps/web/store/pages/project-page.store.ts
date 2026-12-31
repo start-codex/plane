@@ -408,10 +408,14 @@ export class ProjectPageStore implements IProjectPageStore {
     if (currentPage.parent === droppedParentId && !droppedPageId) return;
 
     const data: Partial<TPage> = { parent: droppedParentId };
-    let currentArray: TPage[];
+    let siblings: TPage[];
 
-    if (!droppedParentId) currentArray = pageTree;
-    else currentArray = pageTree.find((page) => page.id === droppedParentId)?.children || [];
+    if (!droppedParentId) siblings = pageTree;
+    else siblings = pageTree.find((page) => page.id === droppedParentId)?.children || [];
+
+    // Exclude the page being dragged: it is still in this list at its old position, and
+    // leaving it in would let its own stale sort_order be used as one of the two bounds below.
+    const currentArray = siblings.filter((page) => page.id !== draggingPageId);
 
     let droppedPageIndex = currentArray.findIndex((page) => page.id === droppedPageId);
     if (dropAtEndOfList || droppedPageIndex === -1) droppedPageIndex = currentArray.length;

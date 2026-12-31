@@ -7,7 +7,7 @@ import uuid
 from django.conf import settings
 from django.db import models, transaction
 
-from plane.db.models import User, WorkspaceMember
+from plane.db.models import Project, ProjectMember, User, WorkspaceMember
 
 
 class AppInstallation(models.Model):
@@ -43,4 +43,9 @@ class AppInstallation(models.Model):
         bot.set_unusable_password()
         bot.save()
         WorkspaceMember.objects.create(workspace=workspace, member=bot, role=15)
+        # A workspace membership alone doesn't let the bot read or write issues: the public API's
+        # ProjectEntityPermission requires an active ProjectMember row per project. Add it to every
+        # project that exists in the workspace at install time, same role as its workspace membership.
+        for project in Project.objects.filter(workspace=workspace):
+            ProjectMember.objects.create(project=project, member=bot, role=15)
         return cls.objects.create(application=application, workspace=workspace, bot_user=bot, installed_by=admin)

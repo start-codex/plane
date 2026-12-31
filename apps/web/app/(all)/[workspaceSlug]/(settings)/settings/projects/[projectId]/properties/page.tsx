@@ -293,7 +293,7 @@ export default observer(function PropertiesPage() {
   const slug = String(params.workspaceSlug);
   const project = String(params.projectId);
   const { allowPermissions } = useUserPermissions();
-  const admin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT, slug, project);
+  const admin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE, slug, project);
   const types = useProjectIssueTypes(slug, project)?.filter((item) => !item.is_epic);
   const [selected, setSelected] = useState<string>();
   const type = types?.find((item) => item.id === selected) ?? types?.find((item) => item.is_default) ?? types?.[0];

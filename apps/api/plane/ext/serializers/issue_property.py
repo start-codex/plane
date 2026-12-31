@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
+import math
+
 from django.db import transaction
 from rest_framework import serializers
 
@@ -20,6 +22,11 @@ class IssuePropertyOptionSerializer(serializers.ModelSerializer):
         value = value.strip()
         if not value:
             raise serializers.ValidationError("Option name is required.")
+        return value
+
+    def validate_sort_order(self, value):
+        if not math.isfinite(value):
+            raise serializers.ValidationError("sort_order must be a finite number")
         return value
 
 
@@ -41,6 +48,11 @@ class IssuePropertySerializer(serializers.ModelSerializer):
         value = value.strip()
         if not value:
             raise serializers.ValidationError("Name is required.")
+        return value
+
+    def validate_sort_order(self, value):
+        if not math.isfinite(value):
+            raise serializers.ValidationError("sort_order must be a finite number")
         return value
 
     def validate(self, attrs):
